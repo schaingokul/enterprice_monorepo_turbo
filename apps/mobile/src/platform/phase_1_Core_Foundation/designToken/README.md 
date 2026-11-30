@@ -1,0 +1,383 @@
+# Design Tokens
+
+A centralized collection of reusable design values that ensure consistency across all applications.
+
+---
+
+# Purpose
+
+The Design Token layer provides a single source of truth for visual design decisions.
+
+It standardizes colors, typography, spacing, sizing, radius, and shadow values so every application shares the same visual language.
+
+---
+
+# Folder Structure
+
+```text
+designToken/
+│
+├── color/
+│   ├── palette.ts
+│   ├── semantic.ts
+│   └── index.ts
+│
+├── spacing/
+│   └── index.ts
+│
+├── typography/
+│   ├── font.ts
+│   ├── variant.ts
+│   ├── index.ts
+│   │
+│   └── tokens/
+│       ├── size.ts
+│       ├── weight.ts
+│       ├── lineHeight.ts
+│       ├── letterSpacing.ts
+│       └── index.ts
+│
+├── radius/
+│   └── index.ts
+│
+├── size/
+│   ├── component.ts
+│   ├── icon.ts
+│   └── index.ts
+│
+├── shadow/
+│   ├── elevation.ts
+│   └── index.ts
+│
+├── index.ts
+└── README.md
+```
+
+---
+
+# Architecture
+
+```text
+                          Design Token
+                               │
+      ┌──────────────┬──────────┼──────────┬───────────┬───────────┐
+      │              │          │          │           │           │          │           │
+    Color       Typography   Spacing    Radius      Shadow    animation
+      │              │
+      │      ┌───────┴────────┐
+      │      │                │
+   Palette  Variant       Font Tokens
+                           │
+         ┌─────────────────┼────────────────────┐
+         │                 │                    │
+      Size            Weight            LineHeight
+                                            │
+                                     LetterSpacing
+
+                  ┌──────────────────────────┐
+                  │                          │
+            Component Size              Icon Size
+```
+
+---
+
+# Dependency Flow
+
+```text
+Application
+      │
+      ▼
+designToken/index.ts
+      │
+      ├── color
+      ├── spacing
+      ├── typography
+      ├── radius
+      ├── size
+      └── shadow
+```
+
+---
+
+# Responsibilities
+
+## color/
+
+### Responsibility
+
+Defines the application's color system.
+
+### Contains
+
+- Color palette
+- Semantic colors
+- Theme colors
+
+### Does NOT contain
+
+- Components
+- Business logic
+- Styling logic
+
+---
+
+## spacing/
+
+### Responsibility
+
+Defines reusable spacing tokens.
+
+### Contains
+
+- xs
+- sm
+- md
+- lg
+- xl
+- xxl
+- xxxl
+
+### Used For
+
+- Margin
+- Padding
+- Gap
+- Layout spacing
+
+### Does NOT contain
+
+- Layout components
+- Responsive calculations
+
+---
+
+## typography/
+
+### Responsibility
+
+Defines the application's typography system.
+
+### Contains
+
+- Font families
+- Font sizes
+- Font weights
+- Line heights
+- Letter spacing
+- Typography variants
+
+### Does NOT contain
+
+- Components
+- Responsive calculations
+- Business logic
+
+---
+
+## radius/
+
+### Responsibility
+
+Defines reusable border radius tokens.
+
+### Used For
+
+- Buttons
+- Cards
+- Inputs
+- Images
+- Avatars
+- Bottom Sheets
+- Dialogs
+
+### Does NOT contain
+
+- Component styling
+- Layout logic
+
+---
+
+## size/
+
+### Responsibility
+
+Defines reusable size tokens.
+
+### Contains
+
+- Component sizes
+- Icon sizes
+
+### Used For
+
+- Button heights
+- Input heights
+- Avatar sizes
+- Icon sizes
+- Floating Action Buttons
+
+### Does NOT contain
+
+- Layout calculations
+- Responsive scaling
+
+---
+
+## shadow/
+
+### Responsibility
+
+Defines reusable elevation (shadow) tokens.
+
+### Used For
+
+- Cards
+- Dialogs
+- Bottom Sheets
+- Floating Buttons
+- Elevated Surfaces
+
+### Does NOT contain
+
+- Component styling
+- Theme logic
+
+---
+
+## index.ts
+
+### Responsibility
+
+Exports the public API of the Design Token module.
+
+```ts
+import {
+  LIGHT_THEME,
+  DARK_THEME,
+  SPACING,
+  TYPOGRAPHY,
+  FONT_SIZE,
+  FONT_WEIGHT,
+  LINE_HEIGHT,
+  LETTER_SPACING,
+  RADIUS,
+  ICON_SIZE,
+  COMPONENT_SIZE,
+  ELEVATION,
+} from '@/foundation/designToken';
+```
+
+---
+
+# Design Rules
+
+- Never use hardcoded colors.
+- Never use hardcoded spacing values.
+- Never use hardcoded font sizes.
+- Never use hardcoded border radius values.
+- Never use hardcoded component sizes.
+- Never use hardcoded icon sizes.
+- Never use hardcoded shadow values.
+- Always import tokens from the Design Token module.
+- Keep each token module focused on a single responsibility.
+
+---
+
+# SOLID Principles
+
+| Module | Responsibility |
+|---------|----------------|
+| color | Color system |
+| spacing | Layout spacing |
+| typography | Typography system |
+| radius | Border radius tokens |
+| size | Component and icon sizes |
+| shadow | Elevation tokens |
+| index | Public exports |
+
+Each module has a **single responsibility**, making the design system modular, maintainable, and extensible.
+
+---
+
+# Usage
+
+```ts
+import {
+  LIGHT_THEME,
+  SPACING,
+  TYPOGRAPHY,
+  RADIUS,
+  ICON_SIZE,
+  COMPONENT_SIZE,
+  ELEVATION,
+} from '@/foundation/designToken';
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: LIGHT_THEME.background,
+    padding: SPACING.lg,
+  },
+
+  title: {
+    ...TYPOGRAPHY.headlineLarge,
+  },
+
+  button: {
+    height: COMPONENT_SIZE.lg,
+    borderRadius: RADIUS.md,
+    ...ELEVATION.sm,
+  },
+
+  icon: {
+    width: ICON_SIZE.lg,
+    height: ICON_SIZE.lg,
+  },
+});
+```
+
+---
+
+# Benefits
+
+- Single source of truth for visual design.
+- Consistent UI across multiple applications.
+- Eliminates duplicated design values.
+- Simplifies theme customization.
+- Encourages reusable UI components.
+- Improves maintainability.
+- Improves scalability.
+- Strong TypeScript support.
+- Follows SOLID principles.
+- Follows DRY principles.
+- Enterprise-ready architecture.
+
+---
+
+# Future Extensions
+
+The Design Token layer can be extended with additional token categories such as:
+
+- Motion tokens
+- Animation durations
+- Opacity tokens
+- Z-index tokens
+- Blur tokens
+- Grid system
+- Responsive tokens
+- Illustration tokens
+- Lottie animation tokens
+
+---
+
+# Design Principles
+
+- SOLID
+- DRY
+- KISS
+- Type Safe
+- Modular
+- Reusable
+- Scalable
+- Maintainable
+- Extensible
+- Enterprise Ready

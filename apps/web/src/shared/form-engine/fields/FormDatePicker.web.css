@@ -1,0 +1,40 @@
+
+.form-date-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  border-bottom: 1px solid rgba(58, 53, 53, 0.2);
+}
+
+.form-date-picker__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 36px 0 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #0d0d0d;
+  font: inherit;
+  font-size: 16px;
+}
+
+.form-date-picker__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.form-date-picker__icon {
+  position: absolute;
+  right: 4px;
+  pointer-events: none;
+  color: #0d0d0d;
+}
+
+.form-date-picker__input:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}

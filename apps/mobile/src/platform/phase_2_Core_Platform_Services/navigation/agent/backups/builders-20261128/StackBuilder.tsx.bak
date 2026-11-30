@@ -1,0 +1,115 @@
+
+// New 
+import React from 'react';
+
+import {
+  createNativeStackNavigator,
+  type NativeStackNavigationOptions,
+} from '@react-navigation/native-stack';
+
+import type {
+  Navigator,
+  NavigationNode,
+  NavigationOptions,
+} from '../models';
+
+import { NavigationNodeRenderer } from './NavigationNodeRenderer';
+import { getTransitionScreenComponent } from './TransitionScreenComponent';
+
+const Stack = createNativeStackNavigator();
+
+export interface StackBuilderProps {
+  navigator: Navigator;
+}
+
+const getStackOptions = (
+  options?: NavigationOptions,
+): NativeStackNavigationOptions => {
+  if (!options) {
+    return { headerShown: false };
+  }
+
+  const Header = options.header?.component;
+
+  return {
+    headerShown: options.header?.visible ?? false,
+    header: Header ? () => <Header /> : undefined,
+    title: options.title,
+  };
+};
+
+const getNodeOptions = (
+  node: NavigationNode,
+): NavigationOptions | undefined => {
+  if (node.type === 'screen') {
+    return node.options;
+  }
+
+  const navigatorOptions = node.navigator.options;
+  const referenceOptions = node.options;
+
+  if (!navigatorOptions && !referenceOptions) {
+    return undefined;
+  }
+
+  return {
+    ...navigatorOptions,
+    ...referenceOptions,
+    header: {
+      ...navigatorOptions?.header,
+      ...referenceOptions?.header,
+    },
+    tabBar: {
+      ...navigatorOptions?.tabBar,
+      ...referenceOptions?.tabBar,
+    },
+  };
+};
+
+const getNodeName = (node: NavigationNode): string => {
+  return node.type === 'screen'
+    ? node.name
+    : node.navigator.name;
+};
+
+export const StackBuilder: React.FC<StackBuilderProps> = ({
+  navigator,
+}) => {
+  return (
+    <Stack.Navigator
+      screenOptions={getStackOptions(navigator.options)}
+    >
+      {navigator.children.map((child) => {
+        const routeName = getNodeName(child);
+        const nodeOptions = getNodeOptions(child);
+
+        if (child.type === 'screen') {
+          if (!child.component) {
+            throw new Error(
+              `Screen "${child.name}" has no component.`,
+            );
+          }
+
+          return (
+            <Stack.Screen
+              key={`${navigator.name}:${routeName}`}
+              name={routeName}
+              component={getTransitionScreenComponent(child)}
+              options={getStackOptions(nodeOptions)}
+            />
+          );
+        }
+
+        return (
+          <Stack.Screen
+            key={`${navigator.name}:${routeName}`}
+            name={routeName}
+            options={getStackOptions(nodeOptions)}
+          >
+            {() => <NavigationNodeRenderer node={child} />}
+          </Stack.Screen>
+        );
+      })}
+    </Stack.Navigator>
+  );
+};

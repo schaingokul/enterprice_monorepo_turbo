@@ -1,0 +1,19 @@
+import { ScreenNode, NavigationOptions,} from '../models';
+
+export interface BuiltScreen {
+  name: string;
+
+  component: ScreenNode['component'];
+
+  options?: NavigationOptions;
+}
+
+export const buildScreen = (
+  screen: ScreenNode,
+): BuiltScreen => {
+  return {
+    name: screen.name,
+    component: screen.component,
+    options: screen.options,
+  };
+};

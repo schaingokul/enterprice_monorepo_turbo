@@ -1,0 +1,88 @@
+.dynamic-form {
+width: 100%;
+box-sizing: border-box;
+}
+
+/* Two fields per row on desktop */
+.dynamic-form__grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+column-gap: 32px;
+row-gap: 28px;
+width: 100%;
+align-items: start;
+}
+
+/* Individual field */
+.dynamic-form__field {
+width: 100%;
+min-width: 0;
+margin: 0;
+box-sizing: border-box;
+}
+
+/* Submit button container */
+.dynamic-form__actions {
+display: flex;
+justify-content: flex-end;
+width: 100%;
+margin-top: 32px;
+}
+
+/* Submit button */
+.dynamic-form__submit {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-width: 180px;
+min-height: 44px;
+padding: 12px 24px;
+border: none;
+border-radius: 8px;
+background-color: #172b4d;
+color: #ffffff;
+font-family: inherit;
+font-size: 15px;
+font-weight: 600;
+cursor: pointer;
+transition:
+background-color 0.2s ease,
+opacity 0.2s ease;
+}
+
+.dynamic-form__submit:hover() {
+background-color: #243f69;
+}
+
+.dynamic-form__submit {
+outline: 2px solid #2563eb;
+outline-offset: 3px;
+}
+
+.dynamic-form__submit {
+cursor: not-allowed;
+opacity: 0.6;
+}
+
+/* Tablet and mobile */
+@media (max-width: 700px) {
+.dynamic-form__grid {
+grid-template-columns: minmax(0, 1fr);
+row-gap: 24px;
+}
+
+.dynamic-form__actions {
+margin-top: 28px;
+}
+
+.dynamic-form__submit {
+width: 100%;
+}
+}
+
+/* Small mobile screens */
+@media (max-width: 400px) {
+.dynamic-form__grid {
+row-gap: 20px;
+}
+}

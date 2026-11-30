@@ -1,0 +1,113 @@
+import React from 'react';
+
+import {
+  createDrawerNavigator,
+  DrawerNavigationOptions,
+} from '@react-navigation/drawer';
+
+import {
+  Navigator,
+  NavigationNode,
+  NavigationOptions,
+} from '../models';
+
+import {
+  NestedNavigator,
+} from './NestedNavigator';
+import { getTransitionScreenComponent } from './TransitionScreenComponent';
+
+const Drawer =
+  createDrawerNavigator();
+
+const toDrawerOptions = (
+  options?: NavigationOptions,
+): DrawerNavigationOptions => {
+  const Header = options?.header?.component;
+
+  return {
+    headerShown: options?.header?.visible ?? true,
+    header: Header ? () => <Header /> : undefined,
+    title: options?.title,
+  };
+};
+
+const mergeOptions = (
+  navigatorOptions?: NavigationOptions,
+  nodeOptions?: NavigationOptions,
+): NavigationOptions | undefined => {
+  if (!navigatorOptions && !nodeOptions) {
+    return undefined;
+  }
+
+  return {
+    ...navigatorOptions,
+    ...nodeOptions,
+    header: {
+      ...navigatorOptions?.header,
+      ...nodeOptions?.header,
+    },
+  };
+};
+
+export interface DrawerBuilderProps {
+  navigator: Navigator;
+}
+
+export const DrawerBuilder: React.FC<
+  DrawerBuilderProps
+> = ({ navigator }) => {
+  const DrawerContent = navigator.drawerContent;
+
+  return (
+    <Drawer.Navigator
+      screenOptions={{
+        ...toDrawerOptions(navigator.options),
+        drawerStyle: {
+          width: navigator.drawerWidth ?? 300,
+          backgroundColor: 'transparent',
+          borderTopRightRadius: 12,
+          borderBottomRightRadius: 12,
+        },
+        overlayColor: 'rgba(0, 0, 0, 0.55)',
+      }}
+      drawerContent={
+        DrawerContent
+          ? (props: any) => <DrawerContent {...props} />
+          : undefined
+      }
+    >
+      {navigator.children.map(
+        (child: NavigationNode) => {
+          if (child.type === 'screen') {
+            return (
+              <Drawer.Screen
+                key={child.name}
+                name={child.name}
+                component={getTransitionScreenComponent(child)}
+                options={toDrawerOptions(child.options)}
+              />
+            );
+          }
+
+          const NestedComponent =
+            () => (
+              <NestedNavigator
+                navigator={child.navigator}
+              />
+            );
+
+          return (
+            <Drawer.Screen
+              key={child.navigator.name}
+              name={child.navigator.name}
+              component={NestedComponent}
+              options={toDrawerOptions(
+                mergeOptions(child.navigator.options, child.options),
+              )}
+            />
+          );
+        },
+      )}
+    </Drawer.Navigator>
+  );
+};

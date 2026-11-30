@@ -1,0 +1,778 @@
+// import React from 'react';
+
+// import {
+//   createBottomTabNavigator,
+//   BottomTabNavigationOptions,
+//   BottomTabBarProps,
+// } from '@react-navigation/bottom-tabs';
+
+// import { createReactNavigationTabBarAdapter } from '../adapters';
+
+// import {
+//   Navigator,
+//   NavigationNode,
+//   NavigationOptions,
+// } from '../models';
+
+// import { NestedNavigator } from './NestedNavigator';
+
+// import { TabBar } from '../../../shared/components/navigation/TabBar';
+
+// const Tab = createBottomTabNavigator();
+
+// export interface TabBuilderProps {
+//   navigator: Navigator;
+// };
+
+// /**
+//  * Converts platform NavigationOptions
+//  * into React Navigation BottomTabNavigationOptions.
+//  *
+//  * IMPORTANT:
+//  * Never directly cast platform navigation options
+//  * into React Navigation options.
+//  */
+// const getTabOptions = (
+//   options?: NavigationOptions,
+// ): BottomTabNavigationOptions => {
+//   if (!options) {
+//     return {
+//       headerShown: false,
+//     };
+//   }
+
+//   return {
+//     headerShown: options.header?.visible ?? false,
+//     title: options.title,
+//   };
+// };
+
+
+
+// export const TabBuilder: React.FC<TabBuilderProps> = ({
+//   navigator,
+// }) => {
+
+//   console.log(
+//     '[TabBuilder] navigator:',
+//     navigator.name,
+//   );
+
+//   // ADD HERE
+//   const getTabBarVisibility = (
+//     routeName: string,
+//   ): boolean => {
+
+//     if (navigator.tabBar?.visible === false) {
+//       return false;
+//     }
+
+//     const child = navigator.children.find(
+//       node =>
+//         node.type === 'screen'
+//           ? node.name === routeName
+//           : node.navigator.name === routeName,
+//     );
+
+//     if (!child) {
+//       return true;
+//     }
+
+//     const options =
+//       child.type === 'screen'
+//         ? child.options
+//         : child.navigator.options;
+
+//     return options?.tabBar?.visible ?? true;
+//   };
+
+
+//   console.log(
+//     '[TabBuilder] tabBar config:',
+//     navigator.tabBar,
+//   );
+
+//   console.log(
+//     '[TabBuilder] children:',
+//     navigator.children.map(child =>
+//       child.type === 'screen'
+//         ? child.name
+//         : child.navigator.name,
+//     ),
+//   );
+
+//   /**
+//    * Custom platform TabBar
+//    */
+//   const renderTabBar = (
+//     props: BottomTabBarProps,
+//   ) => {
+
+//     console.log(
+//       '[TabBuilder] renderTabBar called',
+//     );
+
+//     console.log(
+//       '[TabBuilder] navigation state:',
+//       {
+//         index: props.state.index,
+
+//         routes: props.state.routes.map(
+//           route => route.name,
+//         ),
+//       },
+//     );
+
+//      /**
+//    * Get currently active tab.
+//    */
+//   const activeRoute =
+//     props.state.routes[props.state.index];
+
+//   if (!activeRoute) {
+//     return null;
+//   }
+//   /**
+//    * Check TabBar visibility for
+//    * the currently active screen.
+//    */
+//   const tabBarVisible =
+//     getTabBarVisibility(
+//       activeRoute.name,
+//     );
+
+//   console.log(
+//     '[TabBuilder] active tab:',
+//     activeRoute.name,
+//   );
+
+//   console.log(
+//     '[TabBuilder] tabBar visible:',
+//     tabBarVisible,
+//   );
+
+//   /**
+//    * Hide TabBar for this screen.
+//    */
+//   if (!tabBarVisible) {
+//     return null;
+//   }
+//     /**
+//      * Convert React Navigation tab state
+//      * into platform TabBar model.
+//      */
+
+//     const tabBar =
+//       createReactNavigationTabBarAdapter(props);
+
+//     console.log(
+//       '[TabBuilder] adapter result:',
+//       {
+//         tabs: tabBar.tabs,
+//         activeKey: tabBar.activeKey,
+//       },
+//     );
+
+//     return (
+//       <TabBar
+//         tabs={tabBar.tabs}
+//         activeKey={tabBar.activeKey}
+//         onPress={tabBar.onPress}
+
+//         position="bottom"
+//         mode="fixed"
+
+//         visible
+
+//         safeArea={{
+//           enabled: true,
+//           edges: ['bottom'],
+//         }}
+
+//         keyboard={{
+//           hideOnOpen: true,
+//         }}
+//       />
+//     );
+//   };
+
+//   return (
+//     <Tab.Navigator
+//       /**
+//        * Navigator-level options
+//        *
+//        * Platform NavigationOptions
+//        *        ↓
+//        * getTabOptions()
+//        *        ↓
+//        * React Navigation options
+//        */
+//       screenOptions={
+//         getTabOptions(navigator.options)
+//       }
+
+//       /**
+//        * Platform TabBar visibility
+//        */
+//       tabBar={
+//         navigator.tabBar?.visible === false
+//           ? () => null
+//           : renderTabBar
+//       }
+//     >
+
+//       {navigator.children.map(
+//         (child: NavigationNode) => {
+
+//           /**
+//            * Normal tab screen
+//            *
+//            * Example:
+//            *
+//            * Home
+//            * Memories
+//            * Send
+//            * Feedback
+//            */
+//           if (child.type === 'screen') {
+
+//             console.log(
+//               '[TabBuilder] Tab screen:',
+//               child.name,
+//             );
+
+//             return (
+//               <Tab.Screen
+//                 key={child.name}
+
+//                 name={child.name}
+
+//                 component={child.component}
+
+//                 /**
+//                  * IMPORTANT FIX
+//                  *
+//                  * Do NOT do:
+//                  *
+//                  * child.options as BottomTabNavigationOptions
+//                  *
+//                  * Instead convert the platform
+//                  * options through getTabOptions().
+//                  */
+//                 options={
+//                   getTabOptions(child.options)
+//                 }
+//               />
+//             );
+//           }
+
+//           /**
+//            * Nested navigator inside Tab Navigator
+//            */
+//           console.log(
+//             '[TabBuilder] Nested navigator:',
+//             child.navigator.name,
+//           );
+
+//           const NestedComponent: React.FC = () => (
+//             <NestedNavigator
+//               navigator={child.navigator}
+//             />
+//           );
+
+//           return (
+//             <Tab.Screen
+//               key={child.navigator.name}
+
+//               name={child.navigator.name}
+
+//               component={NestedComponent}
+
+//               /**
+//                * IMPORTANT FIX
+//                *
+//                * Nested navigator options must also
+//                * pass through the platform adapter.
+//                */
+//               options={
+//                 getTabOptions(
+//                   child.navigator.options,
+//                 )
+//               }
+//             />
+//           );
+//         },
+//       )}
+
+//     </Tab.Navigator>
+//   );
+// };
+
+
+
+// import React, { useCallback, useState } from 'react';
+// import {
+//   createBottomTabNavigator,
+//   BottomTabNavigationOptions,
+//   BottomTabBarProps,
+// } from '@react-navigation/bottom-tabs';
+// import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
+
+// import { createReactNavigationTabBarAdapter } from '../adapters';
+// import { Navigator, NavigationNode, NavigationOptions } from '../models';
+// import { NestedNavigator } from './NestedNavigator';
+// import { TabBar, TabBarItem, TabBarVariant } from '../../../shared/components/navigation/TabBar';
+
+// const Tab = createBottomTabNavigator();
+
+// export interface TabBuilderProps {
+//   navigator: Navigator;
+// }
+
+// const getTabOptions = (
+//   options?: NavigationOptions,
+// ): BottomTabNavigationOptions => {
+//   if (!options) {
+//     return {
+//       headerShown: false,
+//     };
+//   }
+
+//   return {
+//     headerShown: options.header?.visible ?? false,
+//     title: options.title,
+//   };
+// };
+
+// export const TabBuilder: React.FC<TabBuilderProps> = ({ navigator }) => {
+
+//   const [activeSubMenu, setActiveSubMenu] = useState<TabBarItem[] | null>(null);
+  
+//   const getTabBarVisibility = useCallback(
+//     (routeName: string): boolean => {
+//       if (navigator.tabBar?.visible === false) {
+//         return false;
+//       }
+
+//       const child = navigator.children.find((node) =>
+//         node.type === 'screen'
+//           ? node.name === routeName
+//           : node.navigator.name === routeName,
+//       );
+
+//       if (!child) {
+//         return true;
+//       }
+
+//       const options =
+//         child.type === 'screen' ? child.options : child.navigator.options;
+
+//       return options?.tabBar?.visible ?? true;
+//     },
+//     [navigator],
+//   );
+
+//   const renderTabBar = (props: BottomTabBarProps) => {
+//     const activeRoute = props.state.routes[props.state.index];
+
+//     if (!activeRoute) {
+//       return null;
+//     }
+
+//     // FIX: Inspect nested route name to correctly hide tab bar on sub-screens
+//     const focusedRouteName =
+//       getFocusedRouteNameFromRoute(activeRoute) ?? activeRoute.name;
+
+//     const tabBarVisible = getTabBarVisibility(focusedRouteName);
+
+//     if (!tabBarVisible) {
+//       return null;
+//     }
+
+//     const tabBar = createReactNavigationTabBarAdapter(props);
+
+//     // Read dynamic position/mode options from platform navigator
+//     const position = navigator.tabBar?.position ?? 'bottom';
+//     const platformMode = navigator.tabBar?.mode ?? 'fixed'; // <-- DEFINE IT HERE
+
+//     // 2. Map 'mode' ('fixed' | 'floating') to TabBar's 'variant' ('solid' | 'floating')
+//     const variant = platformMode === 'floating' ? 'floating' : 'solid';
+
+//     return (
+//       <TabBar
+//         tabs={tabBar.tabs}
+//         activeKey={tabBar.activeKey}
+//         onPress={tabBar.onPress}
+//         position={position}
+//         variant={variant}
+//         visible
+//         safeArea={{
+//           enabled: true,
+//           edges: ['bottom'],
+//         }}
+//         keyboard={{
+//           hideOnOpen: true,
+//         }}
+//       />
+//     );
+//   };
+
+//   return (
+//     <Tab.Navigator
+//       screenOptions={getTabOptions(navigator.options)}
+//       tabBar={
+//         navigator.tabBar?.visible === false
+//           ? () => null
+//           : renderTabBar
+//       }
+//     >
+//       {navigator.children.map((child: NavigationNode) => {
+//         if (child.type === 'screen') {
+//           return (
+//             <Tab.Screen
+//               key={child.name}
+//               name={child.name}
+//               component={child.component}
+//               options={getTabOptions(child.options)}
+//             />
+//           );
+//         }
+
+//         // FIX: Prevent remounting by passing render function directly to children
+//         return (
+//           <Tab.Screen
+//             key={child.navigator.name}
+//             name={child.navigator.name}
+//             options={getTabOptions(child.navigator.options)}
+//           >
+//             {() => <NestedNavigator navigator={child.navigator} />}
+//           </Tab.Screen>
+//         );
+//       })}
+//     </Tab.Navigator>
+//   );
+// };
+
+import React, { useCallback, useState, useMemo, ComponentProps } from 'react';
+import {
+  createBottomTabNavigator,
+  BottomTabNavigationOptions,
+  BottomTabBarProps,
+} from '@react-navigation/bottom-tabs';
+import { getFocusedRouteNameFromRoute, useRoute } from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/Ionicons';
+
+import { createReactNavigationTabBarAdapter } from '../adapters';
+import { Navigator, NavigationNode, NavigationOptions } from '../models';
+import { NestedNavigator } from './NestedNavigator';
+import { getTransitionScreenComponent } from './TransitionScreenComponent';
+import { TabBar } from '../../../shared/components/navigation/TabBar';
+import type { TabBarItem } from '../../../shared/components/navigation/TabBar/TabBar.types';
+import { useTabBarVisibilityStore } from '../../../shared/hooks/context/TabBarVisibilityContext';
+import { View } from 'react-native';
+
+interface ConnectedTabBarProps extends ComponentProps<typeof TabBar> {
+  routeName: string;
+}
+// 1. Create a tiny wrapper component that listens to the store
+const ConnectedTabBar: React.FC<ConnectedTabBarProps> = ({ routeName, ...props }) => {
+  const { routeVisibility } = useTabBarVisibilityStore();
+  const runtimeVisibility = routeVisibility[routeName];
+
+  const finalVisible = runtimeVisibility !== undefined 
+    ? runtimeVisibility 
+    : props.visible;
+
+  // 🎯 Force the style to collapse height/opacity if hidden so it actually disappears visually
+  const dynamicStyle = {
+    transform: [{ translateY: finalVisible ? 0 : 100 }], // Slide down out of view
+    opacity: finalVisible ? 1 : 0,
+    position: 'absolute' as const,
+    bottom: 0,
+    left: 0,
+    right: 0,
+  };
+
+  console.log('TabBuilder.tsx ', dynamicStyle)
+
+  return (
+    <View style={dynamicStyle}>
+      <TabBar {...props} visible={finalVisible} />
+    </View>
+  );
+};
+
+
+const Tab = createBottomTabNavigator();
+
+export interface TabBuilderProps {
+  navigator: Navigator;
+}
+
+const getTabOptions = (
+  options?: NavigationOptions,
+): BottomTabNavigationOptions => {
+  if (!options) {
+    return {
+      headerShown: false,
+    };
+  }
+
+  return {
+    headerShown: options.header?.visible ?? false,
+    title: options.title,
+  };
+};
+
+export const TabBuilder: React.FC<TabBuilderProps> = ({ navigator }) => {
+  const [activeSubMenu, setActiveSubMenu] = useState<TabBarItem[] | null>(null);
+  const { routeVisibility } = useTabBarVisibilityStore();
+  console.log("Tab Builder.tsx ", routeVisibility)
+  // ✅ Memoized valid root route names set for fast lookup
+  const rootRouteNames = useMemo(() => {
+    const names = new Set<string>();
+    navigator.children.forEach((child: any) => {
+      if (child.type === 'screen') {
+        names.add(child.name);
+      } else if (child.type === 'navigator') {
+        names.add(child.navigator.name);
+      }
+    });
+    return names;
+  }, [navigator.children]);
+
+  const getTabBarVisibility = useCallback(
+    (routeName: string): boolean => {
+      if (navigator.tabBar?.visible === false) {
+        return false;
+      }
+
+      for (const node of navigator.children) {
+        if (node.type === 'screen') {
+          if (node.name === routeName) {
+            return node.options?.tabBar?.visible ?? true;
+          }
+          if (node.subTabs) {
+            const subMatch = node.subTabs.find((sub: any) => sub.name === routeName && sub.name !== 'back_to_main');
+            if (subMatch) return true;
+          }
+        }
+      }
+
+      const child = navigator.children.find((node) =>
+        node.type === 'screen'
+          ? node.name === routeName
+          : node.navigator.name === routeName,
+      );
+
+      if (!child) {
+        return true;
+      }
+
+      const options =
+        child.type === 'screen' ? child.options : child.navigator.options;
+
+      return options?.tabBar?.visible ?? true;
+    },
+    [navigator],
+  );
+
+  const renderTabBar = (props: BottomTabBarProps) => {
+    const activeRoute = props.state.routes[props.state.index];
+
+    if (!activeRoute) {
+      return null;
+    }
+
+    const focusedRouteName =
+      getFocusedRouteNameFromRoute(activeRoute) ?? activeRoute.name;
+
+    // 2. Check the store for this specific route's dynamic visibility override
+    const runtimeVisibility = routeVisibility[focusedRouteName];
+
+    // 3. Fallback to your JSON configuration if no scroll override exists yet
+    const baseTabBarVisible = getTabBarVisibility(focusedRouteName);
+    
+    const isTabBarVisible = 
+      runtimeVisibility !== undefined 
+      ? runtimeVisibility 
+      : baseTabBarVisible;
+
+ // 🔍 DEBUG LOG: Check route and visibility calculation
+    console.log('🔄 [TabBuilder renderTabBar Check] TabBar.tsx', {
+      focusedRouteName,
+      runtimeVisibility,
+      baseTabBarVisible,
+      isTabBarVisible,
+    });
+
+    if (navigator.tabBar?.visible === false || (baseTabBarVisible === false && runtimeVisibility === undefined)) {
+      console.log('❌ [TabBuilder] EARLY RETURN NULL TRIGGERED!');    
+      return null;
+        }
+
+    // const tabBarVisible = getTabBarVisibility(focusedRouteName);
+
+    // if (!tabBarVisible) {
+    //   return null;
+    // }
+
+    const tabBar = createReactNavigationTabBarAdapter(
+      props,
+      activeSubMenu,
+      (tab) => {
+        // 1. Handle Back button action dynamically -> Find the first root screen/navigator automatically
+        if (tab.key === 'back_to_main') {
+          setActiveSubMenu(null); 
+          
+          const defaultRootNode = navigator.children.find((child: any) => 
+            child.type === 'screen' || child.type === 'navigator'
+          );
+          
+          const rootTargetName = defaultRootNode 
+            ? (defaultRootNode.type === 'screen' ? defaultRootNode.name : defaultRootNode.navigator.name)
+            : 'Home';
+
+          props.navigation.navigate(rootTargetName); 
+          return true;
+        }
+
+        // 2. Check if the clicked tab is an individual sub-tab (Attendance, Calendar, etc.)
+        let isSubTabItem = false;
+        for (const child of (navigator.children as any[])) {
+          if (child.type === 'screen' && child.subTabs) {
+            const foundSub = child.subTabs.find((sub: any) => sub.name === tab.key && sub.name !== 'back_to_main');
+            if (foundSub) {
+              isSubTabItem = true;
+              break;
+            }
+          }
+        }
+
+        if (isSubTabItem) {
+          props.navigation.navigate(tab.key);
+          return true;
+        }
+
+        // 3. Handle parent container tab click (Memories, Send, Feedback)
+        const targetChild = navigator.children.find(
+          (child: any) => child.type === 'screen' && child.name === tab.key
+        );
+
+        if (targetChild && targetChild.type === 'screen' && targetChild.subTabs) {
+          const formattedSubTabs: TabBarItem[] = targetChild.subTabs.map((sub: any) => {
+            const isBack = sub.name === 'back_to_main';
+            const subOptions = sub.options as any;
+
+            return {
+              key: sub.name,
+              label: isBack ? 'Back' : (subOptions?.title ?? sub.name),
+              // icon: isBack
+              //   ? ({ color, size }: any) => <Icon name="arrow-back" size={size} color={color} />
+              //   : subOptions?.tabBarIcon,
+            };
+          });
+
+          setActiveSubMenu(formattedSubTabs);
+
+          const firstScreenSub = targetChild.subTabs.find((s: any) => s.name !== 'back_to_main');
+          if (firstScreenSub) {
+            props.navigation.navigate(firstScreenSub.name);
+          }
+          return true;
+        }
+
+        // 4. Clear active sub-menu if clicking standard root tabs
+        if (activeSubMenu) {
+          setActiveSubMenu(null);
+        }
+
+        return false;
+      }
+    );
+
+    const position = navigator.tabBar?.position ?? 'bottom';
+    const platformMode = navigator.tabBar?.mode ?? 'fixed';
+    const variant = platformMode === 'floating' ? 'floating' : 'solid';
+
+    // Filter generated tabs to ensure pre-registered sub-screens never bleed into the main UI bar view
+    const visibleTabs = tabBar.tabs.filter(
+      (t) => rootRouteNames.has(t.key) || t.key === 'back_to_main' || activeSubMenu?.some((sub) => sub.key === t.key)
+    );
+
+    return (
+      <ConnectedTabBar
+        routeName={focusedRouteName}
+        tabs={visibleTabs}
+        activeKey={tabBar.activeKey}
+        onPress={tabBar.onPress}
+        position={position}
+        variant={variant}
+        visible={isTabBarVisible}
+        safeArea={{
+          enabled: true,
+          edges: ['bottom'],
+        }}
+        keyboard={{
+          hideOnOpen: true,
+        }}
+      />
+    );
+  };
+
+  return (
+    <Tab.Navigator
+      screenOptions={getTabOptions(navigator.options)}
+      tabBar={
+        navigator.tabBar?.visible === false
+          ? () => null
+          : renderTabBar
+      }
+    >
+      {/* 1. Register main root screen nodes */}
+      {navigator.children.map((child: NavigationNode) => {
+        if (child.type === 'screen') {
+          return (
+            <Tab.Screen
+              key={child.name}
+              name={child.name}
+              component={getTransitionScreenComponent(child)}
+              options={getTabOptions(child.options)}
+            />
+          );
+        }
+
+        return (
+          <Tab.Screen
+            key={child.navigator.name}
+            name={child.navigator.name}
+            options={getTabOptions(child.navigator.options)}
+          >
+            {() => <NestedNavigator navigator={child.navigator} />}
+          </Tab.Screen>
+        );
+      })}
+
+      {/* 2. Pre-register all sub-screens globally with strict hidden tab button options */}
+      {navigator.children.flatMap((child: any) => {
+        if (child.type === 'screen' && child.subTabs) {
+          return child.subTabs
+            .filter((sub: any) => sub.name !== 'back_to_main' && sub.component)
+            .map((sub: any) => (
+              <Tab.Screen
+                key={sub.name}
+                name={sub.name}
+                component={getTransitionScreenComponent(sub)}
+                options={{
+                  ...getTabOptions(sub.options),
+                  tabBarButton: () => null,
+                  tabBarVisible: false,
+                } as any}
+              />
+            ));
+        }
+        return [];
+      })}
+    </Tab.Navigator>
+  );
+};

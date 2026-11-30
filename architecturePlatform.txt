@@ -1,0 +1,1072 @@
+./
+├── apps
+│   ├── mobile
+│   │   ├── App.tsx
+│   │   ├── Gemfile
+│   │   ├── Gemfile.lock
+│   │   ├── IntroScreen.tsx
+│   │   ├── README.md
+│   │   ├── ReactotronConfig.ts
+│   │   ├── __tests__
+│   │   │   └── App.test.tsx
+│   │   ├── android
+│   │   │   ├── app
+│   │   │   │   ├── build.gradle
+│   │   │   │   ├── debug.keystore
+│   │   │   │   ├── proguard-rules.pro
+│   │   │   │   └── src
+│   │   │   │       └── main
+│   │   │   │           ├── AndroidManifest.xml
+│   │   │   │           ├── assets
+│   │   │   │           │   └── index.android.bundle
+│   │   │   │           ├── java
+│   │   │   │           │   └── com
+│   │   │   │           │       └── smart_hrms_app
+│   │   │   │           │           ├── MainActivity.kt
+│   │   │   │           │           └── MainApplication.kt
+│   │   │   │           └── res
+│   │   │   │               ├── drawable
+│   │   │   │               │   └── rn_edit_text_material.xml
+│   │   │   │               ├── drawable-mdpi
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_backicon.png
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_backiconmask.png
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_clearicon.png
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_closeicon.png
+│   │   │   │               │   └── node_modules_reactnavigation_elements_lib_module_assets_searchicon.png
+│   │   │   │               ├── drawable-xhdpi
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_backicon.png
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_clearicon.png
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_closeicon.png
+│   │   │   │               │   └── node_modules_reactnavigation_elements_lib_module_assets_searchicon.png
+│   │   │   │               ├── drawable-xxhdpi
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_backicon.png
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_clearicon.png
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_closeicon.png
+│   │   │   │               │   └── node_modules_reactnavigation_elements_lib_module_assets_searchicon.png
+│   │   │   │               ├── drawable-xxxhdpi
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_backicon.png
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_clearicon.png
+│   │   │   │               │   ├── node_modules_reactnavigation_elements_lib_module_assets_closeicon.png
+│   │   │   │               │   └── node_modules_reactnavigation_elements_lib_module_assets_searchicon.png
+│   │   │   │               ├── mipmap-hdpi
+│   │   │   │               │   ├── ic_launcher.png
+│   │   │   │               │   └── ic_launcher_round.png
+│   │   │   │               ├── mipmap-mdpi
+│   │   │   │               │   ├── ic_launcher.png
+│   │   │   │               │   └── ic_launcher_round.png
+│   │   │   │               ├── mipmap-xhdpi
+│   │   │   │               │   ├── ic_launcher.png
+│   │   │   │               │   └── ic_launcher_round.png
+│   │   │   │               ├── mipmap-xxhdpi
+│   │   │   │               │   ├── ic_launcher.png
+│   │   │   │               │   └── ic_launcher_round.png
+│   │   │   │               ├── mipmap-xxxhdpi
+│   │   │   │               │   ├── ic_launcher.png
+│   │   │   │               │   └── ic_launcher_round.png
+│   │   │   │               ├── raw
+│   │   │   │               │   └── keep.xml
+│   │   │   │               └── values
+│   │   │   │                   ├── strings.xml
+│   │   │   │                   └── styles.xml
+│   │   │   ├── build.gradle
+│   │   │   ├── gradle
+│   │   │   │   └── wrapper
+│   │   │   │       ├── gradle-wrapper.jar
+│   │   │   │       └── gradle-wrapper.properties
+│   │   │   ├── gradle.properties
+│   │   │   ├── gradlew
+│   │   │   ├── gradlew.bat
+│   │   │   └── settings.gradle
+│   │   ├── app.json
+│   │   ├── babel.config.js
+│   │   ├── index.js
+│   │   ├── ios
+│   │   │   ├── Podfile
+│   │   │   ├── Podfile.lock
+│   │   │   ├── smart_hrms_app
+│   │   │   │   ├── AppDelegate.swift
+│   │   │   │   ├── Images.xcassets
+│   │   │   │   │   ├── AppIcon.appiconset
+│   │   │   │   │   │   └── Contents.json
+│   │   │   │   │   └── Contents.json
+│   │   │   │   ├── Info.plist
+│   │   │   │   ├── LaunchScreen.storyboard
+│   │   │   │   └── PrivacyInfo.xcprivacy
+│   │   │   ├── smart_hrms_app.xcodeproj
+│   │   │   │   ├── project.pbxproj
+│   │   │   │   ├── project.xcworkspace
+│   │   │   │   │   └── xcshareddata
+│   │   │   │   │       └── swiftpm
+│   │   │   │   │           └── configuration
+│   │   │   │   └── xcshareddata
+│   │   │   │       └── xcschemes
+│   │   │   │           └── smart_hrms_app.xcscheme
+│   │   │   └── smart_hrms_app.xcworkspace
+│   │   │       ├── contents.xcworkspacedata
+│   │   │       ├── xcshareddata
+│   │   │       │   └── swiftpm
+│   │   │       │       └── configuration
+│   │   │       └── xcuserdata
+│   │   │           └── gokul.xcuserdatad
+│   │   │               └── UserInterfaceState.xcuserstate
+│   │   ├── jest.config.js
+│   │   ├── metro.config.js
+│   │   ├── package-lock.json
+│   │   ├── package.json
+│   │   ├── patches
+│   │   │   ├── react-native-document-picker+9.3.1.patch
+│   │   │   └── react-native-document-picker+9.3.1.patch.backup
+│   │   ├── rn-config.json
+│   │   ├── src
+│   │   │   ├── hrms_app
+│   │   │   │   ├── bootstrap
+│   │   │   │   │   ├── ConfigurationConfigure.ts
+│   │   │   │   │   ├── StateConfigure.ts
+│   │   │   │   │   ├── TenantConfiguration.ts
+│   │   │   │   │   ├── TenantConfigure.ts
+│   │   │   │   │   ├── configuration
+│   │   │   │   │   │   └── AppConfiguration.ts
+│   │   │   │   │   └── configureNavigation.ts
+│   │   │   │   ├── navigation
+│   │   │   │   │   ├── appConfigureNavigation.ts
+│   │   │   │   │   ├── appNavigationRootTree.ts
+│   │   │   │   │   ├── hrmsTransitionTree.ts
+│   │   │   │   │   ├── index.ts
+│   │   │   │   │   ├── permissions
+│   │   │   │   │   │   ├── AppPermissions.ts
+│   │   │   │   │   │   ├── AppRoles.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── policies
+│   │   │   │   │   │   ├── AppNavigationPolicies.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── routes
+│   │   │   │   │   │   └── routeNames.ts
+│   │   │   │   │   ├── rules
+│   │   │   │   │   │   ├── AuthenticationRule.ts
+│   │   │   │   │   │   ├── NavigationRuleExecutor.ts
+│   │   │   │   │   │   ├── PermissionRule.ts
+│   │   │   │   │   │   ├── RoleRule.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── security
+│   │   │   │   │   │   ├── AppNavigationSecurityProvider.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── stacks
+│   │   │   │   │   │   ├── authStack.ts
+│   │   │   │   │   │   ├── chatProfileStack.ts
+│   │   │   │   │   │   ├── demo
+│   │   │   │   │   │   └── mainTabNavigator
+│   │   │   │   │   │       └── mainTabNavigator.ts
+│   │   │   │   │   ├── tests
+│   │   │   │   │   │   └── NavigationPolicyTest.ts
+│   │   │   │   │   └── transitions
+│   │   │   │   │       └── ChelseaTransitionController.ts
+│   │   │   │   ├── screens
+│   │   │   │   │   ├── AppLayout.tsx
+│   │   │   │   │   ├── GetStartScreen.tsx
+│   │   │   │   │   ├── MainNavigationScreen.tsx
+│   │   │   │   │   ├── auth
+│   │   │   │   │   │   ├── AttedanceList.tsx
+│   │   │   │   │   │   ├── AttendanceScreen.tsx
+│   │   │   │   │   │   ├── Calender.tsx
+│   │   │   │   │   │   ├── CreateAccount1.tsx
+│   │   │   │   │   │   ├── CreateAccount2.tsx
+│   │   │   │   │   │   ├── Dashboard.tsx
+│   │   │   │   │   │   ├── FindUI2Screen.tsx
+│   │   │   │   │   │   ├── InspoData.tsx
+│   │   │   │   │   │   ├── InspoData2.tsx
+│   │   │   │   │   │   ├── PaymentScreen.tsx
+│   │   │   │   │   │   ├── ProjectDetail.tsx
+│   │   │   │   │   │   └── TabCards.tsx
+│   │   │   │   │   ├── design-lab
+│   │   │   │   │   │   ├── ChatScreen.tsx
+│   │   │   │   │   │   ├── ChelseaChatScreen.tsx
+│   │   │   │   │   │   ├── ConfirmationScreen.tsx
+│   │   │   │   │   │   ├── CustomTransitionDemoScreen.tsx
+│   │   │   │   │   │   ├── Feedback.tsx
+│   │   │   │   │   │   ├── GenreOnboardingScreen.tsx
+│   │   │   │   │   │   ├── GlossinessScreen.tsx
+│   │   │   │   │   │   ├── Logo.tsx
+│   │   │   │   │   │   ├── MasterCleanScreen.tsx
+│   │   │   │   │   │   ├── MemoriesScreen.tsx
+│   │   │   │   │   │   ├── MenuScreen.tsx
+│   │   │   │   │   │   ├── NStreakScreen.tsx
+│   │   │   │   │   │   ├── NikeProductScreen.tsx
+│   │   │   │   │   │   ├── ProfileCard.tsx
+│   │   │   │   │   │   ├── ProfileScreen.tsx
+│   │   │   │   │   │   ├── SendScreen copy.tsx
+│   │   │   │   │   │   ├── SendScreen.tsx
+│   │   │   │   │   │   ├── TestImportComponent.tsx
+│   │   │   │   │   │   ├── UsersScreen.tsx
+│   │   │   │   │   │   ├── bankDashboardScreen.tsx
+│   │   │   │   │   │   ├── design_lan_index.tsx
+│   │   │   │   │   │   ├── intro.tsx
+│   │   │   │   │   │   ├── nike-orange-shoe.png
+│   │   │   │   │   │   ├── spicy-burger-hero.png
+│   │   │   │   │   │   └── sunset.jpeg
+│   │   │   │   │   └── leave-time-off-components
+│   │   │   │   │       ├── ApplyLeaveCard.tsx
+│   │   │   │   │       ├── LeaveBalanceCard.tsx
+│   │   │   │   │       ├── LeaveBalanceCarousel.tsx
+│   │   │   │   │       ├── LeaveCalendarCard.tsx
+│   │   │   │   │       ├── LeaveHome.tsx
+│   │   │   │   │       ├── RecentRequestsCard.tsx
+│   │   │   │   │       ├── TeamLeaveApprovalsCard.tsx
+│   │   │   │   │       ├── leave-time-off.styles.ts
+│   │   │   │   │       └── types.ts
+│   │   │   │   ├── stateManagment
+│   │   │   │   │   ├── configureHRMSState.ts
+│   │   │   │   │   ├── registerAppStates.ts
+│   │   │   │   │   ├── testUserState.ts
+│   │   │   │   │   └── user
+│   │   │   │   │       └── userState.ts
+│   │   │   │   └── storage
+│   │   │   │       └── database
+│   │   │   │           ├── Schema
+│   │   │   │           │   └── DatabaseSchema.ts
+│   │   │   │           ├── config
+│   │   │   │           └── migrations
+│   │   │   ├── platform
+│   │   │   │   ├── Platform.ts
+│   │   │   │   ├── bootstrap
+│   │   │   │   │   ├── PlatformBootstrap.tsx
+│   │   │   │   │   ├── StartupErrorScreen.tsx
+│   │   │   │   │   └── errors
+│   │   │   │   │       ├── PlatformStartupError.ts
+│   │   │   │   │       ├── PlatformStartupErrorCode.ts
+│   │   │   │   │       └── PlatformStartupErrorMessage.ts
+│   │   │   │   ├── engineRegister
+│   │   │   │   │   ├── Engine.ts
+│   │   │   │   │   └── EngineRegister.ts
+│   │   │   │   ├── phase_1_Core_Foundation
+│   │   │   │   │   ├── api
+│   │   │   │   │   │   ├── ApiClient.ts
+│   │   │   │   │   │   ├── ApiEngine.ts
+│   │   │   │   │   │   ├── contracts
+│   │   │   │   │   │   │   ├── ApiError.ts
+│   │   │   │   │   │   │   ├── AuthProvider.ts
+│   │   │   │   │   │   │   ├── HttpClient.ts
+│   │   │   │   │   │   │   ├── HttpRequest.ts
+│   │   │   │   │   │   │   ├── HttpResponse.ts
+│   │   │   │   │   │   │   ├── Logger.ts
+│   │   │   │   │   │   │   ├── NetworkMonitor.ts
+│   │   │   │   │   │   │   ├── RequestInterceptor.ts
+│   │   │   │   │   │   │   ├── ResponseInterceptor.ts
+│   │   │   │   │   │   │   ├── RetryPolicy.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── http
+│   │   │   │   │   │   │   └── FetchHttpClient.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── interceptors
+│   │   │   │   │   │   │   ├── AuthenticationInterceptor.ts
+│   │   │   │   │   │   │   ├── CommonHeadersInterceptor.ts
+│   │   │   │   │   │   │   ├── LoggingInterceptor.ts
+│   │   │   │   │   │   │   └── RequestIdInterceptor.ts
+│   │   │   │   │   │   ├── network
+│   │   │   │   │   │   │   └── DefaultNetworkMonitor.ts
+│   │   │   │   │   │   └── retry
+│   │   │   │   │   │       ├── DefaultRetryPolicy.ts
+│   │   │   │   │   │       ├── NetworkRetryPolicy.ts
+│   │   │   │   │   │       └── NoRetryPolicy.ts
+│   │   │   │   │   ├── configuration
+│   │   │   │   │   │   ├── di
+│   │   │   │   │   │   │   ├── ConfigurationDependencyKey.ts
+│   │   │   │   │   │   │   └── registerConfigurationDependencies.ts
+│   │   │   │   │   │   ├── engine
+│   │   │   │   │   │   │   ├── ConfigurationEngine.ts
+│   │   │   │   │   │   │   └── DefaultConfigurationEngine.ts
+│   │   │   │   │   │   └── models
+│   │   │   │   │   │       └── ConfigurationKey.ts
+│   │   │   │   │   ├── dependency
+│   │   │   │   │   │   ├── DependencyContainer.ts
+│   │   │   │   │   │   ├── DependencyError.ts
+│   │   │   │   │   │   ├── DependencyKey.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── designToken
+│   │   │   │   │   │   ├── DesignTokenEngine.ts
+│   │   │   │   │   │   ├── README.md 
+│   │   │   │   │   │   ├── animation
+│   │   │   │   │   │   │   ├── animation.ts
+│   │   │   │   │   │   │   ├── duration.ts
+│   │   │   │   │   │   │   ├── easing.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── border
+│   │   │   │   │   │   │   ├── border.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── style.ts
+│   │   │   │   │   │   │   └── width.ts
+│   │   │   │   │   │   ├── color
+│   │   │   │   │   │   │   ├── colors.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── palette.ts
+│   │   │   │   │   │   │   ├── semantic.ts
+│   │   │   │   │   │   │   └── state.ts
+│   │   │   │   │   │   ├── designTokenStructure.txt
+│   │   │   │   │   │   ├── hooks
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   └── useDesignTokens.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── opacity
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   └── opacity.ts
+│   │   │   │   │   │   ├── provider
+│   │   │   │   │   │   │   ├── DesignTokenContext.ts
+│   │   │   │   │   │   │   ├── DesignTokenProvider.tsx
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   └── useDesignTokenContext.ts
+│   │   │   │   │   │   ├── radius
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   └── radius.ts
+│   │   │   │   │   │   ├── shadow
+│   │   │   │   │   │   │   ├── elevation.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── shadow.ts
+│   │   │   │   │   │   │   └── shadowTokens.ts
+│   │   │   │   │   │   ├── size
+│   │   │   │   │   │   │   ├── avatar.ts
+│   │   │   │   │   │   │   ├── component.ts
+│   │   │   │   │   │   │   ├── icon.ts
+│   │   │   │   │   │   │   ├── image.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   └── size.ts
+│   │   │   │   │   │   ├── spacing
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   └── spacing.ts
+│   │   │   │   │   │   ├── types
+│   │   │   │   │   │   │   ├── designToken.types.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── typography
+│   │   │   │   │   │   │   ├── fonts.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── tokens
+│   │   │   │   │   │   │   │   ├── fontSize.ts
+│   │   │   │   │   │   │   │   ├── fontWeight.ts
+│   │   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   │   ├── letterSpacing.ts
+│   │   │   │   │   │   │   │   └── lineHeight.ts
+│   │   │   │   │   │   │   ├── typography.ts
+│   │   │   │   │   │   │   └── variants.ts
+│   │   │   │   │   │   ├── utils
+│   │   │   │   │   │   │   ├── buildDesignTokens.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   └── zIndex
+│   │   │   │   │   │       ├── index.ts
+│   │   │   │   │   │       └── zIndex.ts
+│   │   │   │   │   ├── events
+│   │   │   │   │   │   ├── EventEngine.ts
+│   │   │   │   │   │   ├── contracts
+│   │   │   │   │   │   │   ├── Event.ts
+│   │   │   │   │   │   │   ├── EventBus.ts
+│   │   │   │   │   │   │   └── EventHandler.ts
+│   │   │   │   │   │   ├── core
+│   │   │   │   │   │   │   └── DefaultEventBus.ts
+│   │   │   │   │   │   ├── errors
+│   │   │   │   │   │   │   └── EventError.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   └── types
+│   │   │   │   │   │       └── event.types.ts
+│   │   │   │   │   ├── reactQuery
+│   │   │   │   │   │   ├── config
+│   │   │   │   │   │   │   └── reactQueryConfig.ts
+│   │   │   │   │   │   ├── factory
+│   │   │   │   │   │   │   └── createQueryClient.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   └── provider
+│   │   │   │   │   │       └── ReactQueryConfigProvider.tsx
+│   │   │   │   │   ├── responsive
+│   │   │   │   │   │   ├── README.md 
+│   │   │   │   │   │   ├── ResponsiveEngine.ts
+│   │   │   │   │   │   ├── constants
+│   │   │   │   │   │   │   └── responsive.constants.ts
+│   │   │   │   │   │   ├── hooks
+│   │   │   │   │   │   │   └── useResponsive.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── tests
+│   │   │   │   │   │   │   ├── breakpoint.test.ts
+│   │   │   │   │   │   │   ├── responsive-value.test.ts
+│   │   │   │   │   │   │   └── scaling.test.ts
+│   │   │   │   │   │   ├── types
+│   │   │   │   │   │   │   ├── accessibility.types.ts
+│   │   │   │   │   │   │   ├── device.types.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── platform.types.ts
+│   │   │   │   │   │   │   ├── responsive.types.ts
+│   │   │   │   │   │   │   └── screen.types.ts
+│   │   │   │   │   │   └── utils
+│   │   │   │   │   │       ├── breakpoint.utils.ts
+│   │   │   │   │   │       ├── index.ts
+│   │   │   │   │   │       ├── platform.utils.ts
+│   │   │   │   │   │       ├── responsive-value.utils.ts
+│   │   │   │   │   │       └── scaling.utils.ts
+│   │   │   │   │   ├── safeArea
+│   │   │   │   │   │   ├── context
+│   │   │   │   │   │   │   └── SafeAreaContext.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── native
+│   │   │   │   │   │   │   ├── NativeSafeAreaProvider.ts
+│   │   │   │   │   │   │   └── NativeSafeAreaView.ts
+│   │   │   │   │   │   ├── provider
+│   │   │   │   │   │   │   ├── SafeAreaListener.tsx
+│   │   │   │   │   │   │   └── SafeAreaProvider.tsx
+│   │   │   │   │   │   └── types
+│   │   │   │   │   │       └── SafeArea.types.ts
+│   │   │   │   │   ├── storage
+│   │   │   │   │   │   ├── AnalyticsTestScreen.tsx
+│   │   │   │   │   │   ├── CacheTestScreen.tsx
+│   │   │   │   │   │   ├── EncryptionTestScreen.tsx
+│   │   │   │   │   │   ├── EventTestScreen.tsx
+│   │   │   │   │   │   ├── StorageEngine.ts
+│   │   │   │   │   │   ├── StorageTestRoute.tsx
+│   │   │   │   │   │   ├── StorageTestScreen.tsx
+│   │   │   │   │   │   ├── core
+│   │   │   │   │   │   │   ├── StorageConfigurator.ts
+│   │   │   │   │   │   │   ├── StorageContext.ts
+│   │   │   │   │   │   │   ├── StorageContextBuilder.ts
+│   │   │   │   │   │   │   ├── StorageInitializer.ts
+│   │   │   │   │   │   │   ├── StorageKeyBuilder.ts
+│   │   │   │   │   │   │   ├── StorageLifecycle.ts
+│   │   │   │   │   │   │   ├── StorageManager.ts
+│   │   │   │   │   │   │   ├── StoragePlatform.ts
+│   │   │   │   │   │   │   ├── StorageService.ts
+│   │   │   │   │   │   │   ├── StorageState.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── foundation
+│   │   │   │   │   │   │   ├── config
+│   │   │   │   │   │   │   │   ├── AnalyticsConfig.ts
+│   │   │   │   │   │   │   │   ├── CacheConfig.ts
+│   │   │   │   │   │   │   │   ├── DefaultConfig.ts
+│   │   │   │   │   │   │   │   ├── EncryptionConfig.ts
+│   │   │   │   │   │   │   │   ├── EnvironmentConfig.ts
+│   │   │   │   │   │   │   │   ├── EnvironmentLoader.ts
+│   │   │   │   │   │   │   │   ├── EnvironmentResolver.ts
+│   │   │   │   │   │   │   │   ├── PluginConfig.ts
+│   │   │   │   │   │   │   │   ├── PluginRuntimeDependencies.ts
+│   │   │   │   │   │   │   │   ├── PluginRuntimeDependencyResolver.ts
+│   │   │   │   │   │   │   │   ├── ProviderConfig.ts
+│   │   │   │   │   │   │   │   ├── StorageConfig.ts
+│   │   │   │   │   │   │   │   ├── SyncConfig.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   ├── constants
+│   │   │   │   │   │   │   │   ├── ErrorCodes.ts
+│   │   │   │   │   │   │   │   ├── EventNames.ts
+│   │   │   │   │   │   │   │   ├── PluginNames.ts
+│   │   │   │   │   │   │   │   ├── ProviderNames.ts
+│   │   │   │   │   │   │   │   ├── StorageNamespaces.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   ├── errors
+│   │   │   │   │   │   │   │   ├── EncryptionError.ts
+│   │   │   │   │   │   │   │   ├── PluginError.ts
+│   │   │   │   │   │   │   │   ├── ProviderError.ts
+│   │   │   │   │   │   │   │   ├── SerializationError.ts
+│   │   │   │   │   │   │   │   ├── StorageError.ts
+│   │   │   │   │   │   │   │   ├── SyncError.ts
+│   │   │   │   │   │   │   │   ├── ValidationError.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   ├── events
+│   │   │   │   │   │   │   │   ├── EventDispatcher.ts
+│   │   │   │   │   │   │   │   ├── EventEmitter.ts
+│   │   │   │   │   │   │   │   ├── StorageEvents.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── interfaces
+│   │   │   │   │   │   │   │   ├── IAnalytics.ts
+│   │   │   │   │   │   │   │   ├── ICache.ts
+│   │   │   │   │   │   │   │   ├── IEncryption.ts
+│   │   │   │   │   │   │   │   ├── IEventEmitter.ts
+│   │   │   │   │   │   │   │   ├── ILogger.ts
+│   │   │   │   │   │   │   │   ├── IMiddleware.ts
+│   │   │   │   │   │   │   │   ├── IMigration.ts
+│   │   │   │   │   │   │   │   ├── ISerializer.ts
+│   │   │   │   │   │   │   │   ├── IStoragePlugin.ts
+│   │   │   │   │   │   │   │   ├── IStorageProvider.ts
+│   │   │   │   │   │   │   │   ├── IStorageRouter.ts
+│   │   │   │   │   │   │   │   ├── IStorageService.ts
+│   │   │   │   │   │   │   │   ├── ISync.ts
+│   │   │   │   │   │   │   │   ├── IValidator.ts
+│   │   │   │   │   │   │   │   ├── ProviderRuntimeDependencies.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   ├── types
+│   │   │   │   │   │   │   │   ├── Environment.ts
+│   │   │   │   │   │   │   │   ├── EventType.ts
+│   │   │   │   │   │   │   │   ├── Platform.ts
+│   │   │   │   │   │   │   │   ├── PluginOptions.ts
+│   │   │   │   │   │   │   │   ├── PluginType.ts
+│   │   │   │   │   │   │   │   ├── ProviderOptions.ts
+│   │   │   │   │   │   │   │   ├── ProviderType.ts
+│   │   │   │   │   │   │   │   ├── SerializerType.ts
+│   │   │   │   │   │   │   │   ├── StorageContextPolicy.ts
+│   │   │   │   │   │   │   │   ├── StorageKey.ts
+│   │   │   │   │   │   │   │   ├── StorageMetadata.ts
+│   │   │   │   │   │   │   │   ├── StorageNamespace.ts
+│   │   │   │   │   │   │   │   ├── StorageOperation.ts
+│   │   │   │   │   │   │   │   ├── StorageOptions.ts
+│   │   │   │   │   │   │   │   ├── StorageRequest.ts
+│   │   │   │   │   │   │   │   ├── StorageResult.ts
+│   │   │   │   │   │   │   │   ├── StorageScope.ts
+│   │   │   │   │   │   │   │   ├── StorageStatus.ts
+│   │   │   │   │   │   │   │   ├── StorageValue.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   ├── utils
+│   │   │   │   │   │   │   │   ├── DateUtil.ts
+│   │   │   │   │   │   │   │   ├── JsonUtil.ts
+│   │   │   │   │   │   │   │   ├── Logger.ts
+│   │   │   │   │   │   │   │   ├── NamespaceBuilder.ts
+│   │   │   │   │   │   │   │   ├── ObjectUtil.ts
+│   │   │   │   │   │   │   │   ├── PlatformUtil.ts
+│   │   │   │   │   │   │   │   ├── PromiseUtil.ts
+│   │   │   │   │   │   │   │   ├── RetryUtil.ts
+│   │   │   │   │   │   │   │   ├── StringUtil.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   └── validators
+│   │   │   │   │   │   │       ├── ConfigValidator.ts
+│   │   │   │   │   │   │       ├── KeyValidator.ts
+│   │   │   │   │   │   │       ├── NamespaceValidator.ts
+│   │   │   │   │   │   │       ├── ValueValidator.ts
+│   │   │   │   │   │   │       └── index.ts
+│   │   │   │   │   │   ├── hooks
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── useNamespace.ts
+│   │   │   │   │   │   │   ├── useStorage.ts
+│   │   │   │   │   │   │   └── useStorageValue.ts
+│   │   │   │   │   │   ├── pipeline
+│   │   │   │   │   │   │   ├── AfterMiddleware.ts
+│   │   │   │   │   │   │   ├── BeforeMiddleware.ts
+│   │   │   │   │   │   │   ├── IMiddleware.ts
+│   │   │   │   │   │   │   ├── Pipeline.ts
+│   │   │   │   │   │   │   ├── PipelineContext.ts
+│   │   │   │   │   │   │   ├── PipelineResult.ts
+│   │   │   │   │   │   │   ├── PipelineRunner.ts
+│   │   │   │   │   │   │   ├── PluginHookMiddleware.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── plugins
+│   │   │   │   │   │   │   ├── BasePlugin.ts
+│   │   │   │   │   │   │   ├── PluginFactory.ts
+│   │   │   │   │   │   │   ├── analytics
+│   │   │   │   │   │   │   │   ├── AnalyticsPlugin.ts
+│   │   │   │   │   │   │   │   ├── MetricsCollector.ts
+│   │   │   │   │   │   │   │   ├── PerformanceTracker.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   ├── cache
+│   │   │   │   │   │   │   │   ├── CacheCleanup.ts
+│   │   │   │   │   │   │   │   ├── CacheConfig.ts
+│   │   │   │   │   │   │   │   ├── CacheEntry.ts
+│   │   │   │   │   │   │   │   ├── CacheManager.ts
+│   │   │   │   │   │   │   │   ├── CachePlugin.ts
+│   │   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   │   ├── memory
+│   │   │   │   │   │   │   │   │   ├── MemoryCache.ts
+│   │   │   │   │   │   │   │   │   └── MemoryCachePolicy.ts
+│   │   │   │   │   │   │   │   └── persistent
+│   │   │   │   │   │   │   │       ├── PersistentCache.ts
+│   │   │   │   │   │   │   │       └── PersistentCacheAdapter.ts
+│   │   │   │   │   │   │   ├── encryption
+│   │   │   │   │   │   │   │   ├── AESEncryption.ts
+│   │   │   │   │   │   │   │   ├── DevelopmentEncryptionKeyResolver.ts
+│   │   │   │   │   │   │   │   ├── EncryptionKeyResolver.ts
+│   │   │   │   │   │   │   │   ├── EncryptionManager.ts
+│   │   │   │   │   │   │   │   ├── EncryptionPlugin.ts
+│   │   │   │   │   │   │   │   ├── ICipherProvider.ts
+│   │   │   │   │   │   │   │   ├── IKdfProvider.ts
+│   │   │   │   │   │   │   │   ├── developmentEncryptionSecrets.ts
+│   │   │   │   │   │   │   │   ├── encryptionConfiguration.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   ├── sync
+│   │   │   │   │   │   │   │   ├── SyncManager.ts
+│   │   │   │   │   │   │   │   ├── SyncPlugin.ts
+│   │   │   │   │   │   │   │   ├── SyncQueue.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   └── ttl
+│   │   │   │   │   │   │       ├── TTLConfig.ts
+│   │   │   │   │   │   │       ├── TTLManager.ts
+│   │   │   │   │   │   │       ├── TTLPlugin.ts
+│   │   │   │   │   │   │       └── index.ts
+│   │   │   │   │   │   ├── providers
+│   │   │   │   │   │   │   ├── BaseStorageProvider.ts
+│   │   │   │   │   │   │   ├── ProviderConfigMapper.ts
+│   │   │   │   │   │   │   ├── ProviderFactory.ts
+│   │   │   │   │   │   │   ├── ProviderManager.ts
+│   │   │   │   │   │   │   ├── ProviderRuntimeDependencyResolver.ts
+│   │   │   │   │   │   │   ├── mobile
+│   │   │   │   │   │   │   │   ├── async-storage
+│   │   │   │   │   │   │   │   │   ├── AsyncStorageConfig.ts
+│   │   │   │   │   │   │   │   │   ├── AsyncStorageProvider.ts
+│   │   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   │   ├── mmkv
+│   │   │   │   │   │   │   │   │   ├── MMKVConfig.ts
+│   │   │   │   │   │   │   │   │   ├── MMKVProvider.ts
+│   │   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   │   ├── secure-storage
+│   │   │   │   │   │   │   │   │   ├── SecureStorageConfig.ts
+│   │   │   │   │   │   │   │   │   ├── SecureStorageProvider.ts
+│   │   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   │   └── sqlite
+│   │   │   │   │   │   │   │       ├── SQLiteConfig.ts
+│   │   │   │   │   │   │   │       ├── SQLiteDatabase.ts
+│   │   │   │   │   │   │   │       ├── SQLiteMigration.ts
+│   │   │   │   │   │   │   │       ├── SQLiteProvider.ts
+│   │   │   │   │   │   │   │       ├── index.ts
+│   │   │   │   │   │   │   │       └── migration
+│   │   │   │   │   │   │   │           ├── 000_create_storage.ts
+│   │   │   │   │   │   │   │           ├── 001_create_storage_metadata.ts
+│   │   │   │   │   │   │   │           ├── index.ts
+│   │   │   │   │   │   │   │           └── internal
+│   │   │   │   │   │   │   │               └── create_migration_history.ts
+│   │   │   │   │   │   │   └── providerRuntimeDependencies.ts
+│   │   │   │   │   │   ├── registry
+│   │   │   │   │   │   │   ├── EventRegistry.ts
+│   │   │   │   │   │   │   ├── NamespaceRegistry.ts
+│   │   │   │   │   │   │   ├── PluginRegistry.ts
+│   │   │   │   │   │   │   ├── ProviderRegistry.ts
+│   │   │   │   │   │   │   ├── SerializerRegistry.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── router
+│   │   │   │   │   │   │   ├── ContextPluginResolver.ts
+│   │   │   │   │   │   │   ├── ContextPolicyResolver.ts
+│   │   │   │   │   │   │   ├── ContextRoutingStrategy.ts
+│   │   │   │   │   │   │   ├── DefaultRoutingStrategy.ts
+│   │   │   │   │   │   │   ├── NamespaceResolver.ts
+│   │   │   │   │   │   │   ├── ProviderResolver.ts
+│   │   │   │   │   │   │   ├── RoutingStrategy.ts
+│   │   │   │   │   │   │   ├── StorageRouter.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── serializers
+│   │   │   │   │   │   │   ├── BinarySerializer.ts
+│   │   │   │   │   │   │   ├── CompressionSerializer.ts
+│   │   │   │   │   │   │   ├── EncryptionSerializer.ts
+│   │   │   │   │   │   │   ├── JsonSerializer.ts
+│   │   │   │   │   │   │   ├── Serializer.ts
+│   │   │   │   │   │   │   ├── SerializerPipeline.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── service
+│   │   │   │   │   │   │   └── SecureStorage.ts
+│   │   │   │   │   │   └── storageBootstrap
+│   │   │   │   │   │       ├── Database.ts
+│   │   │   │   │   │       ├── DatabaseConfig.ts
+│   │   │   │   │   │       ├── DatabaseInitializer.ts
+│   │   │   │   │   │       ├── SDKPlaygroundBootstrap.tsx
+│   │   │   │   │   │       ├── StorageConfigurationValidator.ts
+│   │   │   │   │   │       ├── index.ts
+│   │   │   │   │   │       ├── storageBootstrap.ts
+│   │   │   │   │   │       ├── storageConfiguration.ts
+│   │   │   │   │   │       ├── storageEnvironment.ts
+│   │   │   │   │   │       └── storageServices.ts
+│   │   │   │   │   └── systemUI
+│   │   │   │   │       └── StatusBar
+│   │   │   │   │           └── StatusBar.tsx
+│   │   │   │   ├── phase_2_Core_Platform_Services
+│   │   │   │   │   ├── ThemeEngine
+│   │   │   │   │   │   ├── README.md
+│   │   │   │   │   │   ├── ThemeContext.ts
+│   │   │   │   │   │   ├── ThemeProvider.tsx
+│   │   │   │   │   │   ├── constant.ts
+│   │   │   │   │   │   ├── createTheme.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── types.ts
+│   │   │   │   │   │   └── useTheme.ts
+│   │   │   │   │   ├── navigation
+│   │   │   │   │   │   ├── NavigationContainer.tsx
+│   │   │   │   │   │   ├── adapters
+│   │   │   │   │   │   │   ├── NavigationAdapter.ts
+│   │   │   │   │   │   │   ├── ReactNavigationAdapter.ts
+│   │   │   │   │   │   │   ├── ReactNavigationTabBarAdapter.ts
+│   │   │   │   │   │   │   ├── extensions
+│   │   │   │   │   │   │   │   ├── NavigationRuntimeController.ts
+│   │   │   │   │   │   │   │   ├── NavigationStateAdapter.ts
+│   │   │   │   │   │   │   │   ├── NavigationStateInspector.ts
+│   │   │   │   │   │   │   │   ├── NavigationStateReconciler.ts
+│   │   │   │   │   │   │   │   ├── NavigationStateRuntimeBridge.ts
+│   │   │   │   │   │   │   │   ├── NavigationStateUpdateCoordinator.ts
+│   │   │   │   │   │   │   │   ├── NavigationStateUpdateParticipant.ts
+│   │   │   │   │   │   │   │   ├── ReactNavigationRuntimeController.ts
+│   │   │   │   │   │   │   │   ├── ReactNavigationRuntimePort.ts
+│   │   │   │   │   │   │   │   ├── ReactNavigationRuntimePortImpl.ts
+│   │   │   │   │   │   │   │   ├── ReactNavigationStateAdapter.ts
+│   │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── builders
+│   │   │   │   │   │   │   ├── DrawerBuilder.tsx
+│   │   │   │   │   │   │   ├── ModalBuilder.tsx
+│   │   │   │   │   │   │   ├── NavigationNodeRenderer.tsx
+│   │   │   │   │   │   │   ├── NavigatorBuilder.tsx
+│   │   │   │   │   │   │   ├── NestedNavigator.tsx
+│   │   │   │   │   │   │   ├── RootBuilder.tsx
+│   │   │   │   │   │   │   ├── ScreenBuilder.tsx
+│   │   │   │   │   │   │   ├── StackBuilder.tsx
+│   │   │   │   │   │   │   ├── TabBuilder.tsx
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── configuration
+│   │   │   │   │   │   │   ├── NavigationCompatibilityChecker.ts
+│   │   │   │   │   │   │   ├── NavigationConfigurationManager.ts
+│   │   │   │   │   │   │   ├── NavigationConfigurationSnapshot.ts
+│   │   │   │   │   │   │   ├── NavigationTreeDiffer.ts
+│   │   │   │   │   │   │   ├── NavigationTreeValidator.ts
+│   │   │   │   │   │   │   ├── NavigationUpdateLock.ts
+│   │   │   │   │   │   │   ├── NavigationUpdatePlan.ts
+│   │   │   │   │   │   │   ├── NavigationUpdateTransaction.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── di
+│   │   │   │   │   │   │   ├── NavigationDependencyKey.ts
+│   │   │   │   │   │   │   └── registerNavigationDependencies.ts
+│   │   │   │   │   │   ├── engine
+│   │   │   │   │   │   │   └── NavigationEngine.ts
+│   │   │   │   │   │   ├── guards
+│   │   │   │   │   │   │   ├── NavigationGuard.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── hooks
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── useCurrentRoute.ts
+│   │   │   │   │   │   │   ├── useDeepLink.ts
+│   │   │   │   │   │   │   ├── useNavigationBuilder.tsx
+│   │   │   │   │   │   │   ├── useScrollTabBar.ts
+│   │   │   │   │   │   │   └── useUpdateNavigationTree.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── linking
+│   │   │   │   │   │   │   ├── handlers.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── linking.ts
+│   │   │   │   │   │   │   ├── parser.ts
+│   │   │   │   │   │   │   ├── prefixes.ts
+│   │   │   │   │   │   │   └── screens.ts
+│   │   │   │   │   │   ├── models
+│   │   │   │   │   │   │   ├── NavigationContext.ts
+│   │   │   │   │   │   │   ├── NavigationDecision.ts
+│   │   │   │   │   │   │   ├── NavigationNode.ts
+│   │   │   │   │   │   │   ├── NavigationRequest.ts
+│   │   │   │   │   │   │   ├── NavigationTabBarConfig.ts
+│   │   │   │   │   │   │   ├── NavigationTree.ts
+│   │   │   │   │   │   │   ├── Navigator.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── policies
+│   │   │   │   │   │   │   ├── DefaultNavigationPolicy.ts
+│   │   │   │   │   │   │   ├── NavigationPolicy.ts
+│   │   │   │   │   │   │   ├── NavigationPolicyConfig.ts
+│   │   │   │   │   │   │   ├── NavigationPolicyResolver.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── providers
+│   │   │   │   │   │   │   ├── DynamicNavigationProvider.tsx
+│   │   │   │   │   │   │   ├── NavigationProvider.tsx
+│   │   │   │   │   │   │   └── NavigationRenderer.tsx
+│   │   │   │   │   │   ├── registry
+│   │   │   │   │   │   │   ├── NavigationRegistry.ts
+│   │   │   │   │   │   │   ├── NavigationTreeRegistry.ts
+│   │   │   │   │   │   │   ├── NavigatorRegistry.ts
+│   │   │   │   │   │   │   ├── ScreenRegistry.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── rules
+│   │   │   │   │   │   │   ├── NavigationRule.ts
+│   │   │   │   │   │   │   ├── NavigationRuleResult.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── runtime
+│   │   │   │   │   │   │   ├── NavigationRuntimeAcknowledgement.ts
+│   │   │   │   │   │   │   ├── NavigationRuntimeSnapshot.ts
+│   │   │   │   │   │   │   ├── NavigationRuntimeStore.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── security
+│   │   │   │   │   │   │   ├── NavigationSecurityContextProvider.ts
+│   │   │   │   │   │   │   ├── NavigationSecurityProvider.ts
+│   │   │   │   │   │   │   ├── PermissionProvider.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── services
+│   │   │   │   │   │   │   ├── DefaultNavigationEngine.ts
+│   │   │   │   │   │   │   ├── DynamicNavigationEngine.ts
+│   │   │   │   │   │   │   ├── NavigationHistory.ts
+│   │   │   │   │   │   │   ├── NavigationRef.ts
+│   │   │   │   │   │   │   ├── NavigationService.ts
+│   │   │   │   │   │   │   ├── NavigationStatePersistence.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── state
+│   │   │   │   │   │   │   ├── NavigationStatePreserver.ts
+│   │   │   │   │   │   │   ├── NavigationStateReconciler.ts
+│   │   │   │   │   │   │   ├── NavigationStateSnapshot.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── transitions
+│   │   │   │   │   │   │   ├── DefaultTransitionScreenAdapter.ts
+│   │   │   │   │   │   │   ├── NavigationTransactionConfig.ts
+│   │   │   │   │   │   │   ├── TransitionConfig.ts
+│   │   │   │   │   │   │   ├── TransitionController.ts
+│   │   │   │   │   │   │   ├── TransitionManager.ts
+│   │   │   │   │   │   │   ├── TransitionRegistry.ts
+│   │   │   │   │   │   │   ├── TransitionTypes.ts
+│   │   │   │   │   │   │   ├── adapters
+│   │   │   │   │   │   │   │   ├── TransitionScreenAdapter.ts
+│   │   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   │   ├── native
+│   │   │   │   │   │   │   │   │   ├── ReanimatedTransitionDriver.ts
+│   │   │   │   │   │   │   │   │   ├── ReanimatedTransitionDriverFactory.ts
+│   │   │   │   │   │   │   │   │   └── useNativeScreenTransition.ts
+│   │   │   │   │   │   │   │   └── web
+│   │   │   │   │   │   │   │       └── WebTransitionDriver.ts
+│   │   │   │   │   │   │   ├── controllers
+│   │   │   │   │   │   │   │   ├── TransitionAnimationDriver.ts
+│   │   │   │   │   │   │   │   ├── TransitionController.ts
+│   │   │   │   │   │   │   │   └── TransitionControllerFactory.ts
+│   │   │   │   │   │   │   ├── hooks
+│   │   │   │   │   │   │   │   └── useScreenTransition.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   └── tree
+│   │   │   │   │   │   │       ├── TransitionTree.ts
+│   │   │   │   │   │   │       ├── TransitionTreeRegistry.ts
+│   │   │   │   │   │   │       ├── TransitionTreeResolver.ts
+│   │   │   │   │   │   │       ├── chatProfileTransitionTree.ts
+│   │   │   │   │   │   │       └── index.ts
+│   │   │   │   │   │   └── types
+│   │   │   │   │   │       ├── NavigationConfig.ts
+│   │   │   │   │   │       ├── RouteNames.ts
+│   │   │   │   │   │       ├── RouteParams.ts
+│   │   │   │   │   │       └── index.ts
+│   │   │   │   │   └── state
+│   │   │   │   │       ├── adapters
+│   │   │   │   │       │   ├── context
+│   │   │   │   │       │   │   ├── ContextStateAdapter.ts
+│   │   │   │   │       │   │   ├── ContextStateStore.ts
+│   │   │   │   │       │   │   ├── index.ts
+│   │   │   │   │       │   │   ├── metadata.ts
+│   │   │   │   │       │   │   └── versions
+│   │   │   │   │       │   │       └── ReactContextAdapter.ts
+│   │   │   │   │       │   ├── redux
+│   │   │   │   │       │   │   ├── ReduxStateAdapter.ts
+│   │   │   │   │       │   │   ├── ReduxStateStore.ts
+│   │   │   │   │       │   │   ├── index.ts
+│   │   │   │   │       │   │   ├── metadata.ts
+│   │   │   │   │       │   │   └── versions
+│   │   │   │   │       │   │       ├── ReduxV4Adapter.ts
+│   │   │   │   │       │   │       ├── ReduxV5Adapter.ts
+│   │   │   │   │       │   │       ├── ReduxVersionAdapter.ts
+│   │   │   │   │       │   │       └── metadata.ts
+│   │   │   │   │       │   └── redux-saga
+│   │   │   │   │       │       ├── ReduxSagaEffectAdapter.ts
+│   │   │   │   │       │       ├── index.ts
+│   │   │   │   │       │       ├── metadata.ts
+│   │   │   │   │       │       └── versions
+│   │   │   │   │       │           ├── ReduxSagaV1Adapter.ts
+│   │   │   │   │       │           ├── ReduxSagaV2Adapter.ts
+│   │   │   │   │       │           └── metadata.ts
+│   │   │   │   │       ├── builder
+│   │   │   │   │       │   └── StateConfigBuilder.ts
+│   │   │   │   │       ├── config
+│   │   │   │   │       │   ├── StateCompatibilityConfig.ts
+│   │   │   │   │       │   ├── StateConfig.ts
+│   │   │   │   │       │   ├── StateEffectConfig.ts
+│   │   │   │   │       │   └── StateProviderConfig.ts
+│   │   │   │   │       ├── contracts
+│   │   │   │   │       │   ├── EffectAdapter.ts
+│   │   │   │   │       │   ├── StateAdapter.ts
+│   │   │   │   │       │   ├── StateDefinition.ts
+│   │   │   │   │       │   ├── StateEffect.ts
+│   │   │   │   │       │   ├── StateEngine.ts
+│   │   │   │   │       │   └── StateStore.ts
+│   │   │   │   │       ├── core
+│   │   │   │   │       │   ├── DefaultStateEngine.ts
+│   │   │   │   │       │   ├── DefaultStateStore.ts
+│   │   │   │   │       │   ├── StateAdapterRegistry.ts
+│   │   │   │   │       │   └── StateRegistry.ts
+│   │   │   │   │       ├── di
+│   │   │   │   │       │   ├── StateDependencyKey.ts
+│   │   │   │   │       │   └── registerStateDependencies.ts
+│   │   │   │   │       ├── errors
+│   │   │   │   │       │   ├── StateAdapterError.ts
+│   │   │   │   │       │   ├── StateEngineError.ts
+│   │   │   │   │       │   ├── StateEngineNotInitializedError.ts
+│   │   │   │   │       │   ├── StateStoreNotFoundError.ts
+│   │   │   │   │       │   └── UnsupportedVersionError.ts
+│   │   │   │   │       ├── index.ts
+│   │   │   │   │       ├── react
+│   │   │   │   │       │   ├── StateProvider.tsx
+│   │   │   │   │       │   ├── useStateEngine.ts
+│   │   │   │   │       │   └── useStateStore.ts
+│   │   │   │   │       ├── registry
+│   │   │   │   │       │   ├── EffectAdapterRegistry.ts
+│   │   │   │   │       │   └── StateAdapterRegistry.ts
+│   │   │   │   │       └── version
+│   │   │   │   │           ├── AdapterMetadata.ts
+│   │   │   │   │           ├── CompatibilityChecker.ts
+│   │   │   │   │           ├── Version.ts
+│   │   │   │   │           ├── VersionRange.ts
+│   │   │   │   │           └── VersionResolver.ts
+│   │   │   │   ├── phase_3_Identity_And_Access
+│   │   │   │   │   └── tenant
+│   │   │   │   │       ├── config
+│   │   │   │   │       │   └── TenantConfig.ts
+│   │   │   │   │       ├── di
+│   │   │   │   │       │   ├── TenantDependencyKey.ts
+│   │   │   │   │       │   └── registerTenantDependencies.ts
+│   │   │   │   │       ├── engine
+│   │   │   │   │       │   ├── DefaultTenantEngine.ts
+│   │   │   │   │       │   └── TenantEngine.ts
+│   │   │   │   │       ├── index.ts
+│   │   │   │   │       └── models
+│   │   │   │   │           ├── Tenant.ts
+│   │   │   │   │           └── TenantContext.ts
+│   │   │   │   ├── providers
+│   │   │   │   │   └── AppProviders.tsx
+│   │   │   │   └── shared
+│   │   │   │       ├── components
+│   │   │   │       │   ├── Header
+│   │   │   │       │   │   ├── Header.styles.ts
+│   │   │   │       │   │   ├── Header.tokens.ts
+│   │   │   │       │   │   ├── Header.tsx
+│   │   │   │       │   │   └── Header.types.ts
+│   │   │   │       │   ├── NotchedTabCard
+│   │   │   │       │   │   ├── NotchedTabCard.styles.ts
+│   │   │   │       │   │   ├── NotchedTabCard.tokens.ts
+│   │   │   │       │   │   ├── NotchedTabCard.tsx
+│   │   │   │       │   │   ├── NotchedTabCard.types.ts
+│   │   │   │       │   │   ├── NotchedTabCardBackground.tsx
+│   │   │   │       │   │   ├── NotchedTabCardBody.tsx
+│   │   │   │       │   │   ├── Preview_NotchedTabCard.png
+│   │   │   │       │   │   ├── TabHeaderItem.tsx
+│   │   │   │       │   │   └── useNotchedTabCard.ts
+│   │   │   │       │   ├── form-engine
+│   │   │   │       │   │   ├── DynamicFormEngine.tsx
+│   │   │   │       │   │   ├── FormUIscreen.tsx
+│   │   │   │       │   │   ├── componentRegistry.tsx
+│   │   │   │       │   │   ├── fields
+│   │   │   │       │   │   │   ├── BaseFieldWrapper.tsx
+│   │   │   │       │   │   │   ├── FormDatePicker.tsx
+│   │   │   │       │   │   │   ├── FormDropdown.tsx
+│   │   │   │       │   │   │   ├── FormHeader.tsx
+│   │   │   │       │   │   │   ├── FormInput.tsx
+│   │   │   │       │   │   │   ├── FormRadioGroup.tsx
+│   │   │   │       │   │   │   ├── FormSwitch.tsx
+│   │   │   │       │   │   │   ├── FormUpload.tsx
+│   │   │   │       │   │   │   └── index.ts
+│   │   │   │       │   │   ├── form-engine.txt
+│   │   │   │       │   │   └── index.ts
+│   │   │   │       │   ├── layouts
+│   │   │   │       │   │   └── Screen
+│   │   │   │       │   │       ├── Screen.styles.ts
+│   │   │   │       │   │       ├── Screen.tsx
+│   │   │   │       │   │       ├── Screen.types.ts
+│   │   │   │       │   │       └── index.ts
+│   │   │   │       │   └── navigation
+│   │   │   │       │       └── TabBar
+│   │   │   │       │           ├── TabBar.constants.ts
+│   │   │   │       │           ├── TabBar.tsx
+│   │   │   │       │           ├── TabBar.types.ts
+│   │   │   │       │           ├── TabBarMetricsContext.tsx
+│   │   │   │       │           ├── TabBarOverlay.tsx
+│   │   │   │       │           ├── hooks
+│   │   │   │       │           │   └── useCustomTabBarHeight.ts
+│   │   │   │       │           ├── index.ts
+│   │   │   │       │           └── variants
+│   │   │   │       │               ├── CurvedTabBar.tsx
+│   │   │   │       │               ├── FloatingPillTabBar.tsx
+│   │   │   │       │               └── StandardTabBar.tsx
+│   │   │   │       ├── hooks
+│   │   │   │       │   ├── context
+│   │   │   │       │   │   └── TabBarVisibilityContext.tsx
+│   │   │   │       │   ├── useScreenOptions.ts
+│   │   │   │       │   └── useScrollTabBar.ts
+│   │   │   │       └── scrollables
+│   │   │   │           ├── AppFlatList.tsx
+│   │   │   │           ├── AppScrollView.tsx
+│   │   │   │           └── index.ts
+│   │   │   └── startup
+│   │   │       ├── SplashScreen.tsx
+│   │   │       ├── StartupController.tsx
+│   │   │       ├── StartupState.ts
+│   │   │       └── index.ts
+│   │   ├── ts-resolution.log
+│   │   └── tsconfig.json
+│   └── web
+│       ├── README.md
+│       ├── eslint.config.js
+│       ├── index.html
+│       ├── package.json
+│       ├── public
+│       │   ├── favicon.svg
+│       │   └── icons.svg
+│       ├── src
+│       │   ├── App.css
+│       │   ├── App.tsx
+│       │   ├── Dashboard copy.tsx
+│       │   ├── Dashboard.css
+│       │   ├── Dashboard.tsx
+│       │   ├── Dashboard2.css
+│       │   ├── DashboardBottomCard.css
+│       │   ├── DashboardProgress.css
+│       │   ├── DashboardRight.css
+│       │   ├── DynamicFormPlaybook.tsx
+│       │   ├── FormPlaybook.css
+│       │   ├── FormPlaybook.tsx
+│       │   ├── HandshakeLoader.tsx
+│       │   ├── UsersScreen.tsx
+│       │   ├── apiDebug.ts
+│       │   ├── apiLogger.ts
+│       │   ├── assets
+│       │   │   ├── hero.png
+│       │   │   ├── react.svg
+│       │   │   └── vite.svg
+│       │   ├── index.css
+│       │   ├── leave-time-off-components
+│       │   │   ├── ApplyLeaveCard.tsx
+│       │   │   ├── LeaveBalanceCard.tsx
+│       │   │   ├── LeaveCalendarCard.tsx
+│       │   │   ├── LeaveHome.tsx
+│       │   │   ├── RecentRequestsCard.tsx
+│       │   │   ├── TeamLeaveApprovalsCard.tsx
+│       │   │   ├── leave-time-off.css
+│       │   │   └── types.ts
+│       │   ├── main.tsx
+│       │   ├── shared
+│       │   │   └── form-engine
+│       │   │       ├── DynamicFormEngine.web.css
+│       │   │       ├── DynamicFormEngine.web.tsx
+│       │   │       ├── PersonalInfoFormScreen.web.tsx
+│       │   │       ├── componentRegistry.tsx
+│       │   │       └── fields
+│       │   │           ├── BaseFieldWrapper.web.tsx
+│       │   │           ├── FormDatePicker.web.css
+│       │   │           ├── FormDatePicker.web.tsx
+│       │   │           ├── FormDropdown.web.tsx
+│       │   │           ├── FormHeader.web.tsx
+│       │   │           ├── FormInput.web.tsx
+│       │   │           ├── FormRadioGroup.web.tsx
+│       │   │           ├── FormSwitch.web.tsx
+│       │   │           ├── FormUpload.web.css
+│       │   │           └── FormUpload.web.tsx
+│       │   ├── types
+│       │   │   └── react-native.d.ts
+│       │   └── utils
+│       │       └── vector-icons-mock.tsx
+│       ├── tsconfig.app.json
+│       ├── tsconfig.json
+│       ├── tsconfig.node.json
+│       └── vite.config.ts
+├── architecturePlatform.txt
+├── package.json
+├── packages
+│   ├── api
+│   │   ├── package.json
+│   │   └── src
+│   │       ├── apiClient.ts
+│   │       ├── apiMonitor.ts
+│   │       └── index.ts
+│   └── form-engine
+│       ├── package.json
+│       ├── src
+│       │   ├── adapters
+│       │   │   ├── StyleAdapter.native.ts
+│       │   │   ├── StyleAdapter.ts
+│       │   │   └── StyleAdapter.web.ts
+│       │   ├── core.ts
+│       │   ├── fields
+│       │   │   ├── BaseFieldWrapper.tsx
+│       │   │   ├── FormDropdown.tsx
+│       │   │   ├── FormHeader.tsx
+│       │   │   ├── FormInput.tsx
+│       │   │   ├── FormRadioGroup.tsx
+│       │   │   ├── FormSwitch.tsx
+│       │   │   └── index.ts
+│       │   ├── index.ts
+│       │   ├── schemas
+│       │   │   ├── index.ts
+│       │   │   └── personalInfoSchema.ts
+│       │   ├── types.ts
+│       │   └── utils.ts
+│       └── tsconfig.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+└── turbo.json
+
+246 directories, 824 files

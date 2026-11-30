@@ -1,0 +1,251 @@
+# Responsive Engine
+
+A reusable, framework-friendly responsive engine for React Native.
+
+---
+
+## Folder Structure
+
+```text
+responsive/
+│
+├── constants.ts
+├── types.ts
+├── breakpoint.ts
+├── scale.ts
+├── useResponsive.ts
+├── index.ts
+└── README.md
+```
+
+---
+
+# Architecture
+
+```text
+                React Native
+                      │
+        ┌─────────────┴─────────────┐
+        │                           │
+useWindowDimensions()        PixelRatio
+        │                           │
+        └─────────────┬─────────────┘
+                      │
+               useResponsive.ts
+                      │
+          ┌───────────┼────────────┐
+          │           │            │
+     breakpoint.ts  scale.ts   constants.ts
+          │
+          ▼
+      types.ts
+```
+
+---
+
+# Files
+
+---
+
+## constants.ts
+
+### Responsibility
+
+Stores shared responsive configuration.
+
+### Contains
+
+- Design reference size
+- Device names
+- Orientation names
+- Breakpoints
+- Scale limits
+- Accessibility constants
+
+### Does NOT contain
+
+- Functions
+- Hooks
+- Calculations
+- Business logic
+
+---
+
+## types.ts
+
+### Responsibility
+
+Defines all TypeScript contracts used by the responsive engine.
+
+### Contains
+
+- DeviceType
+- Orientation
+- BreakpointName
+- Breakpoint
+- ResponsiveInfo
+
+### Does NOT contain
+
+- Constants
+- Functions
+- Hooks
+
+---
+
+## breakpoint.ts
+
+### Responsibility
+
+Determines responsive state based on screen size.
+
+### Contains
+
+- getDeviceType()
+- getBreakpoint()
+- getOrientation()
+
+### Does NOT contain
+
+- React Native APIs
+- Scaling calculations
+
+---
+
+## scale.ts
+
+### Responsibility
+
+Performs responsive scaling calculations.
+
+### Contains
+
+- scale()
+- verticalScale()
+- moderateScale()
+- responsiveWidth()
+- responsiveHeight()
+- fontScale()
+
+### Does NOT contain
+
+- Hooks
+- Device detection
+- Business logic
+
+---
+
+## useResponsive.ts
+
+### Responsibility
+
+Provides current device information.
+
+### Uses
+
+- useWindowDimensions()
+- PixelRatio
+
+### Returns
+
+- width
+- height
+- device
+- breakpoint
+- orientation
+- pixelRatio
+- fontScale
+- isMobile
+- isTablet
+- isDesktop
+- isPortrait
+- isLandscape
+
+---
+
+## index.ts
+
+### Responsibility
+
+Exports the public API of the responsive engine.
+
+```ts
+import {
+  useResponsive,
+  scale,
+  verticalScale,
+  moderateScale,
+  responsiveWidth,
+  responsiveHeight,
+  fontScale,
+} from '@/foundation/responsive';
+```
+
+---
+
+# SOLID Principles
+
+| File | Responsibility |
+|------|----------------|
+| constants.ts | Configuration |
+| types.ts | Contracts |
+| breakpoint.ts | Device detection |
+| scale.ts | Scaling calculations |
+| useResponsive.ts | Device information |
+| index.ts | Public exports |
+
+Each file has a **single responsibility**.
+
+---
+
+# Usage
+
+```ts
+import {
+  useResponsive,
+  scale,
+  moderateScale,
+  responsiveWidth,
+  responsiveHeight,
+  fontScale,
+} from '@/foundation/responsive';
+
+const {
+  width,
+  height,
+  fontScale: systemFontScale,
+} = useResponsive();
+
+const styles = StyleSheet.create({
+  container: {
+    padding: scale(16, width),
+  },
+
+  image: {
+    width: responsiveWidth(90, width),
+    height: responsiveHeight(30, height),
+  },
+
+  title: {
+    fontSize: fontScale(18, systemFontScale),
+  },
+
+  button: {
+    borderRadius: moderateScale(12, width),
+  },
+});
+```
+
+---
+
+# Design Principles
+
+- SOLID
+- DRY
+- KISS
+- Type Safe
+- Modular
+- Reusable
+- Scalable
+- Testable
+- Enterprise Ready

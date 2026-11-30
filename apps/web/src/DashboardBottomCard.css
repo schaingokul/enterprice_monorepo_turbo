@@ -1,0 +1,143 @@
+/* Bottom Two Course Cards Grid */
+.bottom-course-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Course Card */
+.bottom-course-card {
+  background-color: #ffffff;
+  border-radius: 32px;
+  padding: 1.25rem;
+  border: 1px solid #e8e7e1;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Course Content */
+.bottom-course-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bottom-course-title {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: #18191c;
+}
+
+.bottom-course-author {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #888782;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.bottom-course-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.bottom-course-star {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #fbbd08;
+}
+
+.bottom-course-level {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  color: #888782;
+  margin-bottom: 0.25rem;
+}
+
+/* Progress and More Button */
+.bottom-course-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bottom-course-progress {
+  background-color: #18191c;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.bottom-course-more-button {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  border-radius: 50%;
+  background-color: #f4f3ee;
+  color: #888782;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.bottom-course-more-button:hover {
+  color: #000000;
+}
+
+.bottom-course-more-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Course Preview Image */
+.bottom-course-image-wrapper {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+
+.bottom-course-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Responsive Grid: 2 Columns */
+@media (min-width: 768px) {
+  .bottom-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small Screens */
+@media (max-width: 480px) {
+  .bottom-course-card {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .bottom-course-image-wrapper {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}

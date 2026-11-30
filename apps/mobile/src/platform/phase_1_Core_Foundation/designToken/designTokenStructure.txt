@@ -1,0 +1,70 @@
+designTokenEngine
+├── README.md 
+├── animation
+│   ├── animation.ts
+│   ├── duration.ts
+│   ├── easing.ts
+│   └── index.ts
+├── border
+│   ├── border.ts
+│   ├── index.ts
+│   ├── style.ts
+│   └── width.ts
+├── color
+│   ├── colors.ts
+│   ├── index.ts
+│   ├── palette.ts
+│   ├── semantic.ts
+│   └── state.ts
+├── hooks
+│   ├── index.ts
+│   └── useDesignTokens.ts
+├── index.ts
+├── opacity
+│   ├── index.ts
+│   └── opacity.ts
+├── provider
+│   ├── DesignTokenContext.ts
+│   ├── DesignTokenProvider.tsx
+│   ├── index.ts
+│   └── useDesignTokenContext.ts
+├── radius
+│   ├── index.ts
+│   └── radius.ts
+├── shadow
+│   ├── elevation.ts
+│   ├── index.ts
+│   ├── shadow.ts
+│   └── shadowTokens.ts
+├── size
+│   ├── avatar.ts
+│   ├── component.ts
+│   ├── icon.ts
+│   ├── image.ts
+│   ├── index.ts
+│   └── size.ts
+├── spacing
+│   ├── index.ts
+│   └── spacing.ts
+├── types
+│   ├── designToken.types.ts
+│   └── index.ts
+├── typography
+│   ├── fonts.ts
+│   ├── index.ts
+│   ├── tokens
+│   │   ├── fontSize.ts
+│   │   ├── fontWeight.ts
+│   │   ├── index.ts
+│   │   ├── letterSpacing.ts
+│   │   └── lineHeight.ts
+│   ├── typography.ts
+│   └── variants.ts
+├── utils
+│   ├── buildDesignTokens.ts
+│   └── index.ts
+└── zIndex
+    ├── index.ts
+    └── zIndex.ts
+
+16 directories, 52 files

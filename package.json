@@ -1,0 +1,30 @@
+{
+    "name": "enterprice-monorepo",
+    "version": "1.0.0",
+    "private": true,
+    "packageManager": "pnpm@12.15.0",
+    "scripts": {
+        "mobile.start": "pnpm --filter smart_hrms_app start -- --reset-cache",
+        "mobile.android.clean": "cd apps/mobile/android && ./gradlew clean",
+        "mobile.android": "pnpm --filter smart_hrms_app android",
+        "mobile.ios.pods": "cd apps/mobile/ios && pod install",
+        "mobile.ios": "pnpm --filter smart_hrms_app ios",
+
+
+    "web.start": "turbo run dev --filter=web",
+    "web.build": "turbo run build --filter=web",
+    "web.preview": "pnpm --filter web preview",
+
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "lint": "turbo run lint",
+    "test": "turbo run test"
+
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "turbo": "^2.11.10"
+    }
+}

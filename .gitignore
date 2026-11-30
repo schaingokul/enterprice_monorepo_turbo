@@ -1,0 +1,10 @@
+**/node_modules/
+.turbo/
+
+**/.env
+**/.env.*
+!**/.env.example
+**/debug.keystore
+apps/mobile/android/app/src/main/assets/index.android.bundle
+apps/mobile/ts-resolution.log
+**/*.backup

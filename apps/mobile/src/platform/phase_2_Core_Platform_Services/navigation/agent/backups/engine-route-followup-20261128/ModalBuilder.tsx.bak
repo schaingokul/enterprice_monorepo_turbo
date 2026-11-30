@@ -1,0 +1,72 @@
+import React from 'react';
+
+import {
+  createNativeStackNavigator,
+  NativeStackNavigationOptions,
+} from '@react-navigation/native-stack';
+
+import type {
+  ModalNavigator,
+  NavigationNode,
+} from '../models';
+
+import {
+  NestedNavigator,
+} from './NestedNavigator';
+import { buildScreen } from './ScreenBuilder';
+
+const Modal =
+  createNativeStackNavigator();
+
+export interface ModalBuilderProps {
+  navigator: ModalNavigator;
+}
+
+export const ModalBuilder: React.FC<
+  ModalBuilderProps
+> = ({ navigator }) => {
+  return (
+    <Modal.Navigator
+      {...(
+        navigator.options as NativeStackNavigationOptions
+      )}
+    >
+      {navigator.children.map(
+        (child: NavigationNode) => {
+          if (child.type === 'screen') {
+            const screen = buildScreen(child);
+
+            return (
+              <Modal.Screen
+                key={screen.name}
+                name={screen.name}
+                component={screen.component}
+                options={{
+                  presentation: 'modal',
+                  ...(
+                    screen.options as NativeStackNavigationOptions
+                  ),
+                }}
+              />
+            );
+          }
+
+          return (
+            <Modal.Screen
+              key={child.navigator.name}
+              name={child.navigator.name}
+              options={{
+                presentation: 'modal',
+                ...(
+                  child.navigator.options as NativeStackNavigationOptions
+                ),
+              }}
+            >
+              {() => <NestedNavigator navigator={child.navigator} />}
+            </Modal.Screen>
+          );
+        },
+      )}
+    </Modal.Navigator>
+  );
+};

@@ -1,0 +1,69 @@
+import React from 'react';
+
+import type {
+  Navigator,
+} from '../models';
+
+import {
+  StackBuilder,
+} from './StackBuilder';
+
+import {
+  TabBuilder,
+} from './TabBuilder';
+
+import {
+  DrawerBuilder,
+} from './DrawerBuilder';
+
+import {
+  ModalBuilder,
+} from './ModalBuilder';
+
+export interface NavigatorBuilderProps {
+  readonly navigator: Navigator;
+}
+
+export const NavigatorBuilder: React.FC<
+  NavigatorBuilderProps
+> = ({ navigator }) => {
+  switch (navigator.type) {
+    case 'stack':
+      console.log("Stack")
+      return (
+        <StackBuilder
+          navigator={navigator}
+        />
+      );
+
+    case 'tab':
+      console.log("tab")
+      return (
+        <TabBuilder
+          navigator={navigator}
+        />
+      );
+
+    case 'drawer':
+      console.log("drawer")
+      return (
+        <DrawerBuilder
+          navigator={navigator}
+        />
+      );
+
+    case 'modal':
+      console.log("modal")
+      return (
+        <ModalBuilder
+          navigator={navigator}
+        />
+      );
+
+    default:
+      const exhaustiveCheck = navigator;
+      throw new Error(
+        `Unsupported navigator type: ${navigator.type} / exhaustiveCheck - ${exhaustiveCheck}`,
+      );
+  }
+};

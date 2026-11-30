@@ -1,0 +1,38 @@
+import type { RouteParams } from '../types';
+
+/**
+ * Supported navigation actions.
+ */
+
+export type NavigationAction =
+  | 'navigate'
+  | 'push'
+  | 'replace'
+  | 'goBack'
+  | 'reset';
+
+  /**
+ * Navigation request configuration.
+ *
+ * Describes an operation requested by the application,
+ * including its destination, parameters, and optional source.
+ */
+
+export interface NavigationRequest {
+  readonly action: NavigationAction;
+
+  readonly routeName: string;
+
+  readonly params?: RouteParams;
+
+  /**
+   * Optional source of the navigation request.
+   *
+   * Examples:
+   * 'ui'
+   * 'deeplink'
+   * 'notification'
+   * 'system'
+   */
+  readonly source?: string;
+}

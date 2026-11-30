@@ -1,0 +1,215 @@
+
+import React, { useCallback, useRef } from 'react';
+
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+
+import {
+  useNavigation,
+  usePreventRemove,
+  useFocusEffect,
+} from '@react-navigation/native';
+
+import EntranceTemplate, {
+  EntranceTemplateRef,
+} from './ChelseaChatScreen';
+import LeaveBalanceCarousel from '../leave-time-off-components/LeaveBalanceCarousel';
+
+export default function ChatScreen() {
+
+  const navigation = useNavigation<any>();
+
+  const entranceRef = useRef<EntranceTemplateRef>(null);
+
+  const isLeaving = useRef(false);
+
+  const hasFocusedOnce = useRef(false);
+
+  // =========================================
+  // RESET AND REPLAY ENTRANCE ON FOCUS
+  // =========================================
+
+  useFocusEffect(
+    useCallback(() => {
+
+      // Allow navigation again
+      isLeaving.current = false;
+
+      // Replay entrance when returning to this screen
+      if (hasFocusedOnce.current) {
+        entranceRef.current?.enter();
+      }
+
+      hasFocusedOnce.current = true;
+
+      return () => {
+        // Screen loses focus
+      };
+
+    }, [])
+  );
+
+  // =========================================
+  // NAVIGATION WITH EXIT ANIMATION
+  // =========================================
+
+  const navigateWithAnimation = useCallback(
+    (action: () => void) => {
+
+      console.log('[CHAT] navigateWithAnimation CALLED', {
+        isLeaving: isLeaving.current,
+      });
+
+      if (isLeaving.current) return;
+
+      isLeaving.current = true;
+
+      if (entranceRef.current) {
+        entranceRef.current.exit(action);
+      } else {
+        action();
+      }
+
+    },
+    []
+  );
+
+  // =========================================
+  // HANDLE HARDWARE / NAVIGATION BACK
+  // =========================================
+
+  usePreventRemove(true, ({ data }) => {
+
+    // if (isLeaving.current) {
+    //   navigation.dispatch(data.action);
+    //   return;
+    // }
+
+     isLeaving.current = true;
+      navigation.dispatch(data.action);
+
+    // navigateWithAnimation(() => {
+    //   navigation.dispatch(data.action);
+    // });
+
+  });
+
+  // =========================================
+  // UI
+  // =========================================
+
+  return (
+
+    <EntranceTemplate
+
+      ref={entranceRef}
+
+      headerHeight="20%"
+      contentHeight="80%"
+
+      HeaderSources={
+
+        <View>
+
+          <Text style={styles.headerTitle}>
+            Chelsea Knight
+          </Text>
+
+          <Text style={styles.headerSubtitle}>
+            Web Designer
+          </Text>
+
+        </View>
+
+      }
+
+      ContentSources={
+
+        <View style={styles.content}>
+
+          <LeaveBalanceCarousel />
+
+          <TouchableOpacity
+            style={styles.button}
+            activeOpacity={0.8}
+            onPress={() => {
+
+              navigateWithAnimation(() => {
+                navigation.navigate('ChatProfileStack', {
+  screen: 'CustomTransitionDemo',
+});
+              });
+
+            }}
+          >
+
+            <Text style={styles.buttonText}>
+              Go to Profile
+            </Text>
+
+          </TouchableOpacity>
+
+        </View>
+
+      }
+
+    />
+
+  );
+
+}
+
+// =============================================
+// STYLES
+// =============================================
+
+const styles = StyleSheet.create({
+
+  headerTitle: {
+    fontSize: 25,
+    fontWeight: '700',
+    color: '#171719',
+  },
+
+  headerSubtitle: {
+    fontSize: 17,
+    color: '#777777',
+    marginTop: 5,
+  },
+
+  content: {
+    paddingTop: 20,
+  },
+
+  message: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    fontWeight: '600',
+  },
+
+  description: {
+    color: '#B7B7B9',
+    fontSize: 15,
+    lineHeight: 23,
+    marginTop: 12,
+  },
+
+  button: {
+    backgroundColor: '#E7FF4F',
+    padding: 18,
+    borderRadius: 50,
+    marginTop: 30,
+    alignItems: 'center',
+  },
+
+  buttonText: {
+    color: '#222222',
+    fontWeight: '700',
+    fontSize: 16,
+  },
+
+});
