@@ -112,7 +112,7 @@ const GetStartedScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.white, // Primary background (#6088d2)
+     // Primary background (#6088d2)
   },
   scrollContent: {
     padding: 16,

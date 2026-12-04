@@ -9,10 +9,18 @@ import { DependencyContainer } from './phase_1_Core_Foundation/dependency/Depend
 import { DefaultConfigurationEngine } from './phase_1_Core_Foundation/configuration/engine/DefaultConfigurationEngine';
 import { ConfigurationDependencyKey } from './phase_1_Core_Foundation/configuration/di/ConfigurationDependencyKey';
 
+// Modal Engine
+import { ModalDependencyKeys } from './phase_2_Core_Platform_Services/ModalEngine/di/ModalDependencyKeys';
+
+import { registerModalDependencies } from './phase_2_Core_Platform_Services/ModalEngine/di/registerModalDependencies';
+
+import { ModalEventEmitterAdapter } from './phase_2_Core_Platform_Services/ModalEngine/adapters/ModalEventEmitterAdapter';
+
 export class Platform {
     [x: string]: any;
   readonly engineRegister: EngineRegister;
   readonly dependencyContainer: DependencyContainer;
+
    private initializationPromise: Promise<void> | null = null;
 
     constructor() {
@@ -22,9 +30,11 @@ export class Platform {
       this.dependencyContainer =
         new DependencyContainer();
 
+
       this.registerEngines();
     }
-
+    
+    
   private registerEngines(): void {
     this.engineRegister.register(
       new ApiEngine(),
@@ -42,9 +52,41 @@ export class Platform {
       new DesignTokenEngine(),
     );
 
-    this.engineRegister.register(
-      new EventEngine(),
-    );
+        // ----------------------------------------
+    // 4. Resolve Modal Engine
+    // ----------------------------------------
+   
+
+    // this.engineRegister.register(
+    //   new EventEngine(),
+    // );
+
+
+     // 1. Create one EventEngine instance
+  const eventEngine = new EventEngine();
+  // 4. Register EventEngine
+  this.engineRegister.register(eventEngine);
+
+    // 2. Get its EventBus and create the adapter
+  const modalEventEmitter = new ModalEventEmitterAdapter(
+    eventEngine.getEventBus(),
+  );
+   // 3. Register ModalEngine dependencies
+  registerModalDependencies(
+    this.dependencyContainer,
+    this.engineRegister,
+    {
+      eventEmitter: modalEventEmitter,
+    },
+  );
+
+  // // 5. Resolve ModalEngine
+  // const modalEngine = this.dependencyContainer.resolve(
+  //   ModalDependencyKeys.ModalEngine,
+  // );
+
+  // // 6. Register ModalEngine
+  // this.engineRegister.register(modalEngine);
 
     const configurationEngine =
       new DefaultConfigurationEngine();
@@ -75,7 +117,8 @@ export class Platform {
 
     }
 
-    await this.engineRegister.initialize();
+    // await this.engineRegister.initialize();
+     await this.initializationPromise;
   }
 
   async dispose(): Promise<void> {

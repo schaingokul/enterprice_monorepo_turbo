@@ -53,7 +53,7 @@ flowchart TD
   B --> C[Dashboard drawer item]
   C --> D[MainTabs tab navigator]
   D --> E[TabBuilder]
-  E --> F[Shared TabBar]
+  E --> F[TabBarRenderer selects presentation]
   B --> G[Attendance]
   B --> H[Finance]
   B --> I[Profile]
@@ -64,6 +64,8 @@ flowchart TD
 ```
 
 At runtime, `AppProviders` resolves the engine and supplies `appNavigationRootTree` to the sole active `NavigationProvider`. After login, the screen requests `HRMSDrawer` with `MainTabs/Home` as its nested target. `RootBuilder` renders the stack, `NavigatorBuilder` dispatches `HRMSDrawer` to `DrawerBuilder`, and `DrawerBuilder` mounts the app-supplied custom content while rendering each configured child as a drawer route. Opening/closing gestures remain drawer UI actions. Selecting a drawer item emits `drawerItemPress`; `MainTabs` uses engine `navigate()` to enter its nested tab navigator, while drawer-owned screens use engine `jumpTo()`. Selecting a tab emits `tabPress` and calls engine `navigate()`. These requests pass through route lookup, policy rules, guards, `TransitionManager`, and `ReactNavigationAdapter`. `NavigationTargetResolver` maps the globally unique route name to its nested route chain; the adapter builds the nested React Navigation target or dispatches a drawer jump to the owning drawer state. Legacy `subTabs` are registered and validated as routes so they receive the same policy and guard checks. All routes remain under the single container and shared persistence.
+
+`TabBuilder` owns tab route composition. `TabBarRenderer` uses `navigator.tabBar.presentation` to select either the shared `TabBar` or the controlled `CustomTabBar` visual presentation. Both receive route-derived items and press callbacks from `ReactNavigationTabBarAdapter`; `CustomTabBar` does not own route state or call React Navigation. `MainTabs` selects it with `tabBar: { visible: true, presentation: 'custom', mode: 'floating' }`.
 
 The modal builder uses `ModalOptionsMapper` to convert the framework-neutral `NavigationOptions.modal` contract into native-stack screen options. When a modal navigator is mounted as a child of the root stack, `StackBuilder` also applies the modal screen's presentation, animation, and gesture settings to the root stack route so that the nested navigator presents over the existing app. This keeps React Navigation option types inside the builder boundary and removes the previous casts. Shared title and header settings continue to use the common navigation options.
 

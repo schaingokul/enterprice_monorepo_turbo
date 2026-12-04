@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContainer: {
-    backgroundColor: '#F9F6F0',
+   
     paddingBottom: 30,
   },
   header: {
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     borderColor: '#FFFFFF',
   },
   topCard: {
-    backgroundColor: '#f7dfb5',
+    // backgroundColor: '#f7dfb5',
     marginHorizontal: 8,
     borderRadius: 32,
     padding: 12,
@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
   },
   darkSection: {
-    backgroundColor: '#1E1E1E',
+    // backgroundColor: '#1E1E1E',
     borderTopLeftRadius: 36,
     borderTopRightRadius: 36,
     paddingHorizontal: 20,

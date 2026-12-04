@@ -164,7 +164,7 @@ PODS:
     - React-utils
     - ReactNativeDependencies
     - Yoga
-  - React-Core-prebuilt (0.86.0):
+  - React-Core-prebuilt (0.86.3):
     - ReactNativeDependencies
   - React-Core/CoreModulesHeaders (0.86.3):
     - hermes-engine
@@ -2796,7 +2796,7 @@ SPEC CHECKSUMS:
   React: 52dce66f71097ed7a4968673d95eeb8095ded74e
   React-callinvoker: afa0525ab27f4ffbb4c377f855fe9368edb099bc
   React-Core: fdb67992e049f2526ade3e258c21b8404e7943a3
-  React-Core-prebuilt: 13924a267683b3d6fa4bde9c80380becf83a9c5c
+  React-Core-prebuilt: 9abc518a8aa7aa4fa3bbbe52bc825bcd9fb3c3ce
   React-CoreModules: 456d91152aa283ddc6ae8abfcec3292af88912f6
   React-cxxreact: 73a20c0dde5ec221f98d5e4da0e71349ab48353d
   React-debug: d06757ac6c78b84af0c31e513a83662d6b8d0ac7
@@ -2863,7 +2863,7 @@ SPEC CHECKSUMS:
   React-viewtransitionnativemodule: 3977270cf367fd1562221047e2358a26da174f2d
   React-webperformancenativemodule: fb203d77856165582e519855fc13773a2855f9a6
   ReactAppDependencyProvider: bb350d1333fd459c1aabe782088419a9b8894d3a
-  ReactCodegen: b715c0d2d2781a294ed804123a6da60ad376e0c2
+  ReactCodegen: 9548d7d803369c1e1a9b63ca8f290faf45f66014
   ReactCommon: 02f6a489d5eb4ab79d7deba5cd4434e0ba351a07
   ReactNativeDependencies: 6738e602b46fd24aa453cd58267ec3bb8bf29d27
   RNDateTimePicker: 2b515feaee550b1e3657f384c07757c6588303ee
@@ -2871,11 +2871,11 @@ SPEC CHECKSUMS:
   RNKeychain: 6778b35b5bd067c322f8479526ac09b1d61f31d0
   RNNitroSQLite: 825b99ff107ca66b0e5b3d0294fa95714fc870e3
   RNReactNativeHapticFeedback: 16e5f7fd37e2acc5a33ea14f48bfd88ff43776ee
-  RNReanimated: f0f2c23652b71674ba588beccb3c8676edb76ca2
+  RNReanimated: 4d28d983c66d01a138c3038b863999b7526f524c
   RNScreens: 7fb621f7b7bf936e2ca7b25e46e07000d90c794c
   RNSVG: c07da016422deb01be5f33e4d68597a8d87b8908
   RNVectorIcons: 97f26211c07d69e45b189f9dd0dbbe5e2d2b0b92
-  RNWorklets: 276eeb742af7ba5f7808cfa8647c4adef39c6a14
+  RNWorklets: 277adb466c52e380035bf918abcd7e295aa0fa65
   Yoga: 18b74b3ade30bebc1904004dfaceae1dd02a330a
 
 PODFILE CHECKSUM: 4e5c6edcd14f57a7ed62f85e6d03360a487d7849

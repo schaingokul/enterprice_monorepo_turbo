@@ -1,49 +1,8 @@
-import React, { useRef, useState } from 'react';
-
-import {
-  Animated,
-  Dimensions,
-  Pressable,
-
-  StyleSheet,
-  Text,
-  View,
-  Easing,
-  TouchableOpacity,
-  useWindowDimensions,
-  StatusBar,
-  Image,
-} from 'react-native';
-
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import { useNavigationEngine } from '../../platform/phase_2_Core_Platform_Services/navigation/providers/NavigationProvider';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-
-import { Screen } from '../../platform/shared/components/layouts/Screen/Screen';
-import { TabBarOverlay } from '../../platform/shared/components/navigation/TabBar/TabBarOverlay';
-import { TabBarItem } from '../../platform/shared/components/navigation/TabBar/TabBar.types';
-import { Header } from '../../platform/shared/components/Header/Header';
-import MasterCleanScreen from './design-lab/MasterCleanScreen';
-import { MenuIcon, SearchIcon } from './design-lab/MemoriesScreen';
-import GetStartedScreen from './GetStartScreen';
-import LogoIcon from './design-lab/Logo';
-import ProfileCardScreen from './design-lab/ProfileCard';
+import React from 'react';
+import { StyleSheet } from 'react-native';
 import DesignLabScreen from './design-lab/design_lan_index';
-import { useScrollTabBar } from '../../platform/phase_2_Core_Platform_Services/navigation/hooks/useScrollTabBar';
-import BankDashboardScreen from './design-lab/bankDashboardScreen';
-import GlossinessScreen from './design-lab/GlossinessScreen';
-import BurgerDetailScreen from './design-lab/GlossinessScreen';
-import GenreOnboardingScreen from './design-lab/GenreOnboardingScreen';
-
-// import StorageTestScreen from '../../platform/phase_1_Core_Foundation/storage/StorageTestScreen';
-
-import { createStorageServices } from '../../platform/phase_1_Core_Foundation/storage/storageBootstrap/storageServices';
-import StorageTestRoute from '../../platform/phase_1_Core_Foundation/storage/StorageTestRoute';
-import { StorageEngine } from '../../platform/phase_1_Core_Foundation/storage/StorageEngine';
-import NikeProductScreen from './design-lab/NikeProductScreen';
-import ConfirmationScreen from './design-lab/ConfirmationScreen';
-import MenuScreen from './design-lab/MenuScreen';
-import StaticTabBarPreview from '../../platform/shared/components/navigation/TabBar/CustomTabBar';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import LinearGradient from 'react-native-linear-gradient';
 // ============================================================
 // SCREEN
 // ============================================================
@@ -1115,15 +1074,25 @@ export const COLORS = {
 // export default MainNavigationScreen;
 
 const MainNavigationScreen: React.FC = () => {
-const [menuVisible, setMenuVisible] = useState(true);
-
   return(
     <>
+     <LinearGradient
+  colors={[
+  
+    '#8DA9C4', // Steel Blue
+    '#CFE3F3', // Ice Blue
+    '#F4F8FB', // Snow White Blue
+  ]}
+  locations={[0, 0.25, 0.5, 0.75, 1]}
+  start={{ x: 0, y: 0 }}
+  end={{ x: 1, y: 1 }}
+  style={styles.gradient}
+>
     <SafeAreaView style={styles.container} edges={["top"]}>
 
     {/* <StorageTestRoute storageEngine={new StorageEngine} /> */}
      {/* <DesignLabScreen /> */}
-     <StaticTabBarPreview />
+     <DesignLabScreen />
      {/* <NikeProductScreen /> */}
      {/* <ConfirmationScreen /> */}
      {/* <View style={styles.container}>
@@ -1155,6 +1124,7 @@ const [menuVisible, setMenuVisible] = useState(true);
         </Pressable>
       </View> */}
      </SafeAreaView>
+     </LinearGradient>
     </>
   )
 }
@@ -1163,6 +1133,9 @@ const [menuVisible, setMenuVisible] = useState(true);
 export default MainNavigationScreen
 
 const styles = StyleSheet.create({
+    gradient: {
+    flex: 1,
+  },
   container: {
     flex: 1,
   },

@@ -7,11 +7,14 @@ import {
 
 import type { NavigationNode, NavigationOptions, TabNavigator } from '../models';
 import { useNavigationEngine } from '../providers/NavigationEngineContext';
-import type { TabBarItem } from '../../../shared/components/navigation/TabBar/TabBar.types';
 import { buildScreen } from './ScreenBuilder';
 import { NestedNavigator } from './NestedNavigator';
 import { TabBarRenderer } from './tab/TabBarRenderer';
-import { handleCustomTabPress } from './tab/TabBuilderLogic';
+import {
+  getSubMenuForRoute,
+  handleCustomTabPress,
+  type ActiveTabSubMenu,
+} from './tab/TabBuilderLogic';
 
 const Tab = createBottomTabNavigator();
 
@@ -63,7 +66,7 @@ const renderNode = (child: NavigationNode): React.ReactElement => {
 };
 
 export const TabBuilder: React.FC<TabBuilderProps> = ({ navigator }) => {
-  const [activeSubMenu, setActiveSubMenu] = useState<TabBarItem[] | null>(null);
+  const [selectedSubMenu, setSelectedSubMenu] = useState<ActiveTabSubMenu | null>(null);
   const navigationEngine = useNavigationEngine();
 
   const requestNavigation = useCallback(
@@ -82,25 +85,45 @@ export const TabBuilder: React.FC<TabBuilderProps> = ({ navigator }) => {
     },
     [navigationEngine],
   );
+  const clearSelectedSubMenu = useCallback(() => {
+    setSelectedSubMenu(null);
+  }, []);
 
   const renderTabBar = useCallback(
-    (navigationProps: BottomTabBarProps) => (
-      <TabBarRenderer
-        navigator={navigator}
-        navigationProps={navigationProps}
-        activeSubMenu={activeSubMenu}
-        onNavigate={requestNavigation}
-        onCustomTabPress={(tab) =>
-          handleCustomTabPress(tab, {
-            navigator,
-            navigate: requestNavigation,
-            activeSubMenu,
-            setActiveSubMenu,
-          })
-        }
-      />
-    ),
-    [activeSubMenu, navigator, requestNavigation],
+    (navigationProps: BottomTabBarProps) => {
+      const activeRoute = navigationProps.state.routes[navigationProps.state.index];
+      const routeSubMenu = activeRoute
+        ? getSubMenuForRoute(navigator, activeRoute.name)
+        : null;
+      const waitingForSubRoute = activeRoute && selectedSubMenu &&
+        activeRoute.name === selectedSubMenu.originRouteName;
+      const activeSubMenu = routeSubMenu ?? (
+        waitingForSubRoute ? selectedSubMenu.items : null
+      );
+
+      return (
+        <TabBarRenderer
+          navigator={navigator}
+          navigationProps={navigationProps}
+          activeSubMenu={activeSubMenu}
+          onSubMenuRouteResolved={
+            selectedSubMenu && routeSubMenu
+              ? clearSelectedSubMenu
+              : undefined
+          }
+          onNavigate={requestNavigation}
+          onCustomTabPress={(tab) =>
+            handleCustomTabPress(tab, {
+              navigator,
+              currentRouteName: activeRoute?.name ?? '',
+              navigate: requestNavigation,
+              setActiveSubMenu: (selection) => setSelectedSubMenu(selection),
+            })
+          }
+        />
+      );
+    },
+    [clearSelectedSubMenu, navigator, requestNavigation, selectedSubMenu],
   );
 
   return (

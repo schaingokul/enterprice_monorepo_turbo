@@ -1,9 +1,35 @@
-import type { Dispatch, SetStateAction } from 'react';
-
 import type { NavigationNode, Navigator, ScreenNode } from '../../models';
 import type { TabBarItem } from '../../../../shared/components/navigation/TabBar/TabBar.types';
 
-export type TabSubMenuState = Dispatch<SetStateAction<TabBarItem[] | null>>;
+export interface ActiveTabSubMenu {
+  readonly parentRouteName: string;
+  readonly originRouteName: string;
+  readonly items: TabBarItem[];
+}
+
+/** Resolve the submenu from the currently focused parent or child route. */
+export const getSubMenuForRoute = (
+  navigator: Navigator,
+  routeName: string,
+): TabBarItem[] | null => {
+  const owner = navigator.children.find((node): node is ScreenNode =>
+    node.type === 'screen' && Boolean(
+      node.name === routeName ||
+      node.subTabs?.some((subTab) => subTab.name === routeName)
+    ),
+  );
+
+  if (!owner?.subTabs?.length) {
+    return null;
+  }
+
+  return owner.subTabs.map((subTab) => ({
+    key: subTab.name,
+    label: subTab.name === 'back_to_main'
+      ? 'Back'
+      : subTab.options?.title ?? subTab.name,
+  }));
+};
 
 export const getRootTabRouteNames = (
   children: readonly NavigationNode[],
@@ -68,9 +94,9 @@ export const filterTabBarItems = (
 
 interface CustomTabPressContext {
   readonly navigator: Navigator;
+  readonly currentRouteName: string;
   readonly navigate: (routeName: string) => void;
-  readonly activeSubMenu: readonly TabBarItem[] | null;
-  readonly setActiveSubMenu: TabSubMenuState;
+  readonly setActiveSubMenu: (selection: ActiveTabSubMenu | null) => void;
 }
 
 /** Preserves the app's existing nested-tab behavior in one focused handler. */
@@ -78,11 +104,10 @@ export const handleCustomTabPress = (
   tab: TabBarItem,
   context: CustomTabPressContext,
 ): boolean => {
-  const { navigator, navigate, activeSubMenu, setActiveSubMenu } = context;
+  const { navigator, currentRouteName, navigate, setActiveSubMenu } = context;
 
   if (tab.key === 'back_to_main') {
     setActiveSubMenu(null);
-
     const firstChild = navigator.children.find(
       (child) => child.type === 'screen' || child.type === 'navigator',
     );
@@ -114,14 +139,11 @@ export const handleCustomTabPress = (
   );
 
   if (targetChild?.subTabs?.length) {
-    const subMenu: TabBarItem[] = targetChild.subTabs.map((subTab) => ({
-      key: subTab.name,
-      label: subTab.name === 'back_to_main'
-        ? 'Back'
-        : subTab.options?.title ?? subTab.name,
-    }));
-
-    setActiveSubMenu(subMenu);
+    setActiveSubMenu({
+      parentRouteName: targetChild.name,
+      originRouteName: currentRouteName,
+      items: getSubMenuForRoute(navigator, targetChild.name) ?? [],
+    });
 
     const firstSubTab = targetChild.subTabs.find(
       (subTab) => subTab.name !== 'back_to_main',
@@ -134,10 +156,7 @@ export const handleCustomTabPress = (
     return true;
   }
 
-  if (activeSubMenu) {
-    setActiveSubMenu(null);
-  }
-
+  setActiveSubMenu(null);
   return false;
 };
 

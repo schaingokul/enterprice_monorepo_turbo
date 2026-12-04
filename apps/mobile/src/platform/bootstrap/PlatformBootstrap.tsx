@@ -48,6 +48,7 @@ import {
 import {
   getPlatformStartupErrorMessage,
 } from './errors/PlatformStartupErrorMessage';
+import { ApplicationConfigure } from '../../hrms_app/bootstrap/ApplicationConfigure';
 
 
 export const PlatformBootstrap = ({
@@ -90,26 +91,31 @@ export const PlatformBootstrap = ({
           );
 
 
-          configureNavigation(
-            platform.dependencyContainer,
-          );
+          // configureNavigation(
+          //   platform.dependencyContainer,
+          // );
 
 
-          ConfigurationConfigure(
-            platform.dependencyContainer,
-          );
+          // ConfigurationConfigure(
+          //   platform.dependencyContainer,
+          // );
 
 
-          TenantConfigure(
-            platform.dependencyContainer,
-            platform.engineRegister,
-          );
+          // TenantConfigure(
+          //   platform.dependencyContainer,
+          //   platform.engineRegister,
+          // );
 
 
           StateConfigure(
             platform.dependencyContainer,
           );
 
+
+          ApplicationConfigure(
+            platform.dependencyContainer,
+            platform.engineRegister,
+          );
 
           await runTests();
 
@@ -183,6 +189,7 @@ export const PlatformBootstrap = ({
                 setTenantInactive(
                   inactive,
                 );
+
               },
             );
 

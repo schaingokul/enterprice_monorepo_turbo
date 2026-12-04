@@ -2,10 +2,10 @@ import type { Navigator } from '../../../models';
 import type { TabBarItem } from '../../../../../shared/components/navigation/TabBar/TabBar.types';
 import {
   filterTabBarItems,
+  getSubMenuForRoute,
   getRootTabRouteNames,
   getTabBarVisibility,
   handleCustomTabPress,
-  type TabSubMenuState,
 } from '../TabBuilderLogic';
 
 const screen = (name: string, options?: { tabBar?: { visible?: boolean } }) => ({
@@ -58,32 +58,60 @@ describe('TabBuilderLogic', () => {
     )).toEqual([tabs[0], tabs[2], tabs[3]]);
   });
 
-  it('preserves submenu selection and navigation behavior', () => {
+  it('resolves a parent screen submenu when the parent or one of its child routes is active', () => {
     const navigator = createTabNavigator([
       {
         ...screen('Reports'),
         subTabs: [
+          { type: 'screen', name: 'back_to_main', component: () => null, options: { title: '<' } },
+          { type: 'screen', name: 'ReportList', component: () => null, options: { title: 'Report list' } },
+        ],
+      },
+    ]);
+
+    expect(getSubMenuForRoute(navigator, 'Reports')).toEqual([
+      { key: 'back_to_main', label: 'Back' },
+      { key: 'ReportList', label: 'Report list' },
+    ]);
+    expect(getSubMenuForRoute(navigator, 'ReportList')).toEqual([
+      { key: 'back_to_main', label: 'Back' },
+      { key: 'ReportList', label: 'Report list' },
+    ]);
+    expect(getSubMenuForRoute(navigator, 'Home')).toBeNull();
+  });
+
+  it('opens the first child route when a parent tab with a submenu is pressed', () => {
+    const navigator = createTabNavigator([
+      {
+        ...screen('Reports'),
+        subTabs: [
+          { type: 'screen', name: 'back_to_main', component: () => null, options: { title: '<' } },
           { type: 'screen', name: 'ReportList', component: () => null, options: { title: 'Report list' } },
         ],
       },
     ]);
     const navigate = jest.fn();
-    const setActiveSubMenu: TabSubMenuState = jest.fn();
+    const setActiveSubMenu = jest.fn();
 
     const handled = handleCustomTabPress(
       { key: 'Reports', label: 'Reports' },
       {
         navigator,
+        currentRouteName: 'Home',
         navigate,
-        activeSubMenu: null,
         setActiveSubMenu,
       },
     );
 
     expect(handled).toBe(true);
-    expect(setActiveSubMenu).toHaveBeenCalledWith([
-      { key: 'ReportList', label: 'Report list' },
-    ]);
+    expect(setActiveSubMenu).toHaveBeenCalledWith({
+      parentRouteName: 'Reports',
+      originRouteName: 'Home',
+      items: [
+        { key: 'back_to_main', label: 'Back' },
+        { key: 'ReportList', label: 'Report list' },
+      ],
+    });
     expect(navigate).toHaveBeenCalledWith('ReportList');
   });
 });

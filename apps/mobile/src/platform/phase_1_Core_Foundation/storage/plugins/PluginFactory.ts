@@ -124,7 +124,7 @@ export class PluginFactory {
         return new AnalyticsPlugin({ name, dependencies });
 
       case PluginType.SYNC:
-        return new SyncPlugin({ name });
+        return new SyncPlugin({ name ,  dependencies,});
 
       default:
         throw new Error(

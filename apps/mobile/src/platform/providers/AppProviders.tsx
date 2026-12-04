@@ -1,5 +1,6 @@
 import React, {
   PropsWithChildren,
+  useState,
 } from 'react';
 
 import {
@@ -42,6 +43,8 @@ import {
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
 
+import { ModalHostProvider } from '../phase_2_Core_Platform_Services/ModalEngine/providers/ModalHostProvider';
+
 
 export const AppProviders = ({
   children,
@@ -56,9 +59,15 @@ export const AppProviders = ({
 
           <ReactQueryConfigProvider>
 
-            <AppNavigationProvider>
-              {children}
-            </AppNavigationProvider>
+              <ModalHostProvider >
+
+                  <AppNavigationProvider>
+
+                    {children}
+
+                  </AppNavigationProvider>
+
+              </ModalHostProvider>
 
           </ReactQueryConfigProvider>
 
@@ -71,37 +80,79 @@ export const AppProviders = ({
 };
 
 
+// const AppNavigationProvider = ({
+//   children,
+// }: PropsWithChildren) => {
+
+//   const navigationEngine =
+//     platform.dependencyContainer.resolve(
+//       NavigationDependencyKey.NavigationEngine,
+//     );
+
+//    const navigationRuntimeStore =
+//   platform.dependencyContainer.resolve(
+//     NavigationDependencyKey.NavigationRuntimeStore,
+//   ) as NavigationRuntimeStore;
+
+// const navigationRuntimeAcknowledgement =
+//   platform.dependencyContainer.resolve(
+//     NavigationDependencyKey.NavigationRuntimeAcknowledgement,
+//   ) as NavigationRuntimeAcknowledgement;
+
+//   const navigationStatePersistence =
+//     platform.dependencyContainer.resolve(
+//       NavigationDependencyKey.NavigationStatePersistence,
+//     );
+
+//   return (
+//     <NavigationProvider
+//       engine={navigationEngine}
+//       tree={appNavigationRootTree}
+//       runtimeStore={navigationRuntimeStore}
+//       runtimeAcknowledgement={navigationRuntimeAcknowledgement}
+//       statePersistence={navigationStatePersistence}
+//     >
+//       {children}
+//     </NavigationProvider>
+//   );
+// };
+
 const AppNavigationProvider = ({
   children,
 }: PropsWithChildren) => {
 
-  const navigationEngine =
-    platform.dependencyContainer.resolve(
-      NavigationDependencyKey.NavigationEngine,
-    );
+  const [
+    navigationDependencies,
+  ] = useState(() => {
 
-   const navigationRuntimeStore =
-  platform.dependencyContainer.resolve(
-    NavigationDependencyKey.NavigationRuntimeStore,
-  ) as NavigationRuntimeStore;
+    console.log('[Navigation] Resolving dependencies');
 
-const navigationRuntimeAcknowledgement =
-  platform.dependencyContainer.resolve(
-    NavigationDependencyKey.NavigationRuntimeAcknowledgement,
-  ) as NavigationRuntimeAcknowledgement;
+    return {
+      engine: platform.dependencyContainer.resolve(
+        NavigationDependencyKey.NavigationEngine,
+      ),
 
-  const navigationStatePersistence =
-    platform.dependencyContainer.resolve(
-      NavigationDependencyKey.NavigationStatePersistence,
-    );
+      runtimeStore: platform.dependencyContainer.resolve(
+        NavigationDependencyKey.NavigationRuntimeStore,
+      ) as NavigationRuntimeStore,
+
+      runtimeAcknowledgement: platform.dependencyContainer.resolve(
+        NavigationDependencyKey.NavigationRuntimeAcknowledgement,
+      ) as NavigationRuntimeAcknowledgement,
+
+      statePersistence: platform.dependencyContainer.resolve(
+        NavigationDependencyKey.NavigationStatePersistence,
+      ),
+    };
+  });
 
   return (
     <NavigationProvider
-      engine={navigationEngine}
+      engine={navigationDependencies.engine}
       tree={appNavigationRootTree}
-      runtimeStore={navigationRuntimeStore}
-      runtimeAcknowledgement={navigationRuntimeAcknowledgement}
-      statePersistence={navigationStatePersistence}
+      runtimeStore={navigationDependencies.runtimeStore}
+      runtimeAcknowledgement={navigationDependencies.runtimeAcknowledgement}
+      statePersistence={navigationDependencies.statePersistence}
     >
       {children}
     </NavigationProvider>

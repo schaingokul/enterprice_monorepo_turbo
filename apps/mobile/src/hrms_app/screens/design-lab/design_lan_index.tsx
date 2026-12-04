@@ -196,13 +196,9 @@ const DesignLabScreen = ({ dataList = SCREENS_DATA }: { dataList?: ScreenItem[] 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
   },
   titleContainer: {
-    padding: 20,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
+    padding: 20,  
   },
   title: {
     fontSize: 24,
@@ -211,14 +207,14 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 14,
-    color: '#6B7280',
+    color: '#393434',
     marginTop: 4,
   },
   listContainer: {
     padding: 16,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'transparent',
     padding: 18,
     borderRadius: 12,
     flexDirection: 'row',
@@ -228,39 +224,39 @@ const styles = StyleSheet.create({
     height: 60,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: Platform.select({ ios: 0.1, android: 0.2, default: 0.1 }),
+    shadowOpacity: Platform.select({ ios: 0.1, android: 0.1, default: 0.1 }),
     shadowRadius: 2,
-    elevation: 2,
+  
   },
   cardText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#374151',
+    color: '#2d2d2d',
   },
   arrow: {
     fontSize: 22,
-    color: '#9CA3AF',
+    color: '#2d2d2d',
     fontWeight: '300',
   },
   header: {
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'transparent',
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
+    borderBottomColor: 'transparent',
     zIndex: 10,
   },
   backButton: {
     alignSelf: 'flex-start',
     paddingVertical: 6,
     paddingHorizontal: 12,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: 'transparent',
     borderRadius: 6,
   },
   backButtonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#4B5563',
+    color: '#2d2d2d',
   },
   screenContainer: {
     flex: 1,

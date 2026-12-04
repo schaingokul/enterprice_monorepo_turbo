@@ -5,14 +5,14 @@ import FeedbackScreen from '../../../screens/design-lab/Feedback';
 
 import type { Navigator } from '../../../../platform/phase_2_Core_Platform_Services/navigation/models';
 import MainNavigationScreen from '../../../screens/MainNavigationScreen';
-import CalendarScreen from '../../../screens/auth/Calender';
 import AttendanceScreen from '../../../screens/auth/AttendanceScreen';
+import { RequestDashboardScreen } from '../../../screens/request/RequestDashboard';
 
 export const mainTabNavigator: Navigator = {
   name: 'MainTabs',
   type: 'tab',
 
-  tabBar: { visible: false, },
+  tabBar: { visible: true, presentation: 'custom', mode: 'floating' },
 
   children: [
   {
@@ -26,19 +26,19 @@ export const mainTabNavigator: Navigator = {
     },
 
     {
-      name: 'Memories',
+      name: 'Request',
       type: 'screen',
-      component: MemoriesScreen,
+      component: RequestDashboardScreen,
 
       options: {
         header: { visible: false, },
         tabBar: { visible: true, },
       },
       subTabs: [
-       { type: 'screen', name: 'back_to_main', component: MemoriesScreen, options: { title: '<' } },
-        { type: 'screen', name: 'Calendar', component: MemoriesScreen, options: { title: 'Album' } },
-        { type: 'screen', name: 'Attedance', component: AttendanceScreen, options: { title: 'Attendance' } },
-        { type: 'screen', name: 'Library', component: SendScreen, options: { title: 'Library' } },
+       { type: 'screen', name: 'back_to_main', component: RequestDashboardScreen, options: { title: '<' } },
+        { type: 'screen', name: 'Calendar', component: RequestDashboardScreen, options: { title: 'Request' } },
+        // { type: 'screen', name: 'Attedance', component: AttendanceScreen, options: { title: 'Attendance' } },
+        // { type: 'screen', name: 'Library', component: SendScreen, options: { title: 'Library' } },
       ],
     },
 
@@ -53,16 +53,16 @@ export const mainTabNavigator: Navigator = {
       },
     },
 
-    {
-      name: 'Feedback',
-      type: 'screen',
-      component: FeedbackScreen,
+    // {
+    //   name: 'Feedback',
+    //   type: 'screen',
+    //   component: FeedbackScreen,
 
-      options: {
-       header: { visible: false, },
-        tabBar: { visible: true, },
-      },
-    },
+    //   options: {
+    //    header: { visible: false, },
+    //     tabBar: { visible: true, },
+    //   },
+    // },
     
   ],
 };

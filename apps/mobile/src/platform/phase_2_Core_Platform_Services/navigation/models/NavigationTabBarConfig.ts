@@ -19,6 +19,9 @@ export interface NavigationTabBarConfig {
    */
   readonly mode?: 'fixed' | 'floating';
 
+  /** Selects the shared standard bar or the app's injected custom presentation. */
+  readonly presentation?: 'standard' | 'custom';
+
   /**
    * Whether TabBar overlays screen content.
    */

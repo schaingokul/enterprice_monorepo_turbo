@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
+  Animated,
   TouchableOpacity,
   ScrollView,
   StyleSheet,
@@ -9,8 +10,12 @@ import {
   Platform,
   UIManager,
   SafeAreaView,
+  useWindowDimensions,
 } from 'react-native';
 import Svg, { Path, Circle } from 'react-native-svg';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {Ionicons} from '@react-native-vector-icons/ionicons';
+import type { TabBarItem, TabBarProps } from './TabBar.types';
 
 if (
   Platform.OS === 'android' &&
@@ -466,6 +471,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#E8E8E8',
+
   },
   switcherRow: {
     flexDirection: 'row',
@@ -474,6 +480,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     maxHeight: 58,
+
   },
   switcherBtn: {
     paddingVertical: 8,
@@ -643,5 +650,235 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '700',
     lineHeight: 12,
+  },
+});
+
+/**
+ * Production tab-bar presentation. Route state and navigation callbacks are
+ * supplied by TabBarRenderer; this component owns only the visual design.
+ */
+export const CustomTabBar: React.FC<TabBarProps> = ({
+  tabs,
+  activeKey,
+  onPress,
+  onLongPress,
+  visible = true,
+  styles: customStyles,
+  testID,
+}) => {
+  const insets = useSafeAreaInsets();
+  const { width: screenWidth } = useWindowDimensions();
+  const barWidth = Math.max(0, screenWidth - 32);
+  const translateY = useRef(new Animated.Value(visible ? 0 : 100)).current;
+  const opacity = useRef(new Animated.Value(visible ? 1 : 0)).current;
+
+  useEffect(() => {
+    const animation = Animated.parallel([
+      Animated.timing(translateY, {
+        toValue: visible ? 0 : 100,
+        duration: 380,
+        useNativeDriver: true,
+      }),
+      Animated.timing(opacity, {
+        toValue: visible ? 1 : 0,
+        duration: 380,
+        useNativeDriver: true,
+      }),
+    ]);
+
+    animation.start();
+    return () => animation.stop();
+  }, [opacity, translateY, visible]);
+
+  const renderIcon = (tab: TabBarItem, active: boolean): React.ReactNode => {
+  
+    if (active && tab.activeIcon) {
+      return tab.activeIcon;
+    }
+
+    if (typeof tab.icon === 'function') {
+      return tab.icon({
+        focused: active,
+        color: active ? '#111111' : '#9A9A9A',
+        size: 22,
+      });
+    }
+
+    if (tab.icon) {
+      return tab.icon;
+    }
+
+    const fallbackIcons: Record<string, string> = {
+      Home: 'home-outline',
+      Memories: 'images-outline',
+      Send: 'send-outline',
+      Feedback: 'chatbubble-ellipses-outline',
+       Back: 'arrow-back',
+  'Back to Home': 'home',
+    Request: 'file-tray-full-outline',
+  'Leave Request': 'calendar-outline',
+  'Permission Request': 'time-outline',
+  'On Duty Request': 'briefcase-outline',
+  'Travel Request': 'airplane-outline',
+    };
+    
+     const label = tab.label?.trim() ?? '';
+  const iconName = fallbackIcons[label] ?? 'ellipse-outline';
+
+    return (
+      <Ionicons
+        // name={fallbackIcons[tab.key] ?? 'ellipse-outline'}
+        name={iconName as any}
+        size={22}
+        color={active ? '#111111' : '#9A9A9A'}
+      />
+    );
+  };
+
+  return (
+    <Animated.View
+      pointerEvents={visible ? 'auto' : 'none'}
+      testID={testID}
+      style={[
+        customBarStyles.container,
+        customStyles?.container,
+        {
+          bottom: Math.max(insets.bottom, 12),
+          transform: [{ translateY }],
+          opacity,
+        },
+      ]}
+    >
+      <View style={[customBarStyles.pill, { width: barWidth }]}>
+          {tabs.map((tab) => {
+            const active = activeKey === tab.key;
+            const badgeVisible = tab.badge !== undefined && tab.badge !== false;
+
+            return (
+              <TouchableOpacity
+                key={tab.key}
+                accessibilityRole="tab"
+                accessibilityLabel={tab.accessibilityLabel ?? tab.label}
+                accessibilityHint={tab.accessibilityHint}
+                accessibilityState={{ selected: active, disabled: !!tab.disabled }}
+                disabled={!!tab.disabled}
+                testID={tab.testID}
+                activeOpacity={0.82}
+                onPress={() => onPress(tab)}
+                onLongPress={() => onLongPress?.(tab)}
+                style={[
+                  customBarStyles.item,
+                  customStyles?.item,
+                  active && [customBarStyles.activeItem, customStyles?.activeItem],
+                  tab.disabled && customBarStyles.disabledItem,
+                ]}
+              >
+                <View style={customBarStyles.iconWrapper}>
+                  {renderIcon(tab, active)}
+                  {badgeVisible && (
+                    <View style={[customBarStyles.badge, customStyles?.badge]}>
+                      {typeof tab.badge === 'boolean' ? null : (
+                        <Text style={customBarStyles.badgeText}>{tab.badge}</Text>
+                      )}
+                    </View>
+                  )}
+                </View>
+                {Boolean(tab.label) && (
+                  <Text
+                    numberOfLines={1}
+                    style={[
+                      customBarStyles.label,
+                      active ? customBarStyles.activeLabel : customBarStyles.inactiveLabel,
+                      customStyles?.label,
+                      active ? customStyles?.activeLabel : customStyles?.inactiveLabel,
+                    ]}
+                  >
+                    {tab.label}
+                  </Text>
+                )}
+              </TouchableOpacity>
+            );
+          })}
+      </View>
+    </Animated.View>
+  );
+};
+
+const customBarStyles = StyleSheet.create({
+  container: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    zIndex: 999,
+  },
+  pill: {
+    minHeight: 58,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingHorizontal: 6,
+    borderRadius: 29,
+    backgroundColor: '#F7F7F7',
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 14,
+    elevation: 6,
+  },
+  item: {
+    flex: 1,
+    minWidth: 0,
+    height: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+    borderRadius: 22,
+  },
+  activeItem: {
+    backgroundColor: '#E5E5E5',
+    paddingHorizontal: 6,
+  },
+  disabledItem: {
+    opacity: 0.45,
+  },
+  iconWrapper: {
+    position: 'relative',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  label: {
+    marginLeft: 6,
+    flexShrink: 1,
+    fontSize: 13,
+    fontWeight: '600',
+    letterSpacing: -0.2,
+  },
+  activeLabel: {
+    color: '#111111',
+  },
+  inactiveLabel: {
+    color: '#777777',
+    fontWeight: '500',
+  },
+  badge: {
+    position: 'absolute',
+    top: -3,
+    right: -5,
+    minWidth: 8,
+    height: 8,
+    paddingHorizontal: 3,
+    borderRadius: 9,
+    backgroundColor: '#E52521',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: {
+    color: '#FFFFFF',
+    fontSize: 9,
+    fontWeight: '700',
   },
 });

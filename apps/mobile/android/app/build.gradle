@@ -122,3 +122,8 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// def vectorIconsFontsGradle = file("../../node_modules/react-native-vector-icons/fonts.gradle")
+// if (vectorIconsFontsGradle.exists()) {
+//     apply from: vectorIconsFontsGradle
+// }

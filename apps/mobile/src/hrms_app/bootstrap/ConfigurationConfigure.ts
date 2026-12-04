@@ -9,6 +9,7 @@ import {
 import {
   TenantConfiguration,
 } from './TenantConfiguration';
+import { ModalConfiguration } from './ModalConfiguration';
 
 
 export function ConfigurationConfigure(
@@ -25,12 +26,22 @@ export function ConfigurationConfigure(
     TenantConfiguration,
   );
 
+   configurationEngine.set(
+    'modal',
+    ModalConfiguration,
+  );
+
   console.log(
-    '[ConfigurationConfigure] Tenant configuration registered',
+    '[ConfigurationConfigure] Application configuration registered',
   );
 
   console.log(
     '[ConfigurationConfigure] Tenant status:',
     TenantConfiguration.defaultTenant?.status,
+  );
+
+   console.log(
+    '[ConfigurationConfigure] Modal status:',
+    ModalConfiguration.defaults,
   );
 }

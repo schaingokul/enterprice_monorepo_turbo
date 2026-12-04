@@ -323,8 +323,8 @@ const AttedanceList = () => {
   };
 
   return (
-    <SafeAreaView style={styles.Safecontainer} edges={['bottom']}>
-    {/* //   <StatusBar barStyle="dark-content" backgroundColor="#F6F6F6" /> */}
+    <SafeAreaView style={styles.Safecontainer} edges={['top','bottom']}>
+     <StatusBar barStyle="dark-content" backgroundColor="#F6F6F6" />
 <View style={styles.container}>
          {/* <Header
             title={headerStaticData.HeaderTitle}

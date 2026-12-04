@@ -291,7 +291,7 @@ export const TabBar: React.FC<TabBarProps & { navigationMode?: 'auto' | 'gesture
       </Svg>
 
       {/* Render Floating Center Action Button */}
-      {/* <TouchableOpacity
+      <TouchableOpacity
         activeOpacity={0.85}
         style={[styles.fabButton, centerFab?.style, customStyles?.fab]}
         onPress={() => centerFab?.onPress?.()}
@@ -301,7 +301,7 @@ export const TabBar: React.FC<TabBarProps & { navigationMode?: 'auto' | 'gesture
         ) : (
           <Text style={styles.fabIcon}>+</Text>
         )}
-      </TouchableOpacity> */}
+      </TouchableOpacity>
 
       {/* Tab Row Layout */}
       <View style={[styles.tabItemsContainer, { bottom: isGestureMode ? Math.max(insets.bottom, 20) : 10 }]}>

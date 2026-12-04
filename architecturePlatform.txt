@@ -1,4 +1,5 @@
 ./
+├── README.md
 ├── apps
 │   ├── mobile
 │   │   ├── App.tsx
@@ -78,6 +79,7 @@
 │   │   │   ├── gradlew.bat
 │   │   │   └── settings.gradle
 │   │   ├── app.json
+│   │   ├── architecturePlatform.txt
 │   │   ├── babel.config.js
 │   │   ├── index.js
 │   │   ├── ios
@@ -120,16 +122,38 @@
 │   │   ├── src
 │   │   │   ├── hrms_app
 │   │   │   │   ├── bootstrap
+│   │   │   │   │   ├── ApplicationConfigure.ts
 │   │   │   │   │   ├── ConfigurationConfigure.ts
+│   │   │   │   │   ├── ModalConfiguration.ts
+│   │   │   │   │   ├── ModalConfigure.ts
 │   │   │   │   │   ├── StateConfigure.ts
 │   │   │   │   │   ├── TenantConfiguration.ts
 │   │   │   │   │   ├── TenantConfigure.ts
 │   │   │   │   │   ├── configuration
 │   │   │   │   │   │   └── AppConfiguration.ts
 │   │   │   │   │   └── configureNavigation.ts
+│   │   │   │   ├── modal
+│   │   │   │   │   ├── components
+│   │   │   │   │   │   └── SuccessModal.tsx
+│   │   │   │   │   ├── configuration
+│   │   │   │   │   ├── definitions
+│   │   │   │   │   │   └── HrmsModalDefinitions.ts
+│   │   │   │   │   ├── registry
+│   │   │   │   │   │   └── registerHrmsModals.ts
+│   │   │   │   │   └── service
+│   │   │   │   │       ├── HrmsModal.ts
+│   │   │   │   │       ├── HrmsModalService.ts
+│   │   │   │   │       └── createHrmsModalService.ts
 │   │   │   │   ├── navigation
+│   │   │   │   │   ├── __tests__
+│   │   │   │   │   │   └── mainDrawerNavigator.test.ts
 │   │   │   │   │   ├── appConfigureNavigation.ts
 │   │   │   │   │   ├── appNavigationRootTree.ts
+│   │   │   │   │   ├── drawer
+│   │   │   │   │   │   ├── HRMSDrawerContent.styles.ts
+│   │   │   │   │   │   └── HRMSDrawerContent.tsx
+│   │   │   │   │   ├── hooks
+│   │   │   │   │   │   └── useEngineBackNavigation.ts
 │   │   │   │   │   ├── hrmsTransitionTree.ts
 │   │   │   │   │   ├── index.ts
 │   │   │   │   │   ├── permissions
@@ -154,6 +178,7 @@
 │   │   │   │   │   │   ├── authStack.ts
 │   │   │   │   │   │   ├── chatProfileStack.ts
 │   │   │   │   │   │   ├── demo
+│   │   │   │   │   │   ├── mainDrawerNavigator.ts
 │   │   │   │   │   │   └── mainTabNavigator
 │   │   │   │   │   │       └── mainTabNavigator.ts
 │   │   │   │   │   ├── tests
@@ -163,6 +188,7 @@
 │   │   │   │   ├── screens
 │   │   │   │   │   ├── AppLayout.tsx
 │   │   │   │   │   ├── GetStartScreen.tsx
+│   │   │   │   │   ├── HelpAssistantScreen.tsx
 │   │   │   │   │   ├── MainNavigationScreen.tsx
 │   │   │   │   │   ├── auth
 │   │   │   │   │   │   ├── AttedanceList.tsx
@@ -203,16 +229,20 @@
 │   │   │   │   │   │   ├── nike-orange-shoe.png
 │   │   │   │   │   │   ├── spicy-burger-hero.png
 │   │   │   │   │   │   └── sunset.jpeg
-│   │   │   │   │   └── leave-time-off-components
-│   │   │   │   │       ├── ApplyLeaveCard.tsx
-│   │   │   │   │       ├── LeaveBalanceCard.tsx
-│   │   │   │   │       ├── LeaveBalanceCarousel.tsx
-│   │   │   │   │       ├── LeaveCalendarCard.tsx
-│   │   │   │   │       ├── LeaveHome.tsx
-│   │   │   │   │       ├── RecentRequestsCard.tsx
-│   │   │   │   │       ├── TeamLeaveApprovalsCard.tsx
-│   │   │   │   │       ├── leave-time-off.styles.ts
-│   │   │   │   │       └── types.ts
+│   │   │   │   │   ├── leave-time-off-components
+│   │   │   │   │   │   ├── ApplyLeaveCard.tsx
+│   │   │   │   │   │   ├── LeaveBalanceCard.tsx
+│   │   │   │   │   │   ├── LeaveBalanceCarousel.tsx
+│   │   │   │   │   │   ├── LeaveCalendarCard.tsx
+│   │   │   │   │   │   ├── LeaveHome.tsx
+│   │   │   │   │   │   ├── RecentRequestsCard.tsx
+│   │   │   │   │   │   ├── TeamLeaveApprovalsCard.tsx
+│   │   │   │   │   │   ├── leave-time-off.styles.ts
+│   │   │   │   │   │   └── types.ts
+│   │   │   │   │   └── request
+│   │   │   │   │       ├── DynamicRequestForm.tsx
+│   │   │   │   │       ├── RequestDashboard.tsx
+│   │   │   │   │       └── RequestDashboardCard.tsx
 │   │   │   │   ├── stateManagment
 │   │   │   │   │   ├── configureHRMSState.ts
 │   │   │   │   │   ├── registerAppStates.ts
@@ -654,6 +684,67 @@
 │   │   │   │   │       └── StatusBar
 │   │   │   │   │           └── StatusBar.tsx
 │   │   │   │   ├── phase_2_Core_Platform_Services
+│   │   │   │   │   ├── ModalEngine
+│   │   │   │   │   │   ├── adapters
+│   │   │   │   │   │   │   ├── ModalEventEmitterAdapter.ts
+│   │   │   │   │   │   │   ├── ModalHostAdapter.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── configuration
+│   │   │   │   │   │   │   ├── ModalConfiguration.ts
+│   │   │   │   │   │   │   ├── ModalConfigurationDefaults.ts
+│   │   │   │   │   │   │   ├── ModalConfigurationManager.ts
+│   │   │   │   │   │   │   ├── ModalConfigurationValidator.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── contracts
+│   │   │   │   │   │   │   ├── IModalEngine.ts
+│   │   │   │   │   │   │   ├── IModalEventEmitter.ts
+│   │   │   │   │   │   │   ├── IModalProvider.ts
+│   │   │   │   │   │   │   ├── IModalRegistry.ts
+│   │   │   │   │   │   │   ├── IModalResultHandler.ts
+│   │   │   │   │   │   │   ├── IModalStackManager.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── core
+│   │   │   │   │   │   │   ├── ModalEngine.ts
+│   │   │   │   │   │   │   ├── ModalInitializer.ts
+│   │   │   │   │   │   │   ├── ModalLifecycle.ts
+│   │   │   │   │   │   │   ├── ModalManager.ts
+│   │   │   │   │   │   │   ├── ModalProvider.ts
+│   │   │   │   │   │   │   ├── ModalRegistry.ts
+│   │   │   │   │   │   │   ├── ModalRenderer.ts
+│   │   │   │   │   │   │   ├── ModalResultHandler.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── di
+│   │   │   │   │   │   │   ├── ModalDependencyKeys.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   └── registerModalDependencies.ts
+│   │   │   │   │   │   ├── errors
+│   │   │   │   │   │   │   ├── ModalError.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── models
+│   │   │   │   │   │   │   ├── ModalEvent.ts
+│   │   │   │   │   │   │   ├── ModalId.ts
+│   │   │   │   │   │   │   ├── ModalOptions.ts
+│   │   │   │   │   │   │   ├── ModalPresentation.ts
+│   │   │   │   │   │   │   ├── ModalRequest.ts
+│   │   │   │   │   │   │   ├── ModalResult.ts
+│   │   │   │   │   │   │   ├── ModalStack.ts
+│   │   │   │   │   │   │   ├── ModalState.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── providers
+│   │   │   │   │   │   │   ├── IModalHost.ts
+│   │   │   │   │   │   │   ├── ModalHost.tsx
+│   │   │   │   │   │   │   ├── ModalHostContext.ts
+│   │   │   │   │   │   │   ├── ModalHostProvider.tsx
+│   │   │   │   │   │   │   ├── ReactNativeModalHost.ts
+│   │   │   │   │   │   │   ├── ReactNativeModalProvider.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── registry
+│   │   │   │   │   │   │   ├── ModalComponentRegistry.ts
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   └── types
+│   │   │   │   │   │       ├── ModalCommonTypes.ts
+│   │   │   │   │   │       └── index.ts
 │   │   │   │   │   ├── ThemeEngine
 │   │   │   │   │   │   ├── README.md
 │   │   │   │   │   │   ├── ThemeContext.ts
@@ -664,11 +755,16 @@
 │   │   │   │   │   │   ├── types.ts
 │   │   │   │   │   │   └── useTheme.ts
 │   │   │   │   │   ├── navigation
+│   │   │   │   │   │   ├── AGENTS.md
 │   │   │   │   │   │   ├── NavigationContainer.tsx
+│   │   │   │   │   │   ├── README.md
 │   │   │   │   │   │   ├── adapters
+│   │   │   │   │   │   │   ├── AsyncStorageNavigationStateAdapter.ts
 │   │   │   │   │   │   │   ├── NavigationAdapter.ts
 │   │   │   │   │   │   │   ├── ReactNavigationAdapter.ts
 │   │   │   │   │   │   │   ├── ReactNavigationTabBarAdapter.ts
+│   │   │   │   │   │   │   ├── __tests__
+│   │   │   │   │   │   │   │   └── ReactNavigationAdapter.test.ts
 │   │   │   │   │   │   │   ├── extensions
 │   │   │   │   │   │   │   │   ├── NavigationRuntimeController.ts
 │   │   │   │   │   │   │   │   ├── NavigationStateAdapter.ts
@@ -683,17 +779,90 @@
 │   │   │   │   │   │   │   │   ├── ReactNavigationStateAdapter.ts
 │   │   │   │   │   │   │   │   └── index.ts
 │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── agent
+│   │   │   │   │   │   │   ├── README.md
+│   │   │   │   │   │   │   ├── backups
+│   │   │   │   │   │   │   │   ├── AGENTS.md.20261128.bak
+│   │   │   │   │   │   │   │   ├── README.md.20261128.bak
+│   │   │   │   │   │   │   │   ├── builders-20261128
+│   │   │   │   │   │   │   │   │   ├── DrawerBuilder.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── ModalBuilder.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── NavigationNodeRenderer.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── NavigatorBuilder.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── NestedNavigator.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── RootBuilder.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── ScreenBuilder.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── StackBuilder.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── TabBuilder.tsx.bak
+│   │   │   │   │   │   │   │   │   └── TransitionScreenComponent.tsx.bak
+│   │   │   │   │   │   │   │   ├── chat-back-flow-20261128
+│   │   │   │   │   │   │   │   │   ├── ChatScreen.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── ChelseaChatScreen.tsx.bak
+│   │   │   │   │   │   │   │   │   ├── chatProfileStack.ts.bak
+│   │   │   │   │   │   │   │   │   └── design_lan_index.tsx.bak
+│   │   │   │   │   │   │   │   └── engine-route-followup-20261128
+│   │   │   │   │   │   │   │       ├── AgentREADME.md.bak
+│   │   │   │   │   │   │   │       ├── DefaultNavigationEngine.ts.bak
+│   │   │   │   │   │   │   │       ├── HRMSDrawerContent.tsx.bak
+│   │   │   │   │   │   │   │       ├── ModalBuilder.tsx.bak
+│   │   │   │   │   │   │   │       ├── NavigationAdapter.ts.bak
+│   │   │   │   │   │   │   │       ├── NavigationEngine.ts.bak
+│   │   │   │   │   │   │   │       ├── NavigationREADME.md.bak
+│   │   │   │   │   │   │   │       ├── NavigationRequest.ts.bak
+│   │   │   │   │   │   │   │       ├── NavigationService.ts.bak
+│   │   │   │   │   │   │   │       ├── ReactNavigationAdapter.ts.bak
+│   │   │   │   │   │   │   │       ├── ReactNavigationTabBarAdapter.ts.bak
+│   │   │   │   │   │   │   │       ├── TabBarRenderer.tsx.bak
+│   │   │   │   │   │   │   │       ├── TabBuilder.tsx.bak
+│   │   │   │   │   │   │   │       ├── TabBuilderLogic.ts.bak
+│   │   │   │   │   │   │   │       ├── TransitionManager.ts.bak
+│   │   │   │   │   │   │   │       ├── TransitionTypes.ts.bak
+│   │   │   │   │   │   │   │       └── models-index.ts.bak
+│   │   │   │   │   │   │   ├── mcp
+│   │   │   │   │   │   │   │   └── README.md
+│   │   │   │   │   │   │   ├── rules
+│   │   │   │   │   │   │   │   └── NavigationAgentRules.md
+│   │   │   │   │   │   │   └── skills
+│   │   │   │   │   │   │       ├── change-linking-transitions
+│   │   │   │   │   │   │       │   └── SKILL.md
+│   │   │   │   │   │   │       ├── change-navigation-runtime
+│   │   │   │   │   │   │       │   └── SKILL.md
+│   │   │   │   │   │   │       ├── change-navigation-security
+│   │   │   │   │   │   │       │   └── SKILL.md
+│   │   │   │   │   │   │       ├── change-navigation-tree
+│   │   │   │   │   │   │       │   └── SKILL.md
+│   │   │   │   │   │   │       ├── trace-navigation-request
+│   │   │   │   │   │   │       │   └── SKILL.md
+│   │   │   │   │   │   │       └── upgrade-navigation-dependencies
+│   │   │   │   │   │   │           └── SKILL.md
 │   │   │   │   │   │   ├── builders
 │   │   │   │   │   │   │   ├── DrawerBuilder.tsx
 │   │   │   │   │   │   │   ├── ModalBuilder.tsx
+│   │   │   │   │   │   │   ├── ModalOptionsMapper.tsx
 │   │   │   │   │   │   │   ├── NavigationNodeRenderer.tsx
 │   │   │   │   │   │   │   ├── NavigatorBuilder.tsx
 │   │   │   │   │   │   │   ├── NestedNavigator.tsx
+│   │   │   │   │   │   │   ├── README.md
 │   │   │   │   │   │   │   ├── RootBuilder.tsx
 │   │   │   │   │   │   │   ├── ScreenBuilder.tsx
 │   │   │   │   │   │   │   ├── StackBuilder.tsx
 │   │   │   │   │   │   │   ├── TabBuilder.tsx
-│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   │   ├── TransitionScreenComponent.tsx
+│   │   │   │   │   │   │   ├── __tests__
+│   │   │   │   │   │   │   │   ├── ModalOptionsMapper.test.tsx
+│   │   │   │   │   │   │   │   ├── README.md
+│   │   │   │   │   │   │   │   └── skills.md
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── skills.md
+│   │   │   │   │   │   │   └── tab
+│   │   │   │   │   │   │       ├── README.md
+│   │   │   │   │   │   │       ├── TabBarRenderer.tsx
+│   │   │   │   │   │   │       ├── TabBuilderLogic.ts
+│   │   │   │   │   │   │       ├── __tests__
+│   │   │   │   │   │   │       │   ├── README.md
+│   │   │   │   │   │   │       │   ├── TabBuilderLogic.test.ts
+│   │   │   │   │   │   │       │   └── skills.md
+│   │   │   │   │   │   │       └── skills.md
 │   │   │   │   │   │   ├── configuration
 │   │   │   │   │   │   │   ├── NavigationCompatibilityChecker.ts
 │   │   │   │   │   │   │   ├── NavigationConfigurationManager.ts
@@ -735,6 +904,13 @@
 │   │   │   │   │   │   │   ├── NavigationTabBarConfig.ts
 │   │   │   │   │   │   │   ├── NavigationTree.ts
 │   │   │   │   │   │   │   ├── Navigator.ts
+│   │   │   │   │   │   │   ├── drawer
+│   │   │   │   │   │   │   │   ├── DrawerAnimationConfig.ts
+│   │   │   │   │   │   │   │   ├── DrawerBackdropConfig.ts
+│   │   │   │   │   │   │   │   ├── DrawerBehaviorConfig.ts
+│   │   │   │   │   │   │   │   ├── DrawerConfiguration.ts
+│   │   │   │   │   │   │   │   ├── DrawerGestureConfig.ts
+│   │   │   │   │   │   │   │   └── DrawerPresentationConfig.ts
 │   │   │   │   │   │   │   └── index.ts
 │   │   │   │   │   │   ├── policies
 │   │   │   │   │   │   │   ├── DefaultNavigationPolicy.ts
@@ -744,17 +920,27 @@
 │   │   │   │   │   │   │   └── index.ts
 │   │   │   │   │   │   ├── providers
 │   │   │   │   │   │   │   ├── DynamicNavigationProvider.tsx
+│   │   │   │   │   │   │   ├── NavigationEngineContext.ts
 │   │   │   │   │   │   │   ├── NavigationProvider.tsx
 │   │   │   │   │   │   │   └── NavigationRenderer.tsx
 │   │   │   │   │   │   ├── registry
 │   │   │   │   │   │   │   ├── NavigationRegistry.ts
+│   │   │   │   │   │   │   ├── NavigationTargetResolver.ts
 │   │   │   │   │   │   │   ├── NavigationTreeRegistry.ts
+│   │   │   │   │   │   │   ├── NavigationTreeRegistryUpdateParticipant.ts
 │   │   │   │   │   │   │   ├── NavigatorRegistry.ts
 │   │   │   │   │   │   │   ├── ScreenRegistry.ts
+│   │   │   │   │   │   │   ├── __tests__
+│   │   │   │   │   │   │   │   ├── NavigationTargetResolver.test.ts
+│   │   │   │   │   │   │   │   └── NavigationTreeRegistrySubTabs.test.ts
 │   │   │   │   │   │   │   └── index.ts
 │   │   │   │   │   │   ├── rules
+│   │   │   │   │   │   │   ├── AuthenticationRule.ts
 │   │   │   │   │   │   │   ├── NavigationRule.ts
 │   │   │   │   │   │   │   ├── NavigationRuleResult.ts
+│   │   │   │   │   │   │   ├── PermissionRule.ts
+│   │   │   │   │   │   │   ├── RoleRule.ts
+│   │   │   │   │   │   │   ├── RouteEnabledRule.ts
 │   │   │   │   │   │   │   └── index.ts
 │   │   │   │   │   │   ├── runtime
 │   │   │   │   │   │   │   ├── NavigationRuntimeAcknowledgement.ts
@@ -773,11 +959,17 @@
 │   │   │   │   │   │   │   ├── NavigationRef.ts
 │   │   │   │   │   │   │   ├── NavigationService.ts
 │   │   │   │   │   │   │   ├── NavigationStatePersistence.ts
+│   │   │   │   │   │   │   ├── __tests__
+│   │   │   │   │   │   │   │   ├── DefaultNavigationEngineRouteFlow.test.ts
+│   │   │   │   │   │   │   │   └── NavigationStatePersistence.test.ts
 │   │   │   │   │   │   │   └── index.ts
 │   │   │   │   │   │   ├── state
 │   │   │   │   │   │   │   ├── NavigationStatePreserver.ts
 │   │   │   │   │   │   │   ├── NavigationStateReconciler.ts
 │   │   │   │   │   │   │   ├── NavigationStateSnapshot.ts
+│   │   │   │   │   │   │   ├── NavigationStateTreeCompatibility.ts
+│   │   │   │   │   │   │   ├── __tests__
+│   │   │   │   │   │   │   │   └── NavigationStateTreeCompatibility.test.ts
 │   │   │   │   │   │   │   └── index.ts
 │   │   │   │   │   │   ├── transitions
 │   │   │   │   │   │   │   ├── DefaultTransitionScreenAdapter.ts
@@ -940,8 +1132,11 @@
 │   │   │   │       │   │       └── index.ts
 │   │   │   │       │   └── navigation
 │   │   │   │       │       └── TabBar
+│   │   │   │       │           ├── CustomTabBar.tsx
+│   │   │   │       │           ├── TabBar copy.txt
 │   │   │   │       │           ├── TabBar.constants.ts
 │   │   │   │       │           ├── TabBar.tsx
+│   │   │   │       │           ├── TabBar.tsx.backup-20261130
 │   │   │   │       │           ├── TabBar.types.ts
 │   │   │   │       │           ├── TabBarMetricsContext.tsx
 │   │   │   │       │           ├── TabBarOverlay.tsx
@@ -1069,4 +1264,4 @@
 ├── pnpm-workspace.yaml
 └── turbo.json
 
-246 directories, 824 files
+289 directories, 976 files

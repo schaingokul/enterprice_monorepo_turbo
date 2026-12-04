@@ -8,6 +8,10 @@ import type {
   NavigatorTransitionProfile,
 } from '../transitions/TransitionConfig';
 
+import type {
+  DrawerConfiguration,
+} from './drawer/DrawerConfiguration';
+
 export type NavigatorType = 'stack' | 'tab' | 'drawer' | 'modal';
 
 interface BaseNavigator {
