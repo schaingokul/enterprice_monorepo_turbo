@@ -121,11 +121,16 @@
 │   │   ├── rn-config.json
 │   │   ├── src
 │   │   │   ├── hrms_app
+│   │   │   │   ├── api
+│   │   │   │   │   └── api.config.ts
 │   │   │   │   ├── bootstrap
+│   │   │   │   │   ├── ApiConfigure.ts
 │   │   │   │   │   ├── ApplicationConfigure.ts
 │   │   │   │   │   ├── ConfigurationConfigure.ts
 │   │   │   │   │   ├── ModalConfiguration.ts
 │   │   │   │   │   ├── ModalConfigure.ts
+│   │   │   │   │   ├── NotificationConfiguration.ts
+│   │   │   │   │   ├── NotificationConfigure.ts
 │   │   │   │   │   ├── StateConfigure.ts
 │   │   │   │   │   ├── TenantConfiguration.ts
 │   │   │   │   │   ├── TenantConfigure.ts
@@ -134,6 +139,7 @@
 │   │   │   │   │   └── configureNavigation.ts
 │   │   │   │   ├── modal
 │   │   │   │   │   ├── components
+│   │   │   │   │   │   ├── LeaveRequestForm.tsx
 │   │   │   │   │   │   └── SuccessModal.tsx
 │   │   │   │   │   ├── configuration
 │   │   │   │   │   ├── definitions
@@ -204,13 +210,21 @@
 │   │   │   │   │   │   ├── ProjectDetail.tsx
 │   │   │   │   │   │   └── TabCards.tsx
 │   │   │   │   │   ├── design-lab
+│   │   │   │   │   │   ├── AttendanceCard3.tsx
+│   │   │   │   │   │   ├── CategoryCards.tsx
 │   │   │   │   │   │   ├── ChatScreen.tsx
 │   │   │   │   │   │   ├── ChelseaChatScreen.tsx
 │   │   │   │   │   │   ├── ConfirmationScreen.tsx
 │   │   │   │   │   │   ├── CustomTransitionDemoScreen.tsx
+│   │   │   │   │   │   ├── DashboardScreen3.tsx
+│   │   │   │   │   │   ├── DashboardScreen4.tsx
+│   │   │   │   │   │   ├── EmployeeCelebrationsScreen.tsx
+│   │   │   │   │   │   ├── EmployeeWelcomeHeader.tsx
 │   │   │   │   │   │   ├── Feedback.tsx
 │   │   │   │   │   │   ├── GenreOnboardingScreen.tsx
 │   │   │   │   │   │   ├── GlossinessScreen.tsx
+│   │   │   │   │   │   ├── HomeHeader3.tsx
+│   │   │   │   │   │   ├── KoreanFoodScreen.tsx
 │   │   │   │   │   │   ├── Logo.tsx
 │   │   │   │   │   │   ├── MasterCleanScreen.tsx
 │   │   │   │   │   │   ├── MemoriesScreen.tsx
@@ -223,9 +237,14 @@
 │   │   │   │   │   │   ├── SendScreen.tsx
 │   │   │   │   │   │   ├── TestImportComponent.tsx
 │   │   │   │   │   │   ├── UsersScreen.tsx
+│   │   │   │   │   │   ├── antar-ray-uVo-oNHyTTc-unsplash.png
+│   │   │   │   │   │   ├── artby-hensi-z7vHb4bJjKk-unsplash.png
 │   │   │   │   │   │   ├── bankDashboardScreen.tsx
+│   │   │   │   │   │   ├── building-bg.png
 │   │   │   │   │   │   ├── design_lan_index.tsx
+│   │   │   │   │   │   ├── female-employee-illustration.png
 │   │   │   │   │   │   ├── intro.tsx
+│   │   │   │   │   │   ├── male-employee-illustration.png
 │   │   │   │   │   │   ├── nike-orange-shoe.png
 │   │   │   │   │   │   ├── spicy-burger-hero.png
 │   │   │   │   │   │   └── sunset.jpeg
@@ -271,6 +290,9 @@
 │   │   │   │   │   ├── api
 │   │   │   │   │   │   ├── ApiClient.ts
 │   │   │   │   │   │   ├── ApiEngine.ts
+│   │   │   │   │   │   ├── configuration
+│   │   │   │   │   │   │   ├── ApiConfiguration.ts
+│   │   │   │   │   │   │   └── ApiConfigurationValidator.ts
 │   │   │   │   │   │   ├── contracts
 │   │   │   │   │   │   │   ├── ApiError.ts
 │   │   │   │   │   │   │   ├── AuthProvider.ts
@@ -283,6 +305,10 @@
 │   │   │   │   │   │   │   ├── ResponseInterceptor.ts
 │   │   │   │   │   │   │   ├── RetryPolicy.ts
 │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── di
+│   │   │   │   │   │   │   ├── ApiDependencyKey.ts
+│   │   │   │   │   │   │   ├── ApiDependencyRegistration.ts
+│   │   │   │   │   │   │   └── registerApiDependencies.ts
 │   │   │   │   │   │   ├── http
 │   │   │   │   │   │   │   └── FetchHttpClient.ts
 │   │   │   │   │   │   ├── index.ts
@@ -293,10 +319,14 @@
 │   │   │   │   │   │   │   └── RequestIdInterceptor.ts
 │   │   │   │   │   │   ├── network
 │   │   │   │   │   │   │   └── DefaultNetworkMonitor.ts
-│   │   │   │   │   │   └── retry
-│   │   │   │   │   │       ├── DefaultRetryPolicy.ts
-│   │   │   │   │   │       ├── NetworkRetryPolicy.ts
-│   │   │   │   │   │       └── NoRetryPolicy.ts
+│   │   │   │   │   │   ├── providers
+│   │   │   │   │   │   │   └── ApiProvider.tsx
+│   │   │   │   │   │   ├── retry
+│   │   │   │   │   │   │   ├── DefaultRetryPolicy.ts
+│   │   │   │   │   │   │   ├── NetworkRetryPolicy.ts
+│   │   │   │   │   │   │   └── NoRetryPolicy.ts
+│   │   │   │   │   │   └── runtime
+│   │   │   │   │   │       └── ApiRuntime.ts
 │   │   │   │   │   ├── configuration
 │   │   │   │   │   │   ├── di
 │   │   │   │   │   │   │   ├── ConfigurationDependencyKey.ts
@@ -685,6 +715,7 @@
 │   │   │   │   │           └── StatusBar.tsx
 │   │   │   │   ├── phase_2_Core_Platform_Services
 │   │   │   │   │   ├── ModalEngine
+│   │   │   │   │   │   ├── README.md
 │   │   │   │   │   │   ├── adapters
 │   │   │   │   │   │   │   ├── ModalEventEmitterAdapter.ts
 │   │   │   │   │   │   │   ├── ModalHostAdapter.ts
@@ -742,6 +773,8 @@
 │   │   │   │   │   │   ├── registry
 │   │   │   │   │   │   │   ├── ModalComponentRegistry.ts
 │   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   ├── rules.md
+│   │   │   │   │   │   ├── skills.md
 │   │   │   │   │   │   └── types
 │   │   │   │   │   │       ├── ModalCommonTypes.ts
 │   │   │   │   │   │       └── index.ts
@@ -1006,6 +1039,33 @@
 │   │   │   │   │   │       ├── RouteNames.ts
 │   │   │   │   │   │       ├── RouteParams.ts
 │   │   │   │   │   │       └── index.ts
+│   │   │   │   │   ├── notification
+│   │   │   │   │   │   ├── adapters
+│   │   │   │   │   │   │   └── InAppNotificationAdapter.ts
+│   │   │   │   │   │   ├── contracts
+│   │   │   │   │   │   │   ├── NotificationChannel.ts
+│   │   │   │   │   │   │   ├── NotificationChannelAdapter.ts
+│   │   │   │   │   │   │   ├── NotificationInboxQuery.ts
+│   │   │   │   │   │   │   ├── NotificationRecord.ts
+│   │   │   │   │   │   │   ├── NotificationRepository.ts
+│   │   │   │   │   │   │   └── NotificationRequest.ts
+│   │   │   │   │   │   ├── di
+│   │   │   │   │   │   │   ├── NotificationDependencyKey.ts
+│   │   │   │   │   │   │   └── registerNotificationDependencies.ts
+│   │   │   │   │   │   ├── engine
+│   │   │   │   │   │   │   └── DefaultNotificationEngine.ts
+│   │   │   │   │   │   ├── errors
+│   │   │   │   │   │   │   └── NotificationError.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── models
+│   │   │   │   │   │   │   ├── NotificationPermission.ts
+│   │   │   │   │   │   │   └── NotificationStatus.ts
+│   │   │   │   │   │   ├── react
+│   │   │   │   │   │   │   ├── NotificationEngineContext.ts
+│   │   │   │   │   │   │   ├── NotificationProvider.tsx
+│   │   │   │   │   │   │   └── useNotification.ts
+│   │   │   │   │   │   └── services
+│   │   │   │   │   │       └── NotificationInboxService.ts
 │   │   │   │   │   └── state
 │   │   │   │   │       ├── adapters
 │   │   │   │   │       │   ├── context
@@ -1050,7 +1110,6 @@
 │   │   │   │   │       ├── core
 │   │   │   │   │       │   ├── DefaultStateEngine.ts
 │   │   │   │   │       │   ├── DefaultStateStore.ts
-│   │   │   │   │       │   ├── StateAdapterRegistry.ts
 │   │   │   │   │       │   └── StateRegistry.ts
 │   │   │   │   │       ├── di
 │   │   │   │   │       │   ├── StateDependencyKey.ts
@@ -1161,6 +1220,7 @@
 │   │   │       ├── StartupController.tsx
 │   │   │       ├── StartupState.ts
 │   │   │       └── index.ts
+│   │   ├── src.zip
 │   │   ├── ts-resolution.log
 │   │   └── tsconfig.json
 │   └── web
@@ -1264,4 +1324,4 @@
 ├── pnpm-workspace.yaml
 └── turbo.json
 
-289 directories, 976 files
+303 directories, 1022 files

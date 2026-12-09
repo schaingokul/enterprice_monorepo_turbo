@@ -1,28 +1,28 @@
-import {
+import type {
   DependencyKey,
 } from '../../../phase_1_Core_Foundation/dependency/DependencyKey';
 
-import {
+import type {
   StateRegistry,
 } from '../core/StateRegistry';
 
-import {
+import type {
   StateAdapterRegistry,
-} from '../core/StateAdapterRegistry';
+} from '../registry/StateAdapterRegistry';
 
-import {
+import type {
   EffectAdapterRegistry,
 } from '../registry/EffectAdapterRegistry';
 
-import {
+import type {
   StateEngine,
 } from '../contracts/StateEngine';
 
-import {
+import type {
   CompatibilityChecker,
 } from '../version/CompatibilityChecker';
 
-import {
+import type {
   VersionResolver,
 } from '../version/VersionResolver';
 

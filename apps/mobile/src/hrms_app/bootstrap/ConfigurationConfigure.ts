@@ -11,6 +11,9 @@ import {
 } from './TenantConfiguration';
 import { ModalConfiguration } from './ModalConfiguration';
 
+import {
+  NotificationConfiguration,
+} from './NotificationConfiguration';
 
 export function ConfigurationConfigure(
   container: DependencyContainer,
@@ -31,6 +34,11 @@ export function ConfigurationConfigure(
     ModalConfiguration,
   );
 
+  configurationEngine.set(
+  'notification',
+  NotificationConfiguration,
+);
+
   console.log(
     '[ConfigurationConfigure] Application configuration registered',
   );
@@ -43,5 +51,10 @@ export function ConfigurationConfigure(
    console.log(
     '[ConfigurationConfigure] Modal status:',
     ModalConfiguration.defaults,
+  );
+  
+    console.log(
+    '[ConfigurationConfigure] Notification status:',
+    NotificationConfiguration.enabled,
   );
 }

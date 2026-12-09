@@ -44,6 +44,10 @@ import {
 } from 'react-native-safe-area-context';
 
 import { ModalHostProvider } from '../phase_2_Core_Platform_Services/ModalEngine/providers/ModalHostProvider';
+import { ApiProvider } from '../phase_1_Core_Foundation/api/providers/ApiProvider';
+import { StateProvider } from '../phase_2_Core_Platform_Services/state/react/StateProvider';
+import { NotificationProvider } from '../phase_2_Core_Platform_Services/notification/react/NotificationProvider';
+import NotificationPressHandler from '../phase_2_Core_Platform_Services/notification/react/NotificationPressHandler';
 
 
 export const AppProviders = ({
@@ -52,28 +56,42 @@ export const AppProviders = ({
 
   return (
     <PlatformBootstrap>
+      
+      <NotificationPressHandler />
 
-      <SafeAreaProvider>
+        <SafeAreaProvider>
+      
+          <ApiProvider >
 
-        <DesignTokenProvider>
+            <NotificationProvider>
+            
+                <StateProvider>
 
-          <ReactQueryConfigProvider>
+                    <DesignTokenProvider>
 
-              <ModalHostProvider >
+                      <ReactQueryConfigProvider>
 
-                  <AppNavigationProvider>
+                        <ModalHostProvider >
 
-                    {children}
+                          <AppNavigationProvider>
 
-                  </AppNavigationProvider>
+                            {children}
 
-              </ModalHostProvider>
+                          </AppNavigationProvider>
 
-          </ReactQueryConfigProvider>
+                        </ModalHostProvider>
 
-        </DesignTokenProvider>
+                      </ReactQueryConfigProvider>
 
-      </SafeAreaProvider>
+                    </DesignTokenProvider>
+
+                </StateProvider>
+              
+            </NotificationProvider>
+            
+          </ApiProvider>
+
+        </SafeAreaProvider>
 
     </PlatformBootstrap>
   );

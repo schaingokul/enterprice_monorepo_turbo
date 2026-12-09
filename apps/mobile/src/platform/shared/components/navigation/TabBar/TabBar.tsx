@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.05)', // Semi-transparent glass fill
     borderRadius: 10, // Rounded pill shape
     borderWidth: 0.5,
-    borderColor: 'rgba(255, 255, 255, 0.6)', // Subtle crisp highlight border
+    borderColor: 'rgba(177, 66, 66, 0.6)', // Subtle crisp highlight border
     // Optional shadow for depth
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },

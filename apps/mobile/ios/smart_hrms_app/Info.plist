@@ -26,6 +26,18 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+
+	<!-- Enable access to app Documents through the iOS Files app -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+
+	<!-- Allow users to open and manage Documents files in place -->
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

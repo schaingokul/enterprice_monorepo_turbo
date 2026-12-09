@@ -14,11 +14,15 @@
  * React Context, or any other state-management library.
  */
 
+import type {
+  Engine,
+} from '../../../engineRegister/Engine';
+
 import { StateDefinition } from './StateDefinition';
 import { StateStore } from './StateStore';
 import { StateEffect } from './StateEffect';
 
-export interface StateEngine {
+export interface StateEngine extends Engine {
   /**
    * Initialize the state engine.
    *

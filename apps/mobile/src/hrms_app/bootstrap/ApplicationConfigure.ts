@@ -16,6 +16,8 @@ import { ModalConfigure } from './ModalConfigure';
 import { ModalConfiguration } from './ModalConfiguration';
 import { ModalDependencyKeys } from '../../platform/phase_2_Core_Platform_Services/ModalEngine';
 import { initializeHrmsModal } from '../modal/service/HrmsModal';
+import { ApiConfigure } from './ApiConfigure';
+import { NotificationConfigure } from './NotificationConfigure';
 
 export function ApplicationConfigure(
   container: DependencyContainer,
@@ -24,13 +26,17 @@ export function ApplicationConfigure(
 
   console.log('[ApplicationConfigure] START');
 
+  ApiConfigure(container, engineRegister);
+  
   configureNavigation( container );
 
   ConfigurationConfigure( container );
 
   TenantConfigure( container, engineRegister );
 
-  // StateConfigure( container );
+  StateConfigure( container, engineRegister );
+
+  NotificationConfigure(container, engineRegister);
 
   console.log('[ApplicationConfigure] Before ModalConfigure');
 

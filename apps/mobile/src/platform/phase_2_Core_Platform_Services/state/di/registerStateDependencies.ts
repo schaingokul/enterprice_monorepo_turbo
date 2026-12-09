@@ -1,428 +1,33 @@
-// import {
-//   DependencyContainer,
-// } from '../../../phase_1_Core_Foundation/dependency/DependencyContainer';
-
-// import {
-//   StateConfig,
-// } from '../config/StateConfig';
-
-// import {
-//   StateRegistry,
-// } from '../core/StateRegistry';
-
-// import {
-//   StateAdapterRegistry,
-// } from '../core/StateAdapterRegistry';
-
-// import {
-//   EffectAdapterRegistry,
-// } from '../registry/EffectAdapterRegistry';
-
-// import {
-//   CompatibilityChecker,
-// } from '../version/CompatibilityChecker';
-
-// import {
-//   VersionResolver,
-// } from '../version/VersionResolver';
-
-// import {
-//   DefaultStateEngine,
-// } from '../core/DefaultStateEngine';
-
-// import {
-//   StateDependencyKey,
-// } from './StateDependencyKey';
-
-// import {
-//   ReduxStateAdapter,
-// } from '../adapters/redux/ReduxStateAdapter';
-
-// import {
-//   AdapterMetadata,
-// } from '../version/AdapterMetadata';
-
-// import {
-//   parseVersionRange,
-// } from '../version/VersionRange';
-
-
-// export function registerStateDependencies(
-//   container: DependencyContainer,
-//   config: StateConfig,
-// ): void {
-
-//     console.log(
-//     '[StateDI] ========================================',
-//   );
-
-//   console.log(
-//     '[StateDI] registerStateDependencies START',
-//   );
-//     // ----------------------------------------
-//   // 1. Validate
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Validating container and config...',
-//   );
-//   if (!container) {
-//     throw new Error(
-//       '[StateDI] Dependency container is required.',
-//     );
-//   }
-
-//   if (!config) {
-//     throw new Error(
-//       '[StateDI] State configuration is required.',
-//     );
-//   }
-
-//     console.log(
-//     '[StateDI] Container and config validation SUCCESS',
-//   );
-
-//   console.log(
-//     '[StateDI] Config:',
-//     config,
-//   );
-
-//   // ----------------------------------------
-//   // 2. State Registry
-//   // ----------------------------------------
-
-
-//   console.log(
-//     '[StateDI] Creating StateRegistry...',
-//   );
-
-//   const stateRegistry =
-//     new StateRegistry();
-
-//   console.log(
-//       '[StateDI] StateRegistry created SUCCESS',
-//     );
-
-//   // ----------------------------------------
-//   // 3. State Adapter Registry
-//   // ----------------------------------------
-
-//     console.log(
-//     '[StateDI] Creating StateAdapterRegistry...',
-//   );
-
-//   const stateAdapterRegistry =
-//     new StateAdapterRegistry();
-
-//   console.log(
-//     '[StateDI] StateAdapterRegistry created SUCCESS',
-//   );
-
-//  // ----------------------------------------
-// // 4. Register Redux State Adapter
-// // ----------------------------------------
-
-// console.log(
-//   '[StateDI] Creating ReduxStateAdapter...',
-// );
-
-// const reduxStateAdapter =
-//   new ReduxStateAdapter();
-
-// console.log(
-//   '[StateDI] ReduxStateAdapter created SUCCESS',
-// );
-
-// const reduxMetadata: AdapterMetadata = {
-//   id: reduxStateAdapter.name,
-//   name: reduxStateAdapter.name,
-//   type: 'state',
-//   provider: 'redux',
-//   adapterVersion: '1.0.0',
-//   supportedVersions: [
-//     parseVersionRange('>=5.0.0 <6.0.0'),
-//   ],
-//   priority: 100,
-//   enabled: true,
-//   description: 'Redux state management adapter',
-// };
-
-// console.log(
-//   '[StateDI] Registering ReduxStateAdapter...',
-// );
-
-// stateAdapterRegistry.register(
-//   reduxStateAdapter,
-//   reduxMetadata,
-// );
-
-// console.log(
-//   '[StateDI] ReduxStateAdapter registered SUCCESS',
-// );
-
-// console.log(
-//   '[StateDI] Registered state adapters:',
-//   stateAdapterRegistry.getAllMetadata(),
-// );
-
-//   // ----------------------------------------
-//   // 4. Effect Adapter Registry
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Creating EffectAdapterRegistry...',
-//   );
-
-//   const effectAdapterRegistry =
-//     new EffectAdapterRegistry();
-
-//   console.log(
-//     '[StateDI] EffectAdapterRegistry created SUCCESS',
-//   );
-
-//   // ----------------------------------------
-//   // 5. Compatibility Checker
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Creating CompatibilityChecker...',
-//   );
-
-//   const compatibilityChecker =
-//     new CompatibilityChecker(
-//       config.compatibility,
-//     );
-
-//   console.log(
-//     '[StateDI] CompatibilityChecker created SUCCESS',
-//   );
-
-
-//   // ----------------------------------------
-//   // 6. Version Resolver
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Creating VersionResolver...',
-//   );
-
-//   const versionResolver =
-//     new VersionResolver(
-//       compatibilityChecker,
-//     );
-
-//   console.log(
-//     '[StateDI] VersionResolver created SUCCESS',
-//   );
-
-//   // ----------------------------------------
-//   // 7. State Engine
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Creating DefaultStateEngine...',
-//   );
-
-//   const stateEngine =
-//     new DefaultStateEngine(
-//       config,
-//       stateRegistry,
-//       stateAdapterRegistry,
-//       effectAdapterRegistry,
-//       versionResolver,
-//     );
-
-//   console.log(
-//     '[StateDI] DefaultStateEngine created SUCCESS',
-//   );
-
-//   console.log(
-//     '[StateDI] StateEngine initialized:',
-//     stateEngine.isInitialized(),
-//   );
-
-
-//   // ----------------------------------------
-//   // 8. Register State Registry
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Registering StateRegistry...',
-//   );
-
-//   container.register(
-//     StateDependencyKey.StateRegistry,
-//     stateRegistry,
-//   );
-
-//   console.log(
-//     '[StateDI] StateRegistry registered SUCCESS',
-//   );
-
-
-//   // ----------------------------------------
-//   // 9. Register State Adapter Registry
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Registering StateAdapterRegistry...',
-//   );
-
-//   container.register(
-//     StateDependencyKey.StateAdapterRegistry,
-//     stateAdapterRegistry,
-//   );
-
-//   console.log(
-//     '[StateDI] StateAdapterRegistry registered SUCCESS',
-//   );
-
-
-//   // ----------------------------------------
-//   // 10. Register Effect Adapter Registry
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Registering EffectAdapterRegistry...',
-//   );
-
-//   container.register(
-//     StateDependencyKey.EffectAdapterRegistry,
-//     effectAdapterRegistry,
-//   );
-
-//   console.log(
-//     '[StateDI] EffectAdapterRegistry registered SUCCESS',
-//   );
-
-
-//   // ----------------------------------------
-//   // 11. Register Compatibility Checker
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Registering CompatibilityChecker...',
-//   );
-
-//   container.register(
-//     StateDependencyKey.CompatibilityChecker,
-//     compatibilityChecker,
-//   );
-
-//   console.log(
-//     '[StateDI] CompatibilityChecker registered SUCCESS',
-//   );
-
-
-//   // ----------------------------------------
-//   // 12. Register Version Resolver
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Registering VersionResolver...',
-//   );
-
-//   container.register(
-//     StateDependencyKey.VersionResolver,
-//     versionResolver,
-//   );
-
-//   console.log(
-//     '[StateDI] VersionResolver registered SUCCESS',
-//   );
-
-
-//   // ----------------------------------------
-//   // 13. Register State Engine
-//   // ----------------------------------------
-
-//     console.log(
-//     '[StateDI] Registering StateEngine...',
-//   );
-
-//   container.register(
-//     StateDependencyKey.StateEngine,
-//     stateEngine,
-//   );
-
-//   console.log(
-//     '[StateDI] StateEngine registered SUCCESS',
-//   );
-
-//   // ----------------------------------------
-//   // 14. Verify
-//   // ----------------------------------------
-
-//   console.log(
-//     '[StateDI] Verification:',
-//   );
-
-//   console.log(
-//     '[StateDI] StateRegistry:',
-//     container.has(
-//       StateDependencyKey.StateRegistry,
-//     ),
-//   );
-
-//   console.log(
-//     '[StateDI] StateAdapterRegistry:',
-//     container.has(
-//       StateDependencyKey.StateAdapterRegistry,
-//     ),
-//   );
-
-//   console.log(
-//     '[StateDI] EffectAdapterRegistry:',
-//     container.has(
-//       StateDependencyKey.EffectAdapterRegistry,
-//     ),
-//   );
-
-//   console.log(
-//     '[StateDI] CompatibilityChecker:',
-//     container.has(
-//       StateDependencyKey.CompatibilityChecker,
-//     ),
-//   );
-
-//   console.log(
-//     '[StateDI] VersionResolver:',
-//     container.has(
-//       StateDependencyKey.VersionResolver,
-//     ),
-//   );
-
-//   console.log(
-//     '[StateDI] StateEngine:',
-//     container.has(
-//       StateDependencyKey.StateEngine,
-//     ),
-//   );
-
-//   console.log(
-//     '[StateDI] registerStateDependencies SUCCESS',
-//   );
-
-//   console.log(
-//     '[StateDI] ========================================',
-//   );
-// }
 
 import {
   DependencyContainer,
 } from '../../../phase_1_Core_Foundation/dependency/DependencyContainer';
 
-import {
+import type {
+  DependencyKey,
+} from '../../../phase_1_Core_Foundation/dependency/DependencyKey';
+
+import type {
   StateConfig,
 } from '../config/StateConfig';
+
+import type {
+  StateAdapter,
+} from '../contracts/StateAdapter';
+
+import type {
+  EffectAdapter,
+} from '../contracts/EffectAdapter';
 
 import {
   StateRegistry,
 } from '../core/StateRegistry';
 
+// Import through core so it matches the type used by
+// DefaultStateEngine and StateDependencyKey.
 import {
   StateAdapterRegistry,
-} from '../core/StateAdapterRegistry';
+} from '../registry/StateAdapterRegistry';
 
 import {
   EffectAdapterRegistry,
@@ -444,248 +49,358 @@ import {
   StateDependencyKey,
 } from './StateDependencyKey';
 
-import {
-  ReduxStateAdapter,
-} from '../adapters/redux/ReduxStateAdapter';
-
-import {
-  ReduxV5Adapter,
-} from '../adapters/redux/versions/ReduxV5Adapter';
-
-import {
+import type {
   AdapterMetadata,
 } from '../version/AdapterMetadata';
 
-import {
-  parseVersionRange,
-} from '../version/VersionRange';
+import type { EngineRegister } from '../../../engineRegister/EngineRegister';
 
+
+// ======================================================
+// 1. ADAPTER REGISTRATION CONTRACTS
+// ======================================================
+
+export interface StateAdapterRegistration {
+  readonly adapter: StateAdapter;
+  readonly metadata: AdapterMetadata;
+}
+
+export interface EffectAdapterRegistration {
+  readonly adapter: EffectAdapter;
+  readonly metadata: AdapterMetadata;
+}
+
+export interface StateDependencyAdapters {
+  readonly stateAdapters:
+    readonly StateAdapterRegistration[];
+
+  readonly effectAdapters:
+    readonly EffectAdapterRegistration[];
+}
+
+
+// ======================================================
+// 2. STATE DEPENDENCY REGISTRATION
+// ======================================================
 
 export function registerStateDependencies(
   container: DependencyContainer,
+   engineRegister: EngineRegister,
   config: StateConfig,
+  adapters: StateDependencyAdapters,
+ 
 ): void {
 
-  console.log(
-    '[StateDI] ========================================',
-  );
-
-  console.log(
-    '[StateDI] registerStateDependencies START',
-  );
-
-  // ----------------------------------------
-  // 1. Validate
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Validating container and config...',
-  );
+  // --------------------------------------------------
+  // STEP 1: VALIDATE INPUTS
+  // --------------------------------------------------
 
   if (!container) {
     throw new Error(
-      '[StateDI] Dependency container is required.',
+      '[StateDI] DependencyContainer is required.',
     );
   }
 
   if (!config) {
     throw new Error(
-      '[StateDI] State configuration is required.',
+      '[StateDI] StateConfig is required.',
     );
   }
 
-  console.log(
-    '[StateDI] Container and config validation SUCCESS',
-  );
+  if (!Array.isArray(config.providers)) {
+    throw new Error(
+      '[StateDI] State provider configuration must be an array.',
+    );
+  }
 
-  console.log(
-    '[StateDI] Config:',
-    config,
-  );
+  if (
+    config.effects !== undefined &&
+    !Array.isArray(config.effects)
+  ) {
+    throw new Error(
+      '[StateDI] Effect configuration must be an array.',
+    );
+  }
 
-  // ----------------------------------------
-  // 2. State Registry
-  // ----------------------------------------
+  if (!adapters) {
+    throw new Error(
+      '[StateDI] Adapter registrations are required.',
+    );
+  }
 
-  console.log(
-    '[StateDI] Creating StateRegistry...',
-  );
+  if (
+    !Array.isArray(adapters.stateAdapters) ||
+    !Array.isArray(adapters.effectAdapters)
+  ) {
+    throw new Error(
+      '[StateDI] State and effect adapter arrays are required.',
+    );
+  }
+
+
+  // --------------------------------------------------
+  // STEP 2: PREVENT DUPLICATE DEPENDENCY REGISTRATION
+  // --------------------------------------------------
+
+  const alreadyRegistered =
+    container.has(StateDependencyKey.StateRegistry) ||
+    container.has(StateDependencyKey.StateAdapterRegistry) ||
+    container.has(StateDependencyKey.EffectAdapterRegistry) ||
+    container.has(StateDependencyKey.CompatibilityChecker) ||
+    container.has(StateDependencyKey.VersionResolver) ||
+    container.has(StateDependencyKey.StateEngine);
+
+  if (alreadyRegistered) {
+    throw new Error(
+      '[StateDI] State dependencies are already registered.',
+    );
+  }
+
+
+  // --------------------------------------------------
+  // STEP 3: CREATE STATE REGISTRY
+  // --------------------------------------------------
 
   const stateRegistry =
     new StateRegistry();
 
-  console.log(
-    '[StateDI] StateRegistry created SUCCESS',
-  );
 
-  // ----------------------------------------
-  // 3. State Adapter Registry
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Creating StateAdapterRegistry...',
-  );
+  // --------------------------------------------------
+  // STEP 4: CREATE STATE ADAPTER REGISTRY
+  // --------------------------------------------------
 
   const stateAdapterRegistry =
     new StateAdapterRegistry();
 
-  console.log(
-    '[StateDI] StateAdapterRegistry created SUCCESS',
-  );
 
-  // ----------------------------------------
-  // 4. Register Redux State Adapter
-  // ----------------------------------------
+  // --------------------------------------------------
+  // STEP 5: REGISTER APPLICATION-SUPPLIED STATE ADAPTERS
+  // --------------------------------------------------
 
-  console.log(
-    '[StateDI] Creating ReduxStateAdapter...',
-  );
+  for (const registration of adapters.stateAdapters) {
 
-  const reduxStateAdapter =
-    new ReduxStateAdapter();
+    const { adapter, metadata } = registration;
 
-  console.log(
-    '[StateDI] ReduxStateAdapter created SUCCESS',
-  );
+    if (!adapter || !metadata) {
+      throw new Error(
+        '[StateDI] Invalid state adapter registration.',
+      );
+    }
 
-  // ----------------------------------------
-  // 4.1 Create Redux V5 Adapter
-  // ----------------------------------------
+    if (metadata.type !== 'state') {
+      throw new Error(
+        `[StateDI] Adapter "${metadata.name}" must have type "state".`,
+      );
+    }
 
-  console.log(
-    '[StateDI] Creating ReduxV5Adapter...',
-  );
+    if (metadata.id !== adapter.name) {
+      throw new Error(
+        `[StateDI] Adapter metadata ID "${metadata.id}" does not match adapter name "${adapter.name}".`,
+      );
+    }
 
-  const reduxV5Adapter =
-    new ReduxV5Adapter();
+    const providerConfig =
+      config.providers.find(
+        provider =>
+          provider.name === metadata.provider,
+      );
 
-  console.log(
-    '[StateDI] ReduxV5Adapter created SUCCESS',
-  );
+    if (!providerConfig) {
 
-  // ----------------------------------------
-  // 4.2 Attach Redux V5 Adapter
-  // ----------------------------------------
+      if (config.strict !== false) {
+        throw new Error(
+          `[StateDI] No configuration found for provider "${metadata.provider}".`,
+        );
+      }
 
-  console.log(
-    '[StateDI] Attaching ReduxV5Adapter to ReduxStateAdapter...',
-  );
+      continue;
+    }
 
-  reduxStateAdapter.setVersionAdapter(
-    reduxV5Adapter,
-  );
+    // Ignore disabled providers.
+    if (
+      providerConfig.enabled === false ||
+      metadata.enabled === false
+    ) {
+      continue;
+    }
 
-  console.log(
-    '[StateDI] ReduxV5Adapter attached SUCCESS',
-  );
+    stateAdapterRegistry.register(
+      adapter,
+      {
+        ...metadata,
 
-  // ----------------------------------------
-  // 4.3 Redux Adapter Metadata
-  // ----------------------------------------
+        priority:
+          providerConfig.priority ??
+          metadata.priority,
+      },
+    );
+  }
 
-  const reduxMetadata: AdapterMetadata = {
-    id: reduxStateAdapter.name,
 
-    name: reduxStateAdapter.name,
+  // --------------------------------------------------
+  // STEP 6: VALIDATE CONFIGURED STATE PROVIDERS
+  // --------------------------------------------------
 
-    type: 'state',
+  if (config.strict !== false) {
 
-    provider: 'redux',
+    const enabledProviders =
+      config.providers.filter(
+        provider =>
+          provider.enabled !== false,
+      );
 
-    adapterVersion: '1.0.0',
+    const registeredStateMetadata =
+      stateAdapterRegistry.getAllMetadata();
 
-    supportedVersions: [
-      parseVersionRange(
-        '>=5.0.0 <6.0.0',
-      ),
-    ],
+    for (const provider of enabledProviders) {
 
-    priority: 100,
+      const adapterExists =
+        registeredStateMetadata.some(
+          metadata =>
+            metadata.provider === provider.name,
+        );
 
-    enabled: true,
+      if (!adapterExists) {
+        throw new Error(
+          `[StateDI] No registered adapter found for provider "${provider.name}".`,
+        );
+      }
+    }
+  }
 
-    description:
-      'Redux state management adapter',
-  };
 
-  // ----------------------------------------
-  // 4.4 Register Redux State Adapter
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Registering ReduxStateAdapter...',
-  );
-
-  stateAdapterRegistry.register(
-    reduxStateAdapter,
-    reduxMetadata,
-  );
-
-  console.log(
-    '[StateDI] ReduxStateAdapter registered SUCCESS',
-  );
-
-  console.log(
-    '[StateDI] Registered state adapters:',
-    stateAdapterRegistry.getAllMetadata(),
-  );
-
-  // ----------------------------------------
-  // 5. Effect Adapter Registry
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Creating EffectAdapterRegistry...',
-  );
+  // --------------------------------------------------
+  // STEP 7: CREATE EFFECT ADAPTER REGISTRY
+  // --------------------------------------------------
 
   const effectAdapterRegistry =
     new EffectAdapterRegistry();
 
-  console.log(
-    '[StateDI] EffectAdapterRegistry created SUCCESS',
-  );
 
-  // ----------------------------------------
-  // 6. Compatibility Checker
-  // ----------------------------------------
+  // --------------------------------------------------
+  // STEP 8: REGISTER APPLICATION-SUPPLIED EFFECT ADAPTERS
+  // --------------------------------------------------
 
-  console.log(
-    '[StateDI] Creating CompatibilityChecker...',
-  );
+  for (const registration of adapters.effectAdapters) {
+
+    const { adapter, metadata } = registration;
+
+    if (!adapter || !metadata) {
+      throw new Error(
+        '[StateDI] Invalid effect adapter registration.',
+      );
+    }
+
+    if (metadata.type !== 'effect') {
+      throw new Error(
+        `[StateDI] Adapter "${metadata.name}" must have type "effect".`,
+      );
+    }
+
+    if (metadata.id !== adapter.name) {
+      throw new Error(
+        `[StateDI] Effect adapter metadata ID "${metadata.id}" does not match adapter name "${adapter.name}".`,
+      );
+    }
+
+    const effectConfig =
+      config.effects?.find(
+        effect =>
+          effect.name === metadata.provider,
+      );
+
+    if (!effectConfig) {
+
+      if (config.strict !== false) {
+        throw new Error(
+          `[StateDI] No configuration found for effect provider "${metadata.provider}".`,
+        );
+      }
+
+      continue;
+    }
+
+    // Ignore disabled effects.
+    if (
+      effectConfig.enabled === false ||
+      metadata.enabled === false
+    ) {
+      continue;
+    }
+
+    effectAdapterRegistry.register(
+      adapter,
+      {
+        ...metadata,
+
+        priority:
+          effectConfig.priority ??
+          metadata.priority,
+      },
+    );
+  }
+
+
+  // --------------------------------------------------
+  // STEP 9: VALIDATE CONFIGURED EFFECT PROVIDERS
+  // --------------------------------------------------
+
+  if (config.strict !== false) {
+
+    const enabledEffects =
+      (config.effects ?? []).filter(
+        effect =>
+          effect.enabled !== false,
+      );
+
+    const registeredEffectMetadata =
+      effectAdapterRegistry.getAllMetadata();
+
+    for (const effect of enabledEffects) {
+
+      const adapterExists =
+        registeredEffectMetadata.some(
+          metadata =>
+            metadata.provider === effect.name,
+        );
+
+      if (!adapterExists) {
+        throw new Error(
+          `[StateDI] No registered adapter found for effect provider "${effect.name}".`,
+        );
+      }
+    }
+  }
+
+  if (!engineRegister) {
+    throw new Error(
+      '[StateDI] EngineRegister is required.',
+    );
+  }
+
+  // --------------------------------------------------
+  // STEP 10: CREATE COMPATIBILITY CHECKER
+  // --------------------------------------------------
 
   const compatibilityChecker =
     new CompatibilityChecker(
       config.compatibility,
     );
 
-  console.log(
-    '[StateDI] CompatibilityChecker created SUCCESS',
-  );
 
-  // ----------------------------------------
-  // 7. Version Resolver
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Creating VersionResolver...',
-  );
+  // --------------------------------------------------
+  // STEP 11: CREATE VERSION RESOLVER
+  // --------------------------------------------------
 
   const versionResolver =
     new VersionResolver(
       compatibilityChecker,
     );
 
-  console.log(
-    '[StateDI] VersionResolver created SUCCESS',
-  );
 
-  // ----------------------------------------
-  // 8. State Engine
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Creating DefaultStateEngine...',
-  );
+  // --------------------------------------------------
+  // STEP 12: CREATE STATE ENGINE
+  // --------------------------------------------------
 
   const stateEngine =
     new DefaultStateEngine(
@@ -696,172 +411,115 @@ export function registerStateDependencies(
       versionResolver,
     );
 
-  console.log(
-    '[StateDI] DefaultStateEngine created SUCCESS',
-  );
+    // engineRegister.register(stateEngine);
 
-  console.log(
-    '[StateDI] StateEngine initialized:',
-    stateEngine.isInitialized(),
-  );
+  // --------------------------------------------------
+  // STEP 13: REGISTER DEPENDENCIES
+  // --------------------------------------------------
 
-  // ----------------------------------------
-  // 9. Register State Registry
-  // ----------------------------------------
+  // Each rollback closure captures its own correctly
+  // typed DependencyKey. No union-key type assertion
+  // or any is required.
 
-  console.log(
-    '[StateDI] Registering StateRegistry...',
-  );
+  const rollbackActions: Array<() => void> = [];
 
-  container.register(
-    StateDependencyKey.StateRegistry,
-    stateRegistry,
-  );
+  const registerDependency = <T>(
+    key: DependencyKey<T>,
+    dependency: T,
+  ): void => {
 
-  console.log(
-    '[StateDI] StateRegistry registered SUCCESS',
-  );
+    container.register(
+      key,
+      dependency,
+    );
 
-  // ----------------------------------------
-  // 10. Register State Adapter Registry
-  // ----------------------------------------
+    rollbackActions.push(() => {
+      container.remove(key);
+    });
+  };
 
-  console.log(
-    '[StateDI] Registering StateAdapterRegistry...',
-  );
 
-  container.register(
-    StateDependencyKey.StateAdapterRegistry,
-    stateAdapterRegistry,
-  );
+  try {
 
-  console.log(
-    '[StateDI] StateAdapterRegistry registered SUCCESS',
-  );
-
-  // ----------------------------------------
-  // 11. Register Effect Adapter Registry
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Registering EffectAdapterRegistry...',
-  );
-
-  container.register(
-    StateDependencyKey.EffectAdapterRegistry,
-    effectAdapterRegistry,
-  );
-
-  console.log(
-    '[StateDI] EffectAdapterRegistry registered SUCCESS',
-  );
-
-  // ----------------------------------------
-  // 12. Register Compatibility Checker
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Registering CompatibilityChecker...',
-  );
-
-  container.register(
-    StateDependencyKey.CompatibilityChecker,
-    compatibilityChecker,
-  );
-
-  console.log(
-    '[StateDI] CompatibilityChecker registered SUCCESS',
-  );
-
-  // ----------------------------------------
-  // 13. Register Version Resolver
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Registering VersionResolver...',
-  );
-
-  container.register(
-    StateDependencyKey.VersionResolver,
-    versionResolver,
-  );
-
-  console.log(
-    '[StateDI] VersionResolver registered SUCCESS',
-  );
-
-  // ----------------------------------------
-  // 14. Register State Engine
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Registering StateEngine...',
-  );
-
-  container.register(
-    StateDependencyKey.StateEngine,
-    stateEngine,
-  );
-
-  console.log(
-    '[StateDI] StateEngine registered SUCCESS',
-  );
-
-  // ----------------------------------------
-  // 15. Verify
-  // ----------------------------------------
-
-  console.log(
-    '[StateDI] Verification:',
-  );
-
-  console.log(
-    '[StateDI] StateRegistry:',
-    container.has(
+    // State Registry
+    registerDependency(
       StateDependencyKey.StateRegistry,
-    ),
-  );
+      stateRegistry,
+    );
 
-  console.log(
-    '[StateDI] StateAdapterRegistry:',
-    container.has(
+    // State Adapter Registry
+    registerDependency(
       StateDependencyKey.StateAdapterRegistry,
-    ),
-  );
+      stateAdapterRegistry,
+    );
 
-  console.log(
-    '[StateDI] EffectAdapterRegistry:',
-    container.has(
+    // Effect Adapter Registry
+    registerDependency(
       StateDependencyKey.EffectAdapterRegistry,
-    ),
-  );
+      effectAdapterRegistry,
+    );
 
-  console.log(
-    '[StateDI] CompatibilityChecker:',
-    container.has(
+    // Compatibility Checker
+    registerDependency(
       StateDependencyKey.CompatibilityChecker,
-    ),
-  );
+      compatibilityChecker,
+    );
 
-  console.log(
-    '[StateDI] VersionResolver:',
-    container.has(
+    // Version Resolver
+    registerDependency(
       StateDependencyKey.VersionResolver,
-    ),
-  );
+      versionResolver,
+    );
 
-  console.log(
-    '[StateDI] StateEngine:',
-    container.has(
+    // State Engine
+    registerDependency(
       StateDependencyKey.StateEngine,
-    ),
-  );
+      stateEngine,
+    );
 
-  console.log(
-    '[StateDI] registerStateDependencies SUCCESS',
-  );
 
-  console.log(
-    '[StateDI] ========================================',
-  );
+    // ------------------------------------------------
+    // STEP 14: VERIFY DEPENDENCY REGISTRATION
+    // ------------------------------------------------
+
+    const registrationVerified =
+      container.has(StateDependencyKey.StateRegistry) &&
+      container.has(StateDependencyKey.StateAdapterRegistry) &&
+      container.has(StateDependencyKey.EffectAdapterRegistry) &&
+      container.has(StateDependencyKey.CompatibilityChecker) &&
+      container.has(StateDependencyKey.VersionResolver) &&
+      container.has(StateDependencyKey.StateEngine);
+
+    if (!registrationVerified) {
+      throw new Error(
+        '[StateDI] State dependency registration verification failed.',
+      );
+    }
+
+    // ------------------------------------------------
+    // STEP 15: REGISTER ENGINE WITH PLATFORM
+    // ------------------------------------------------
+
+    // Register the same instance already registered
+    // in DependencyContainer.
+    //
+    // This is the final registration operation.
+    // If it fails, the catch block rolls back DI.
+
+    engineRegister.register(stateEngine);
+
+    // Roll back only the engine registered by this function.
+    rollbackActions.push(() => {
+      engineRegister.unregister(stateEngine.name);
+    });
+
+  } catch (error) {
+
+    // Roll back in reverse registration order.
+    for (const rollback of rollbackActions.reverse()) {
+      rollback();
+    }
+
+    throw error;
+  }
 }

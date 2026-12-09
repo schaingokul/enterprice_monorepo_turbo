@@ -52,7 +52,7 @@ import {
 
 import {
   StateAdapterRegistry,
-} from './StateAdapterRegistry';
+} from '../registry/StateAdapterRegistry';
 
 import {
   EffectAdapterRegistry,
@@ -82,6 +82,8 @@ import {
 export class DefaultStateEngine
   implements StateEngine
 {
+  readonly name = 'state';
+
   private readonly config:
     StateConfig;
 

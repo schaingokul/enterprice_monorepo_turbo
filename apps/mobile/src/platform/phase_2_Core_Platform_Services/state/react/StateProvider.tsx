@@ -1,117 +1,75 @@
-/**
- * State Provider
- *
- * React integration layer for the State Engine.
- *
- * Responsibilities:
- * - Initialize the State Engine
- * - Dispose the State Engine
- * - Make the engine available to React descendants
- *
- * This component does not directly depend on:
- * - Redux
- * - Redux Saga
- * - React Context state implementation
- *
- * It only exposes the framework-independent StateEngine
- * through React Context.
- */
-
 import React, {
   createContext,
-  ReactNode,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  type ReactNode,
 } from 'react';
 
 import {
   StateEngine,
 } from '../contracts/StateEngine';
 
-export interface StateProviderProps {
-  readonly engine: StateEngine;
+import {
+  StateDependencyKey,
+} from '../di/StateDependencyKey';
+
+import {
+  platform,
+} from '../../../Platform';
+
+interface StateProviderProps {
   readonly children: ReactNode;
 }
 
 export const StateEngineContext =
   createContext<StateEngine | null>(null);
 
-export const StateProvider: React.FC<
-  StateProviderProps
-> = ({
-  engine,
+export const StateProvider: React.FC<StateProviderProps> = ({
   children,
 }) => {
-  const [initialized, setInitialized] =
-    useState(
-      engine.isInitialized(),
-    );
 
-  useEffect(() => {
-    let mounted = true;
+  const stateEngine = useMemo(() => {
 
-    const initialize =
-      async (): Promise<void> => {
-        try {
-          await engine.initialize();
+    const engine =
+      platform.dependencyContainer.resolve(
+        StateDependencyKey.StateEngine,
+      );
 
-          if (mounted) {
-            setInitialized(true);
-          }
-        } catch (error) {
-          if (mounted) {
-            setInitialized(false);
-          }
+    if (!engine) {
+      throw new Error(
+        '[StateProvider] StateEngine is not registered.',
+      );
+    }
 
-          throw error;
-        }
-      };
+    if (!engine.isInitialized()) {
+      throw new Error(
+        '[StateProvider] StateEngine is not initialized. ' +
+        'Initialize Platform before mounting StateProvider.',
+      );
+    }
 
-    initialize();
+    return engine;
 
-    return () => {
-      mounted = false;
-
-      void engine.dispose();
-    };
-  }, [engine]);
-
-  const contextValue =
-    useMemo<StateEngine | null>(() => {
-      if (!initialized) {
-        return null;
-      }
-
-      return engine;
-    }, [
-      engine,
-      initialized,
-    ]);
+  }, []);
 
   return (
-    <StateEngineContext.Provider
-      value={contextValue}
-    >
+    <StateEngineContext.Provider value={stateEngine}>
       {children}
     </StateEngineContext.Provider>
   );
 };
 
 /**
- * Access the State Engine from React components.
+ * Access StateEngine from React components.
  */
 export function useStateEngine(): StateEngine {
-  const engine =
-    useContext(
-      StateEngineContext,
-    );
+
+  const engine = useContext(StateEngineContext);
 
   if (!engine) {
     throw new Error(
-      '[StateProvider] StateEngine is not available. ' +
-        'Make sure the component is wrapped with StateProvider.',
+      '[useStateEngine] StateEngine is unavailable. ' +
+      'Wrap your component with StateProvider.',
     );
   }
 

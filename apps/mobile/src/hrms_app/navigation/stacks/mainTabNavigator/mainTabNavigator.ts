@@ -7,6 +7,11 @@ import type { Navigator } from '../../../../platform/phase_2_Core_Platform_Servi
 import MainNavigationScreen from '../../../screens/MainNavigationScreen';
 import AttendanceScreen from '../../../screens/auth/AttendanceScreen';
 import { RequestDashboardScreen } from '../../../screens/request/RequestDashboard';
+import DashboardScreen3 from '../../../screens/design-lab/DashboardScreen3';
+import DashboardScreen4 from '../../../screens/design-lab/DashboardScreen4';
+import EmployeeWelcomeHeader from '../../../screens/design-lab/EmployeeWelcomeHeader';
+import EmployeeCelebrationsScreen from '../../../screens/design-lab/EmployeeCelebrationsScreen';
+import KoreanFoodScreen from '../../../screens/design-lab/KoreanFoodScreen';
 
 export const mainTabNavigator: Navigator = {
   name: 'MainTabs',
@@ -45,7 +50,7 @@ export const mainTabNavigator: Navigator = {
     {
       name: 'Send',
       type: 'screen',
-      component: SendScreen,
+      component: KoreanFoodScreen,
 
       options: {
         header: { visible: false, },
@@ -63,6 +68,6 @@ export const mainTabNavigator: Navigator = {
     //     tabBar: { visible: true, },
     //   },
     // },
-    
+
   ],
 };
