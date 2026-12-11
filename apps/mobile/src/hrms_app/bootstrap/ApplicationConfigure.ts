@@ -36,7 +36,7 @@ export function ApplicationConfigure(
 
   StateConfigure( container, engineRegister );
 
-  NotificationConfigure(container, engineRegister);
+  NotificationConfigure(container);
 
   console.log('[ApplicationConfigure] Before ModalConfigure');
 
@@ -47,7 +47,6 @@ export function ApplicationConfigure(
   if (ModalConfiguration.enabled) {
     const modalEngine = container.resolve(
       ModalDependencyKeys.ModalEngine,
-
     );
 
     console.log('[ApplicationConfigure] ModalEngine resolved');

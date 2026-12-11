@@ -37,6 +37,10 @@ import EmployeeCelebrationsScreen from './EmployeeCelebrationsScreen';
 import NotificationTestScreen from './NotificationTestScreen';
 import LocalNotificationTestScreen from './LocalNotificationTestScreen';
 import DownloadNotificationTestScreen from './DownloadNotificationTestScreen';
+import NotificationManager from './NotificationManager';
+import EmployeeWelcomeHeader from './EmployeeWelcomeHeader';
+import LocationTestScreen from './LocationTestScreen';
+// import LocationTestScreen from './LocationTestScreen';
 
 interface ScreenItem {
   id: string;
@@ -65,6 +69,11 @@ const SCREENS_DATA: ScreenItem[] = [
  { id: 'NotificationTestScreen', name: 'NotificationTest Screen', Component: NotificationTestScreen },
  { id: 'LocalNotificationService', name: 'LocalNotification Screen', Component: LocalNotificationTestScreen },
  { id: 'DownloadNotificationTestScreen', name: 'DownloadNotificationTest Screen', Component: DownloadNotificationTestScreen },
+ { id: 'NotificationManager', name: 'NotificationManager Screen', Component: NotificationManager },
+ { id: 'LocationTestScreen', name: 'LocationTestScreen Screen', Component: LocationTestScreen },
+ { id: 'EmployeeWelcomeHeader', name: 'EmployeeWelcome Screen', Component: EmployeeWelcomeHeader },
+
+
 
 
   { id: 'logo1', name: 'Logo Icon', Component: LogoIcon },

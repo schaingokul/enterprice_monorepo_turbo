@@ -2,6 +2,17 @@
   "name": "smart_hrms_app",
   "version": "0.0.1",
   "private": true,
+
+    "codegenConfig": {
+    "name": "NativeLocationManagerSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/platform/phase_2_Core_Platform_Services/locationManager/native/specs",
+    "ios": {
+      "modulesProvider": {
+        "NativeLocationManager": "RCTLocationManager"
+      }
+    }
+  },
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",

@@ -48,7 +48,9 @@ import { ApiProvider } from '../phase_1_Core_Foundation/api/providers/ApiProvide
 import { StateProvider } from '../phase_2_Core_Platform_Services/state/react/StateProvider';
 import { NotificationProvider } from '../phase_2_Core_Platform_Services/notification/react/NotificationProvider';
 import NotificationPressHandler from '../phase_2_Core_Platform_Services/notification/react/NotificationPressHandler';
-
+import {
+  LocationManagerProvider,
+} from '../phase_2_Core_Platform_Services/locationManager/LocationManagerProvider';
 
 export const AppProviders = ({
   children,
@@ -60,37 +62,41 @@ export const AppProviders = ({
       <NotificationPressHandler />
 
         <SafeAreaProvider>
-      
-          <ApiProvider >
 
-            <NotificationProvider>
+          <LocationManagerProvider>
+
+              <ApiProvider >
+
+                <NotificationProvider>
+                
+                    <StateProvider>
+
+                        <DesignTokenProvider>
+
+                          <ReactQueryConfigProvider>
+
+                            <ModalHostProvider >
+
+                              <AppNavigationProvider>
+
+                                {children}
+
+                              </AppNavigationProvider>
+
+                            </ModalHostProvider>
+
+                          </ReactQueryConfigProvider>
+
+                        </DesignTokenProvider>
+
+                    </StateProvider>
+                  
+                </NotificationProvider>
+                
+              </ApiProvider>
+
+            </LocationManagerProvider>
             
-                <StateProvider>
-
-                    <DesignTokenProvider>
-
-                      <ReactQueryConfigProvider>
-
-                        <ModalHostProvider >
-
-                          <AppNavigationProvider>
-
-                            {children}
-
-                          </AppNavigationProvider>
-
-                        </ModalHostProvider>
-
-                      </ReactQueryConfigProvider>
-
-                    </DesignTokenProvider>
-
-                </StateProvider>
-              
-            </NotificationProvider>
-            
-          </ApiProvider>
-
         </SafeAreaProvider>
 
     </PlatformBootstrap>

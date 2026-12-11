@@ -1,4 +1,9 @@
-import React, { useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import {
   Alert,
@@ -13,7 +18,9 @@ import {
 
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
-import notifee from 'react-native-notify-kit';
+import notifee, {
+  EventType,
+} from 'react-native-notify-kit';
 
 import {
   useAppNotification,
@@ -36,13 +43,13 @@ const TEST_SCOPE = {
 
 const DOWNLOAD_FILES = [
   {
-  id: 'pdf',
-  title: 'Download Large PDF',
-  fileName: 'sample-100mb.pdf',
-  url: 'https://cdn.truefilesize.com/pdf/sample-100mb.pdf',
-  mimeType: 'application/pdf',
-  description: 'Download a 100 MB PDF to test notification progress.',
-},
+    id: 'pdf',
+    title: 'Download Large PDF',
+    fileName: 'sample-100mb.pdf',
+    url: 'https://cdn.truefilesize.com/pdf/sample-100mb.pdf',
+    mimeType: 'application/pdf',
+    description: 'Download a 100 MB PDF to test notification controls.',
+  },
   {
     id: 'excel',
     title: 'Download Excel',
@@ -90,10 +97,19 @@ interface DownloadProgress {
 
 interface DownloadingFile {
   fileId: string;
+  fileName: string;
   progress: DownloadProgress;
 }
 
 type ThumbnailType = 'PDF_PAGE' | 'IMAGE' | 'NONE';
+
+type DownloadStatus = 'IDLE' | 'DOWNLOADING' | 'PAUSED';
+
+interface DownloadTaskController {
+  pause: () => Promise<void>;
+  resume: () => Promise<void>;
+  cancel: () => Promise<void>;
+}
 
 // -----------------------------------------------------------------------------
 // HELPERS
@@ -125,11 +141,152 @@ const DownloadNotificationTestScreen: React.FC = () => {
   const [downloading, setDownloading] =
     useState<DownloadingFile | null>(null);
 
+  const [downloadStatus, setDownloadStatus] =
+    useState<DownloadStatus>('IDLE');
+
   const [downloadedFiles, setDownloadedFiles] =
     useState<DownloadedFile[]>([]);
 
   const [errorMessage, setErrorMessage] =
     useState<string | null>(null);
+
+  // ---------------------------------------------------------------------------
+  // DOWNLOAD REFERENCES
+  // ---------------------------------------------------------------------------
+
+  const downloadTaskRef =
+    useRef<DownloadTaskController | null>(null);
+
+  const notificationIdRef =
+    useRef<string | null>(null);
+
+  const downloadStatusRef =
+    useRef<DownloadStatus>('IDLE');
+
+  const cancelRequestedRef =
+    useRef(false);
+
+  const downloadingRef =
+    useRef<DownloadingFile | null>(null);
+
+  const setStatus = (status: DownloadStatus) => {
+    downloadStatusRef.current = status;
+    setDownloadStatus(status);
+  };
+
+  const updateDownloading = (
+    value: DownloadingFile | null,
+  ) => {
+    downloadingRef.current = value;
+    setDownloading(value);
+  };
+
+  // ---------------------------------------------------------------------------
+  // ANDROID PROGRESS NOTIFICATION
+  // ---------------------------------------------------------------------------
+
+  const showProgressNotification = async (
+    notificationId: string,
+    fileName: string,
+    percentage: number,
+    status: DownloadStatus,
+    isIndeterminate = false,
+  ): Promise<void> => {
+    if (Platform.OS !== 'android') {
+      return;
+    }
+
+    const isPaused = status === 'PAUSED';
+
+    await notifee.displayNotification({
+      id: notificationId,
+
+      title: isPaused
+        ? `Download Paused: ${fileName}`
+        : `Downloading ${fileName}`,
+
+      body: isPaused
+        ? `Paused at ${percentage}%`
+        : isIndeterminate
+          ? 'Preparing download...'
+          : `${percentage}% completed`,
+
+      android: {
+        channelId: 'hrms_local_notifications',
+        smallIcon: 'ic_launcher',
+
+        ongoing: true,
+        autoCancel: false,
+        onlyAlertOnce: true,
+
+        progress: {
+          max: 100,
+          current: percentage,
+          indeterminate: isIndeterminate,
+        },
+
+        // Buttons shown directly inside the Android notification.
+        actions: isPaused
+          ? [
+              {
+                title: 'Resume',
+                pressAction: {
+                  id: 'DOWNLOAD_RESUME',
+                  launchActivity: 'default',
+                },
+              },
+              {
+                title: 'Cancel',
+                pressAction: {
+                  id: 'DOWNLOAD_CANCEL',
+                  launchActivity: 'default',
+                },
+              },
+            ]
+          : [
+              {
+                title: 'Pause',
+                pressAction: {
+                  id: 'DOWNLOAD_PAUSE',
+                  launchActivity: 'default',
+                },
+              },
+              {
+                title: 'Cancel',
+                pressAction: {
+                  id: 'DOWNLOAD_CANCEL',
+                  launchActivity: 'default',
+                },
+              },
+            ],
+      },
+    });
+  };
+
+  // ---------------------------------------------------------------------------
+  // ANDROID FAILURE NOTIFICATION
+  // ---------------------------------------------------------------------------
+
+  const showDownloadFailureNotification = async (
+    notificationId: string,
+    fileName: string,
+  ): Promise<void> => {
+    if (Platform.OS !== 'android') {
+      return;
+    }
+
+    await notifee.displayNotification({
+      id: notificationId,
+      title: 'Download Failed',
+      body: `${fileName} could not be downloaded.`,
+      android: {
+        channelId: 'hrms_local_notifications',
+        smallIcon: 'ic_launcher',
+        ongoing: false,
+        autoCancel: true,
+      },
+    });
+  };
 
   // ---------------------------------------------------------------------------
   // GENERATE / SELECT THUMBNAIL
@@ -147,7 +304,8 @@ const DownloadNotificationTestScreen: React.FC = () => {
 
     if (mimeType === 'application/pdf') {
       try {
-        const thumbnail = await generateAppFileThumbnail(savedPath);
+        const thumbnail =
+          await generateAppFileThumbnail(savedPath);
 
         thumbnailUri = thumbnail.uri;
         thumbnailType = 'PDF_PAGE';
@@ -165,26 +323,17 @@ const DownloadNotificationTestScreen: React.FC = () => {
     } else if (mimeType.startsWith('image/')) {
       thumbnailUri = savedPath;
       thumbnailType = 'IMAGE';
-
-      console.log(
-        '[Thumbnail] Original image selected:',
-        thumbnailUri,
-      );
     }
 
-    // Verify thumbnail file exists.
     if (thumbnailUri) {
       try {
-        const thumbnailPath = normalizeFilePath(thumbnailUri);
+        const thumbnailPath =
+          normalizeFilePath(thumbnailUri);
 
         const thumbnailExists =
-          await ReactNativeBlobUtil.fs.exists(thumbnailPath);
-
-        console.log('[Thumbnail] Verification:', {
-          thumbnailUri,
-          thumbnailExists,
-          thumbnailType,
-        });
+          await ReactNativeBlobUtil.fs.exists(
+            thumbnailPath,
+          );
 
         if (!thumbnailExists) {
           thumbnailUri = '';
@@ -208,7 +357,7 @@ const DownloadNotificationTestScreen: React.FC = () => {
   };
 
   // ---------------------------------------------------------------------------
-  // SEND DOWNLOAD COMPLETION NOTIFICATION THROUGH APPLICATION FACADE
+  // SEND COMPLETION NOTIFICATION THROUGH APPLICATION FACADE
   // ---------------------------------------------------------------------------
 
   const sendDownloadNotification = async (
@@ -238,7 +387,6 @@ const DownloadNotificationTestScreen: React.FC = () => {
         fileSize,
         mimeType,
         event: 'DOWNLOAD_COMPLETED',
-
         thumbnailUri,
         thumbnailType,
       },
@@ -246,63 +394,191 @@ const DownloadNotificationTestScreen: React.FC = () => {
   };
 
   // ---------------------------------------------------------------------------
-  // SHOW ANDROID PROGRESS NOTIFICATION
-  // -----------------------------------------------------------------------------
+  // PAUSE DOWNLOAD
+  // ---------------------------------------------------------------------------
 
-  const showProgressNotification = async (
-    notificationId: string,
-    fileName: string,
-    percentage: number,
-    isIndeterminate = false,
-  ): Promise<void> => {
-    if (Platform.OS !== 'android') {
+  const handlePauseDownload = useCallback(async () => {
+    const task = downloadTaskRef.current;
+
+    if (
+      !task ||
+      downloadStatusRef.current !== 'DOWNLOADING'
+    ) {
       return;
     }
 
-    await notifee.displayNotification({
-      id: notificationId,
-      title: `Downloading ${fileName}`,
-      body: isIndeterminate
-        ? 'Preparing download...'
-        : `${percentage}% completed`,
-      android: {
-        channelId: 'hrms_local_notifications',
-        smallIcon: 'ic_launcher',
-        ongoing: true,
-        autoCancel: false,
-        progress: {
-          max: 100,
-          current: percentage,
-          indeterminate: isIndeterminate,
-        },
-      },
-    });
-  };
+    try {
+      await task.pause();
+
+      setStatus('PAUSED');
+
+      const currentDownload = downloadingRef.current;
+      const notificationId = notificationIdRef.current;
+
+      if (currentDownload && notificationId) {
+        await showProgressNotification(
+          notificationId,
+          currentDownload.fileName,
+          currentDownload.progress.percentage,
+          'PAUSED',
+        );
+      }
+
+      console.log('[Download] Paused.');
+
+    } catch (error) {
+      console.warn('[Download] Pause failed:', error);
+
+      Alert.alert(
+        'Pause Failed',
+        'Unable to pause this download.',
+      );
+    }
+  }, []);
 
   // ---------------------------------------------------------------------------
-  // SHOW ANDROID DOWNLOAD FAILURE
-  // -----------------------------------------------------------------------------
+  // RESUME DOWNLOAD
+  // ---------------------------------------------------------------------------
 
-  const showDownloadFailureNotification = async (
-    notificationId: string,
-    fileName: string,
-  ): Promise<void> => {
-    if (Platform.OS !== 'android') {
+  const handleResumeDownload = useCallback(async () => {
+    const task = downloadTaskRef.current;
+
+    if (
+      !task ||
+      downloadStatusRef.current !== 'PAUSED'
+    ) {
       return;
     }
 
-    await notifee.displayNotification({
-      id: notificationId,
-      title: 'Download Failed',
-      body: `${fileName} could not be downloaded.`,
-      android: {
-        channelId: 'hrms_local_notifications',
-        smallIcon: 'ic_launcher',
-        ongoing: false,
-        autoCancel: true,
-      },
-    });
+    try {
+      await task.resume();
+
+      setStatus('DOWNLOADING');
+
+      const currentDownload = downloadingRef.current;
+      const notificationId = notificationIdRef.current;
+
+      if (currentDownload && notificationId) {
+        await showProgressNotification(
+          notificationId,
+          currentDownload.fileName,
+          currentDownload.progress.percentage,
+          'DOWNLOADING',
+        );
+      }
+
+      console.log('[Download] Resumed.');
+
+    } catch (error) {
+      console.warn('[Download] Resume failed:', error);
+
+      Alert.alert(
+        'Resume Failed',
+        'Unable to resume this download. The server may not support resuming.',
+      );
+    }
+  }, []);
+
+  // ---------------------------------------------------------------------------
+  // CANCEL DOWNLOAD
+  // ---------------------------------------------------------------------------
+
+  const performCancelDownload = useCallback(async () => {
+    const task = downloadTaskRef.current;
+
+    if (!task) {
+      return;
+    }
+
+    try {
+      cancelRequestedRef.current = true;
+
+      await task.cancel();
+
+      console.log('[Download] Cancellation requested.');
+
+    } catch (error) {
+      // The download promise handles cancellation and cleanup.
+      console.log('[Download] Cancel request:', error);
+    }
+  }, []);
+
+  const handleCancelDownload = useCallback(() => {
+    if (!downloadTaskRef.current) {
+      return;
+    }
+
+    Alert.alert(
+      'Cancel Download',
+      'Are you sure you want to cancel this download?',
+      [
+        {
+          text: 'Continue',
+          style: 'cancel',
+        },
+        {
+          text: 'Cancel Download',
+          style: 'destructive',
+          onPress: () => {
+            void performCancelDownload();
+          },
+        },
+      ],
+    );
+  }, [performCancelDownload]);
+
+  // ---------------------------------------------------------------------------
+  // NOTIFICATION ACTION LISTENER
+  // ---------------------------------------------------------------------------
+
+  // Keep the latest handlers without repeatedly registering listeners.
+  const actionHandlersRef = useRef({
+    pause: handlePauseDownload,
+    resume: handleResumeDownload,
+    cancel: handleCancelDownload,
+  });
+
+  actionHandlersRef.current = {
+    pause: handlePauseDownload,
+    resume: handleResumeDownload,
+    cancel: handleCancelDownload,
   };
+
+  useEffect(() => {
+    const unsubscribe = notifee.onForegroundEvent(
+      async ({ type, detail }) => {
+        if (type !== EventType.ACTION_PRESS) {
+          return;
+        }
+
+        const actionId = detail.pressAction?.id;
+
+        console.log(
+          '[Notification Action]',
+          actionId,
+        );
+
+        switch (actionId) {
+          case 'DOWNLOAD_PAUSE':
+            await actionHandlersRef.current.pause();
+            break;
+
+          case 'DOWNLOAD_RESUME':
+            await actionHandlersRef.current.resume();
+            break;
+
+          case 'DOWNLOAD_CANCEL':
+            actionHandlersRef.current.cancel();
+            break;
+
+          default:
+            break;
+        }
+      },
+    );
+
+    return unsubscribe;
+  }, []);
 
   // ---------------------------------------------------------------------------
   // DOWNLOAD FILE
@@ -314,58 +590,58 @@ const DownloadNotificationTestScreen: React.FC = () => {
     downloadUrl: string,
     mimeType: string,
   ) => {
-    if (downloading) {
+    if (downloadTaskRef.current) {
       Alert.alert(
         'Download in progress',
-        'Please wait until the current download finishes.',
+        'Please finish or cancel the current download first.',
       );
+
       return;
     }
 
     setErrorMessage(null);
 
-    // Keep this outside try so catch can update the same notification.
+    cancelRequestedRef.current = false;
+    setStatus('DOWNLOADING');
+
     const notificationId =
       `download-${fileId}-${Date.now()}`;
 
+    notificationIdRef.current = notificationId;
+
+    const filePath =
+      `${ReactNativeBlobUtil.fs.dirs.DocumentDir}/${fileName}`;
+
+    updateDownloading({
+      fileId,
+      fileName,
+      progress: {
+        received: 0,
+        total: 0,
+        percentage: 0,
+      },
+    });
+
     try {
-      // Check notification engine initialization.
+      // 1. Check notification engine initialization.
       if (!isInitialized()) {
         throw new Error(
           'Notification engine is not initialized.',
         );
       }
 
-      // App-private Documents directory.
-      const filePath =
-        `${ReactNativeBlobUtil.fs.dirs.DocumentDir}/${fileName}`;
-
-      setDownloading({
-        fileId,
-        progress: {
-          received: 0,
-          total: 0,
-          percentage: 0,
-        },
-      });
-
-      // ---------------------------------------------------------------------
-      // 1. DISPLAY INITIAL ANDROID NOTIFICATION
-      // ---------------------------------------------------------------------
-
+      // 2. Show initial Android notification.
       if (Platform.OS === 'android') {
         await showProgressNotification(
           notificationId,
           fileName,
           0,
+          'DOWNLOADING',
           true,
         );
       }
 
-      // ---------------------------------------------------------------------
-      // 2. START ACTUAL NETWORK DOWNLOAD
-      // ---------------------------------------------------------------------
-
+      // 3. Start network download.
       const downloadTask = ReactNativeBlobUtil
         .config({
           path: filePath,
@@ -374,13 +650,20 @@ const DownloadNotificationTestScreen: React.FC = () => {
         })
         .fetch('GET', downloadUrl);
 
-      // ---------------------------------------------------------------------
-      // 3. TRACK DOWNLOAD PROGRESS
-      // ---------------------------------------------------------------------
+      const controlledTask =
+        downloadTask as typeof downloadTask &
+          DownloadTaskController;
 
-      downloadTask.progress(
+      downloadTaskRef.current = controlledTask;
+
+      // 4. Track progress.
+      controlledTask.progress(
         { interval: 500 },
         (received, total) => {
+          if (cancelRequestedRef.current) {
+            return;
+          }
+
           const receivedBytes = Number(received);
           const totalBytes = Number(total);
 
@@ -394,26 +677,32 @@ const DownloadNotificationTestScreen: React.FC = () => {
                 )
               : 0;
 
-          // Update screen progress.
-          setDownloading({
+          const nextDownload: DownloadingFile = {
             fileId,
+            fileName,
             progress: {
               received: receivedBytes,
               total: totalBytes,
               percentage,
             },
-          });
+          };
 
-          // Update Android notification progress.
-          if (Platform.OS === 'android') {
+          updateDownloading(nextDownload);
+
+          // Update the notification while actively downloading.
+          if (
+            Platform.OS === 'android' &&
+            downloadStatusRef.current === 'DOWNLOADING'
+          ) {
             void showProgressNotification(
               notificationId,
               fileName,
               percentage,
+              'DOWNLOADING',
               totalBytes <= 0,
             ).catch(notificationError => {
               console.warn(
-                '[Download] Progress notification update failed:',
+                '[Download] Notification update failed:',
                 notificationError,
               );
             });
@@ -421,13 +710,14 @@ const DownloadNotificationTestScreen: React.FC = () => {
         },
       );
 
-      // ---------------------------------------------------------------------
-      // 4. WAIT FOR DOWNLOAD COMPLETION
-      // ---------------------------------------------------------------------
+      // 5. Wait for download completion.
+      const response = await controlledTask;
 
-      const response = await downloadTask;
+      if (cancelRequestedRef.current) {
+        return;
+      }
 
-      // Validate HTTP response.
+      // 6. Validate HTTP response.
       const statusCode = response.info().status;
 
       if (statusCode < 200 || statusCode >= 300) {
@@ -436,7 +726,6 @@ const DownloadNotificationTestScreen: React.FC = () => {
         );
       }
 
-      // Get saved file path.
       const savedPath = response.path();
 
       if (!savedPath) {
@@ -445,10 +734,7 @@ const DownloadNotificationTestScreen: React.FC = () => {
         );
       }
 
-      // ---------------------------------------------------------------------
-      // 5. VERIFY FILE EXISTS
-      // ---------------------------------------------------------------------
-
+      // 7. Verify file exists.
       const exists =
         await ReactNativeBlobUtil.fs.exists(savedPath);
 
@@ -458,7 +744,7 @@ const DownloadNotificationTestScreen: React.FC = () => {
         );
       }
 
-      // Verify file size.
+      // 8. Verify file size.
       const fileStats =
         await ReactNativeBlobUtil.fs.stat(savedPath);
 
@@ -470,19 +756,13 @@ const DownloadNotificationTestScreen: React.FC = () => {
         );
       }
 
-      // ---------------------------------------------------------------------
-      // 6. GENERATE / SELECT THUMBNAIL
-      // ---------------------------------------------------------------------
-
+      // 9. Generate / select thumbnail.
       const {
         thumbnailUri,
         thumbnailType,
       } = await createThumbnail(savedPath, mimeType);
 
-      // ---------------------------------------------------------------------
-      // 7. STORE DOWNLOADED FILE DETAILS
-      // ---------------------------------------------------------------------
-
+      // 10. Save download history.
       const downloadedFile: DownloadedFile = {
         fileName,
         filePath: savedPath,
@@ -497,25 +777,19 @@ const DownloadNotificationTestScreen: React.FC = () => {
         ),
       ]);
 
-      // ---------------------------------------------------------------------
-      // 8. REMOVE PROGRESS NOTIFICATION
-      // ---------------------------------------------------------------------
-
+      // 11. Cancel progress notification.
       if (Platform.OS === 'android') {
         try {
           await notifee.cancelNotification(notificationId);
         } catch (notificationError) {
           console.warn(
-            '[Download] Could not cancel progress notification:',
+            '[Download] Progress notification cleanup failed:',
             notificationError,
           );
         }
       }
 
-      // ---------------------------------------------------------------------
-      // 9. SEND COMPLETION NOTIFICATION THROUGH FACADE
-      // ---------------------------------------------------------------------
-
+      // 12. Send completion notification through Application facade.
       try {
         const result = await sendDownloadNotification(
           fileName,
@@ -533,7 +807,7 @@ const DownloadNotificationTestScreen: React.FC = () => {
 
         if (result.failedChannels.length > 0) {
           console.warn(
-            '[Download] Notification channel failures:',
+            '[Download] Channel failures:',
             result.failedChannels,
           );
         }
@@ -545,10 +819,8 @@ const DownloadNotificationTestScreen: React.FC = () => {
             'Local notification dispatched.',
         );
       } catch (notificationError) {
-        // File is already downloaded.
-        // Do not report the download itself as failed.
         console.warn(
-          '[Download] Notification dispatch failed:',
+          '[Download] Completion notification failed:',
           notificationError,
         );
 
@@ -558,7 +830,57 @@ const DownloadNotificationTestScreen: React.FC = () => {
             'but the notification could not be dispatched.',
         );
       }
+
     } catch (error) {
+      const errorCode =
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error
+          ? String(error.code)
+          : '';
+
+      const wasCancelled =
+        cancelRequestedRef.current ||
+        errorCode === 'ECANCELED';
+
+      // 13. Cancellation is not a download failure.
+      if (wasCancelled) {
+        console.log('[Download] Cancelled.');
+
+        try {
+          const exists =
+            await ReactNativeBlobUtil.fs.exists(filePath);
+
+          if (exists) {
+            await ReactNativeBlobUtil.fs.unlink(filePath);
+          }
+        } catch (cleanupError) {
+          console.warn(
+            '[Download] Partial file cleanup failed:',
+            cleanupError,
+          );
+        }
+
+        if (Platform.OS === 'android') {
+          try {
+            await notifee.cancelNotification(notificationId);
+          } catch (notificationError) {
+            console.warn(
+              '[Download] Notification cleanup failed:',
+              notificationError,
+            );
+          }
+        }
+
+        Alert.alert(
+          'Download Cancelled',
+          `${fileName} download has been cancelled.`,
+        );
+
+        return;
+      }
+
+      // 14. Handle genuine failures.
       const message =
         error instanceof Error
           ? error.message
@@ -566,7 +888,6 @@ const DownloadNotificationTestScreen: React.FC = () => {
 
       setErrorMessage(message);
 
-      // Update the existing progress notification as failed.
       if (Platform.OS === 'android') {
         try {
           await showDownloadFailureNotification(
@@ -585,8 +906,14 @@ const DownloadNotificationTestScreen: React.FC = () => {
         'Download Failed',
         message,
       );
+
     } finally {
-      setDownloading(null);
+      downloadTaskRef.current = null;
+      notificationIdRef.current = null;
+      cancelRequestedRef.current = false;
+
+      updateDownloading(null);
+      setStatus('IDLE');
     }
   };
 
@@ -605,11 +932,11 @@ const DownloadNotificationTestScreen: React.FC = () => {
         </Text>
 
         <Text style={styles.subHeading}>
-          Download files from online URLs and receive
-          local notifications after completion.
+          Download files, pause, resume or cancel them,
+          and receive notifications after completion.
         </Text>
 
-        {/* DOWNLOAD OPTIONS */}
+        {/* AVAILABLE DOWNLOADS */}
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
@@ -646,11 +973,13 @@ const DownloadNotificationTestScreen: React.FC = () => {
                   </View>
                 </View>
 
-                {isCurrentDownload ? (
+                {isCurrentDownload && downloading ? (
                   <View style={styles.progressContainer}>
                     <View style={styles.progressHeader}>
                       <Text style={styles.progressText}>
-                        Downloading...
+                        {downloadStatus === 'PAUSED'
+                          ? 'Download Paused'
+                          : 'Downloading...'}
                       </Text>
 
                       <Text style={styles.progressPercentage}>
@@ -681,6 +1010,42 @@ const DownloadNotificationTestScreen: React.FC = () => {
                           )}`
                         : ''}
                     </Text>
+
+                    {/* IN-APP ACTIONS */}
+
+                    <View style={styles.actionRow}>
+                      {downloadStatus === 'PAUSED' ? (
+                        <TouchableOpacity
+                          style={styles.resumeButton}
+                          activeOpacity={0.8}
+                          onPress={handleResumeDownload}
+                        >
+                          <Text style={styles.actionButtonText}>
+                            Resume
+                          </Text>
+                        </TouchableOpacity>
+                      ) : (
+                        <TouchableOpacity
+                          style={styles.pauseButton}
+                          activeOpacity={0.8}
+                          onPress={handlePauseDownload}
+                        >
+                          <Text style={styles.actionButtonText}>
+                            Pause
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+
+                      <TouchableOpacity
+                        style={styles.cancelButton}
+                        activeOpacity={0.8}
+                        onPress={handleCancelDownload}
+                      >
+                        <Text style={styles.actionButtonText}>
+                          Cancel
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
                   </View>
                 ) : (
                   <TouchableOpacity
@@ -724,7 +1089,7 @@ const DownloadNotificationTestScreen: React.FC = () => {
           </View>
         )}
 
-        {/* DOWNLOADED FILES */}
+        {/* DOWNLOAD HISTORY */}
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
@@ -774,7 +1139,7 @@ const DownloadNotificationTestScreen: React.FC = () => {
 
         <View style={styles.infoCard}>
           <Text style={styles.infoTitle}>
-            Notification Flow
+            Download Flow
           </Text>
 
           <Text style={styles.infoText}>
@@ -786,23 +1151,31 @@ const DownloadNotificationTestScreen: React.FC = () => {
           </Text>
 
           <Text style={styles.infoText}>
-            3. The application updates the notification percentage.
+            3. Notification displays Pause and Cancel actions.
           </Text>
 
           <Text style={styles.infoText}>
-            4. The application verifies the saved file.
+            4. Pausing changes the notification action to Resume.
           </Text>
 
           <Text style={styles.infoText}>
-            5. The application generates or selects a thumbnail.
+            5. Resuming continues the download when supported by the server.
           </Text>
 
           <Text style={styles.infoText}>
-            6. The progress notification is cancelled.
+            6. Cancelling removes the partial file.
           </Text>
 
           <Text style={styles.infoText}>
-            7. useAppNotification().send() dispatches the completion notification.
+            7. Application verifies the completed file.
+          </Text>
+
+          <Text style={styles.infoText}>
+            8. Application generates or selects a thumbnail.
+          </Text>
+
+          <Text style={styles.infoText}>
+            9. useAppNotification().send() dispatches the completion notification.
           </Text>
         </View>
       </ScrollView>
@@ -954,6 +1327,45 @@ const styles = StyleSheet.create({
     marginTop: 8,
     fontSize: 11,
     color: '#8290A4',
+  },
+
+  actionRow: {
+    flexDirection: 'row',
+    marginTop: 16,
+    gap: 10,
+  },
+
+  pauseButton: {
+    flex: 1,
+    height: 42,
+    borderRadius: 10,
+    backgroundColor: '#E69A24',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  resumeButton: {
+    flex: 1,
+    height: 42,
+    borderRadius: 10,
+    backgroundColor: '#218A48',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  cancelButton: {
+    flex: 1,
+    height: 42,
+    borderRadius: 10,
+    backgroundColor: '#D94343',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  actionButtonText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#FFFFFF',
   },
 
   errorContainer: {
